@@ -1,0 +1,92 @@
+@use "../../recipes/layout";
+@use "../../tokens/variables" as *;
+
+@layer fui.tokens, fui.base, fui.components;
+
+@layer fui.components {
+  .stack {
+    display: flex;
+    gap: layout.gap("md");
+  }
+
+  // Direction
+  .row {
+    flex-direction: row;
+  }
+
+  .column {
+    flex-direction: column;
+  }
+
+  // Gap: the one layout scale (0, 4, 8, 12, 16, 24).
+  @each $gap in ("none", "xs", "sm", "md", "lg", "xl") {
+    .gap-#{$gap} {
+      gap: layout.gap($gap);
+    }
+  }
+
+  // Align (cross-axis)
+  .align-start {
+    align-items: flex-start;
+  }
+
+  .align-center {
+    align-items: center;
+  }
+
+  .align-end {
+    align-items: flex-end;
+  }
+
+  .align-stretch {
+    align-items: stretch;
+  }
+
+  .align-baseline {
+    align-items: baseline;
+  }
+
+  // Justify (main-axis)
+  .justify-start {
+    justify-content: flex-start;
+  }
+
+  .justify-center {
+    justify-content: center;
+  }
+
+  .justify-end {
+    justify-content: flex-end;
+  }
+
+  .justify-between {
+    justify-content: space-between;
+  }
+
+  // Wrap
+  .wrap {
+    flex-wrap: wrap;
+  }
+
+  // Collapse: children share the row while the Stack is at least
+  // --_fui-stack-collapse wide and take a full line each below it. The basis
+  // flips sign at the threshold, so the Stack answers its own width with no
+  // query and no ancestor container.
+  .collapse {
+    flex-wrap: wrap;
+
+    > * {
+      flex-grow: 1;
+      flex-basis: calc((var(--_fui-stack-collapse) - 100%) * 999);
+    }
+  }
+
+  // A divider inside a list: a hidden li that only carries the Separator.
+  .divider {
+    display: flex;
+    flex-shrink: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+}

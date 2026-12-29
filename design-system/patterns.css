@@ -1,0 +1,616 @@
+/*
+ * Design Intelligence — research-derived patterns.
+ * Extends components.css with patterns that recur across the ecosystem
+ * research (React Bits, Aceternity UI, Cult UI, Bklit UI, HeroUI, Shaders,
+ * Motion). Semantic tokens only. Every animation has a reduced-motion path.
+ *
+ * Load after tokens.css, base.css and components.css.
+ */
+
+/* 1. Marquee / ticker ---------------------------------------------------- */
+
+.marquee {
+  position: relative;
+  overflow: hidden;
+}
+
+.marquee__track {
+  display: flex;
+  width: max-content;
+  animation: pattern-marquee 34s linear infinite;
+}
+
+.marquee:hover .marquee__track,
+.marquee:focus-within .marquee__track {
+  animation-play-state: paused;
+}
+
+.marquee__group {
+  display: flex;
+  flex: none;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  white-space: nowrap;
+}
+
+.marquee__group > * {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding-inline: 0.85rem;
+}
+
+.marquee__group > *::after {
+  content: "";
+  width: 0.34rem;
+  height: 0.34rem;
+  flex: none;
+  border-radius: 50%;
+  background: var(--color-highlight);
+  box-shadow: 0 0 0 1px var(--color-border-strong);
+}
+
+@keyframes pattern-marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+/* 2. Rotating headline --------------------------------------------------- */
+
+.rotator {
+  display: inline-grid;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+  vertical-align: bottom;
+}
+
+.rotator__word {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: translateY(0.5em);
+  animation: pattern-rotate 9s var(--ease-out) infinite both;
+  animation-delay: calc(var(--rot-i, 0) * 3s);
+}
+
+.rotator__word:nth-child(1) { --rot-i: 0; }
+.rotator__word:nth-child(2) { --rot-i: 1; }
+.rotator__word:nth-child(3) { --rot-i: 2; }
+
+@keyframes pattern-rotate {
+  0% { opacity: 0; transform: translateY(0.5em); }
+  5%, 30% { opacity: 1; transform: translateY(0); }
+  35%, 100% { opacity: 0; transform: translateY(-0.45em); }
+}
+
+/* 3. Bar sparkline ------------------------------------------------------- */
+
+.spark-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.32rem;
+  height: 5.25rem;
+  padding-top: 0.25rem;
+}
+
+.spark-chart__bar {
+  flex: 1 1 0;
+  height: var(--h, 50%);
+  min-height: 0.4rem;
+  border-radius: var(--radius-xs) var(--radius-xs) 0.1rem 0.1rem;
+  background: var(--color-primary);
+  opacity: 0.4;
+  transform-origin: bottom;
+  animation: pattern-bar 720ms var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 55ms);
+}
+
+.spark-chart__bar--peak {
+  background: var(--color-highlight);
+  opacity: 1;
+  box-shadow: inset 0 0 0 1px var(--color-border-strong);
+}
+
+@keyframes pattern-bar {
+  from { transform: scaleY(0.08); opacity: 0.12; }
+  to { transform: scaleY(1); }
+}
+
+.spark-chart__axis {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.32rem;
+  margin-top: 0.4rem;
+}
+
+.spark-chart__axis span {
+  flex: 1 1 0;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.5625rem;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: var(--color-text-tertiary);
+}
+
+/* 4. Skeleton ------------------------------------------------------------ */
+
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-muted);
+}
+
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--color-text-tertiary) 16%, transparent),
+    transparent
+  );
+  animation: pattern-shimmer 1.6s var(--ease-in-out) infinite;
+}
+
+.skeleton--circle {
+  width: 2.25rem;
+  height: 2.25rem;
+  flex: none;
+  border-radius: 50%;
+}
+
+.skeleton--line {
+  width: var(--w, 100%);
+  height: 0.6rem;
+  border-radius: var(--radius-full);
+}
+
+.skeleton--block {
+  width: 100%;
+  height: var(--h, 2.5rem);
+  border-radius: var(--radius-md);
+}
+
+@keyframes pattern-shimmer {
+  to { transform: translateX(100%); }
+}
+
+/* 5. CTA panel ----------------------------------------------------------- */
+
+.cta-panel {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  gap: 0.7rem;
+  justify-items: start;
+  width: 100%;
+  padding: clamp(1rem, 3vw, 2.5rem);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-xl);
+  background: var(--color-bg);
+  color: var(--color-text);
+  box-shadow: var(--shadow-lg);
+}
+
+.cta-panel::before,
+.cta-panel::after {
+  content: "";
+  position: absolute;
+  width: 0.7rem;
+  height: 0.7rem;
+  border: 1px solid var(--color-text-tertiary);
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+.cta-panel::before {
+  top: 0.55rem;
+  left: 0.55rem;
+  border-right: 0;
+  border-bottom: 0;
+}
+
+.cta-panel::after {
+  right: 0.55rem;
+  bottom: 0.55rem;
+  border-top: 0;
+  border-left: 0;
+}
+
+.cta-panel .eyebrow { color: var(--color-text-secondary); }
+
+.cta-panel__title {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-semibold);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.cta-panel__title .italic-accent { font-size: 1.06em; letter-spacing: -0.02em; }
+
+/* 6. Field plate (static poster for the orbit-field shader) -------------- */
+
+.field-plate {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-bg);
+  background-image:
+    radial-gradient(120% 95% at 74% 40%, var(--color-primary-soft) 0%, transparent 55%),
+    repeating-radial-gradient(
+      ellipse at 74% 42%,
+      transparent 0 0.62rem,
+      color-mix(in srgb, var(--color-primary) 30%, transparent) 0.68rem 0.7rem
+    );
+  color: var(--color-text);
+  box-shadow: var(--shadow-md);
+}
+
+.field-plate__orb {
+  position: absolute;
+  z-index: 0;
+  top: 20%;
+  right: 15%;
+  width: clamp(2rem, 22%, 3.2rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, var(--color-highlight) 0%, var(--color-primary) 58%, transparent 74%);
+  box-shadow: 0 0 2.2rem color-mix(in srgb, var(--color-primary) 45%, transparent);
+  animation: float-slow 7s var(--ease-in-out) infinite;
+}
+
+.field-plate__top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.5625rem;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.field-plate__caption {
+  position: relative;
+  z-index: 1;
+  align-self: flex-start;
+  padding: 0.25rem 0.45rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xs);
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  font-family: var(--font-mono);
+  font-size: 0.5625rem;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  color: var(--color-text-secondary);
+}
+
+/* 7. Small extensions to components.css ---------------------------------- */
+
+.tab-panel {
+  margin-top: 0.75rem;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  font-size: var(--text-sm);
+  line-height: 1.55;
+  color: var(--color-text-secondary);
+}
+
+.icon-btn--lg {
+  width: 2.75rem;
+  height: 2.75rem;
+}
+
+.chip--lg {
+  min-height: 2.75rem;
+  padding-inline: var(--space-4);
+}
+
+.chip:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.chip[aria-pressed="true"] {
+  border-color: var(--color-primary);
+  background: var(--color-primary-soft);
+  color: var(--color-primary-soft-fg);
+}
+
+.prompt-composer__send[data-state="streaming"]::after {
+  content: "";
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 1px;
+  background: currentColor;
+}
+
+.prompt-composer__send[data-state="streaming"] svg {
+  display: none;
+}
+
+/* 8. Notice (inline alert) ----------------------------------------------- */
+
+.notice {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  width: 100%;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid var(--color-border);
+  border-left: 3px solid var(--color-info);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+  line-height: 1.55;
+}
+
+.notice__icon {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: var(--color-info-soft);
+  color: var(--color-info);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.notice strong {
+  display: block;
+  color: var(--color-text);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.01em;
+}
+
+.notice--success { border-left-color: var(--color-success); }
+.notice--success .notice__icon { background: var(--color-success-soft); color: var(--color-success); }
+
+.notice--warning { border-left-color: var(--color-warning); }
+.notice--warning .notice__icon { background: var(--color-warning-soft); color: var(--color-warning); }
+
+.notice--danger { border-left-color: var(--color-danger); }
+.notice--danger .notice__icon { background: var(--color-danger-soft); color: var(--color-danger); }
+
+/* 9. Progress meter ------------------------------------------------------ */
+
+.meter {
+  display: grid;
+  gap: 0.45rem;
+  width: 100%;
+}
+
+.meter__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: var(--text-xs);
+  line-height: 1.3;
+}
+
+.meter__label {
+  color: var(--color-text);
+  font-weight: var(--weight-medium);
+}
+
+.meter__value {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  color: var(--color-text-tertiary);
+  white-space: nowrap;
+}
+
+.meter__track {
+  position: relative;
+  height: 0.5rem;
+  overflow: hidden;
+  border-radius: var(--radius-full);
+  background: var(--color-bg-muted);
+}
+
+.meter__bar {
+  display: block;
+  width: var(--value, 50%);
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-primary);
+  transition: width var(--duration-slow) var(--ease-out);
+}
+
+.meter--highlight .meter__bar { background: var(--color-highlight); }
+.meter--success .meter__bar { background: var(--color-success); }
+
+/* 10. Empty state -------------------------------------------------------- */
+
+.empty-state {
+  display: grid;
+  justify-items: center;
+  gap: 0.45rem;
+  width: 100%;
+  padding: 1.2rem 1rem;
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface);
+  text-align: center;
+}
+
+.empty-state__mark {
+  display: inline-grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: var(--color-bg-subtle);
+  color: var(--color-text-tertiary);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1;
+}
+
+.empty-state__title {
+  margin: 0.15rem 0 0;
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: var(--text-base);
+  font-weight: var(--weight-semibold);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.empty-state p {
+  max-width: 34ch;
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--text-xs);
+  line-height: 1.55;
+}
+
+.empty-state .btn { margin-top: 0.35rem; }
+
+/* 11. Reduced motion ----------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee__track {
+    width: auto;
+    animation: none;
+  }
+
+  .marquee__group {
+    flex-wrap: wrap;
+    white-space: normal;
+    row-gap: 0.35rem;
+    padding-block: 0.25rem;
+  }
+
+  .marquee__group[aria-hidden="true"] {
+    display: none;
+  }
+
+  .rotator__word {
+    animation: none;
+    opacity: 0;
+    transform: none;
+  }
+
+  .rotator__word:first-child {
+    opacity: 1;
+  }
+
+  .spark-chart__bar {
+    animation: none;
+    transform: none;
+  }
+
+  .skeleton::after {
+    display: none;
+    animation: none;
+  }
+
+  .field-plate__orb {
+    animation: none;
+  }
+}
+
+/* 12. Glow card + grain surface (Cult UI / Shaders research) -------------- */
+
+.lib-glow {
+  position: relative;
+  display: grid;
+  gap: 0.3rem;
+  width: 100%;
+  border: 1px solid color-mix(in srgb, var(--color-primary) 42%, var(--color-border));
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(120% 150% at 0% 0%, color-mix(in srgb, var(--color-primary) 16%, transparent), transparent 58%),
+    var(--color-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.lib-glow::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 14%;
+  width: 44%;
+  height: 2px;
+  border-radius: var(--radius-full);
+  background: linear-gradient(90deg, transparent, var(--color-highlight) 35%, var(--color-primary) 75%, transparent);
+}
+
+.lib-glow__title {
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: var(--color-text);
+}
+
+.lib-glow__meta {
+  font-size: 0.5625rem;
+  line-height: 1.4;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--color-text-tertiary);
+}
+
+.grain-surface {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-content: end;
+  gap: 0.25rem;
+  width: 100%;
+  min-height: 10.5rem;
+  padding: 0.9rem 0.95rem;
+  overflow: hidden;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-bg);
+  background-image:
+    radial-gradient(85% 115% at 80% 18%, var(--color-primary-soft), transparent 62%),
+    radial-gradient(58% 70% at 14% 86%, color-mix(in srgb, var(--color-highlight) 42%, transparent), transparent 66%),
+    repeating-radial-gradient(circle at 80% 18%, transparent 0 0.52rem, color-mix(in srgb, var(--color-primary) 28%, transparent) 0.56rem 0.6rem);
+  color: var(--color-text);
+  box-shadow: var(--shadow-sm);
+}
+
+.grain-surface::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.45;
+  background-image: radial-gradient(color-mix(in srgb, var(--color-text) 26%, transparent) 0.5px, transparent 0.6px);
+  background-size: 5px 5px;
+}

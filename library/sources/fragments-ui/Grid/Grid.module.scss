@@ -1,0 +1,224 @@
+@use "../../recipes/layout";
+
+@layer fui.tokens, fui.base, fui.components;
+
+@layer fui.components {
+  // ============================================
+  // Grid Container
+  // ============================================
+
+  // The gap class writes --_fui-grid-gap; the capped track formula reads it
+  // back, so one value drives both the gutter and the track maths.
+  .grid {
+    display: grid;
+    inline-size: 100%;
+    gap: var(--_fui-grid-gap, #{layout.gap("md")});
+  }
+
+  // One class per step, written out: a declaration inside a loop has no single
+  // value for token tooling to resolve.
+  .gap-none {
+    --_fui-grid-gap: #{layout.gap("none")};
+  }
+  .gap-xs {
+    --_fui-grid-gap: #{layout.gap("xs")};
+  }
+  .gap-sm {
+    --_fui-grid-gap: #{layout.gap("sm")};
+  }
+  .gap-md {
+    --_fui-grid-gap: #{layout.gap("md")};
+  }
+  .gap-lg {
+    --_fui-grid-gap: #{layout.gap("lg")};
+  }
+  .gap-xl {
+    --_fui-grid-gap: #{layout.gap("xl")};
+  }
+
+  // ============================================
+  // Fixed column counts. minmax(0, 1fr) so a long word or code line can
+  // never widen its track.
+  // ============================================
+
+  @each $count in (1, 2, 3, 4, 6, 12) {
+    .columns#{$count} {
+      grid-template-columns: repeat(#{$count}, minmax(0, 1fr));
+    }
+  }
+
+  // ============================================
+  // Auto-fill: as many tracks as fit, each at least the minimum, never wider
+  // than the grid itself.
+  // ============================================
+
+  .columnsAuto {
+    grid-template-columns: repeat(
+      auto-fill,
+      minmax(min(100%, var(--_fui-grid-min, #{layout.measure("grid-cell")})), 1fr)
+    );
+  }
+
+  // ============================================
+  // Capped: up to --_fui-grid-max tracks, dropping one at a time as the grid
+  // narrows so no track is thinner than --_fui-grid-min. It answers the
+  // grid's own width, so it holds inside panes and cards.
+  // ============================================
+
+  .columnsCapped {
+    grid-template-columns: repeat(
+      auto-fill,
+      minmax(
+        min(
+          100%,
+          max(
+            var(--_fui-grid-min),
+            (100% - (var(--_fui-grid-max) - 1) * var(--_fui-grid-gap, #{layout.gap("md")})) /
+              var(--_fui-grid-max)
+          )
+        ),
+        1fr
+      )
+    );
+  }
+
+  // ============================================
+  // Align items (cross-axis within cells)
+  // ============================================
+
+  .alignStart {
+    align-items: start;
+  }
+  .alignCenter {
+    align-items: center;
+  }
+  .alignEnd {
+    align-items: end;
+  }
+  .alignStretch {
+    align-items: stretch;
+  }
+
+  // ============================================
+  // Justify items (main-axis within cells)
+  // ============================================
+
+  .justifyStart {
+    justify-items: start;
+  }
+  .justifyCenter {
+    justify-items: center;
+  }
+  .justifyEnd {
+    justify-items: end;
+  }
+  .justifyStretch {
+    justify-items: stretch;
+  }
+
+  // ============================================
+  // Grid Item
+  // ============================================
+
+  .item {
+    min-inline-size: 0; // Prevent overflow from children
+  }
+
+  // Column spans
+  .colSpan1 {
+    grid-column: span 1;
+  }
+  .colSpan2 {
+    grid-column: span 2;
+  }
+  .colSpan3 {
+    grid-column: span 3;
+  }
+  .colSpan4 {
+    grid-column: span 4;
+  }
+  .colSpan5 {
+    grid-column: span 5;
+  }
+  .colSpan6 {
+    grid-column: span 6;
+  }
+  .colSpan7 {
+    grid-column: span 7;
+  }
+  .colSpan8 {
+    grid-column: span 8;
+  }
+  .colSpan9 {
+    grid-column: span 9;
+  }
+  .colSpan10 {
+    grid-column: span 10;
+  }
+  .colSpan11 {
+    grid-column: span 11;
+  }
+  .colSpan12 {
+    grid-column: span 12;
+  }
+  .colSpanFull {
+    grid-column: 1 / -1;
+  }
+
+  // Row spans
+  .rowSpan1 {
+    grid-row: span 1;
+  }
+  .rowSpan2 {
+    grid-row: span 2;
+  }
+  .rowSpan3 {
+    grid-row: span 3;
+  }
+  .rowSpan4 {
+    grid-row: span 4;
+  }
+  .rowSpan5 {
+    grid-row: span 5;
+  }
+  .rowSpan6 {
+    grid-row: span 6;
+  }
+
+  // Self alignment overrides
+  .selfAlignStart {
+    align-self: start;
+  }
+  .selfAlignCenter {
+    align-self: center;
+  }
+  .selfAlignEnd {
+    align-self: end;
+  }
+  .selfAlignStretch {
+    align-self: stretch;
+  }
+
+  // ============================================
+  // Subgrid — item children align to parent tracks
+  // ============================================
+  // Usage: <Grid.Item subgrid colSpan={3}> or <Grid.Item subgrid="rows" rowSpan={3}>
+  // Children of the item participate in the parent grid's tracks.
+  // ~97% browser support (Chrome 117+, Firefox 71+, Safari 16+).
+
+  .subgridRows {
+    display: grid;
+    grid-template-rows: subgrid;
+  }
+
+  .subgridColumns {
+    display: grid;
+    grid-template-columns: subgrid;
+  }
+
+  .subgridBoth {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-template-columns: subgrid;
+  }
+}

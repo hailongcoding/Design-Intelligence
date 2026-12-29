@@ -1,0 +1,231 @@
+@use "../../tokens/variables" as *;
+@use "../../tokens/mixins" as *;
+@use "../../tokens/measurements.generated" as measurements;
+@use "../../recipes/focus";
+@use "../../recipes/selection";
+@use "../../recipes/surface";
+@use "../../recipes/table-chrome" as table-chrome;
+
+$_fade: var(--fui-raw-space-48, #{measurements.raw-space(48)});
+
+@layer fui.tokens, fui.base, fui.components;
+
+@layer fui.components {
+  .wrapper {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+
+    // While a wide table overflows the wrapper is a tab stop; its ring sits inside the edge.
+    @include focus.visible(true);
+
+    // A wide table fades out at the edge that still hides columns. The mask is
+    // set only while the table overflows, and drops while the wrapper has
+    // keyboard focus so its inset ring stays whole.
+    &[data-scroll-x="end"] {
+      --_fui-table-mask: linear-gradient(to right, black calc(100% - #{$_fade}), transparent);
+    }
+
+    &[data-scroll-x="start"] {
+      --_fui-table-mask: linear-gradient(to right, transparent, black #{$_fade});
+    }
+
+    &[data-scroll-x="both"] {
+      --_fui-table-mask: linear-gradient(
+        to right,
+        transparent,
+        black #{$_fade},
+        black calc(100% - #{$_fade}),
+        transparent
+      );
+    }
+
+    &[data-scroll-x="end"]:dir(rtl) {
+      --_fui-table-mask: linear-gradient(to right, transparent, black #{$_fade});
+    }
+
+    &[data-scroll-x="start"]:dir(rtl) {
+      --_fui-table-mask: linear-gradient(to right, black calc(100% - #{$_fade}), transparent);
+    }
+
+    // Keyboard focus scrolls a control clear of the fade. Forced colours keep
+    // every edge whole.
+    &:not([data-scroll-x="none"]) {
+      scroll-padding-inline: $_fade;
+    }
+
+    @media (forced-colors: none) {
+      &:not([data-scroll-x="none"]):not(:focus-visible) {
+        mask-image: var(--_fui-table-mask);
+        -webkit-mask-image: var(--_fui-table-mask);
+      }
+    }
+  }
+
+  .table {
+    @include table-chrome.root;
+  }
+
+  .caption {
+    @include table-chrome.caption;
+  }
+
+  .captionHidden {
+    @include visually-hidden;
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  // The wrapper scrolls a wide table inline, which makes it the head's
+  // scrollport on both axes: a head can only stick inside it. A bounded table
+  // (maxHeight) scrolls its rows in the wrapper and the head sticks to the top.
+  // It fills its plane only once rows pass under it, so a table at rest draws
+  // no band on the surface around it. Its line is drawn by the cells (an inset
+  // hairline) so it travels with the head.
+  .thead {
+    > tr {
+      @include table-chrome.row;
+      @include high-contrast-outline;
+
+      border-block-end: 0;
+    }
+  }
+
+  .bounded {
+    overflow: auto;
+    overscroll-behavior: contain;
+
+    > .table > .thead {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 1;
+    }
+
+    &[data-scrolled] > .table > .thead {
+      background-color: var(--fui-bg-primary, #{$fui-bg-primary});
+    }
+  }
+
+  .th {
+    @include table-chrome.header-cell;
+
+    box-shadow: inset 0 calc(-1 * var(--fui-table-divider-size, #{$fui-stroke-hairline})) 0 0
+      var(--fui-border, #{$fui-border});
+    white-space: nowrap;
+  }
+
+  .headerContent {
+    display: flex;
+    align-items: center;
+    gap: var(--fui-raw-space-4, #{measurements.raw-space(4)});
+  }
+
+  // A column aligns as one: the cells by text-align, the header's flex row by
+  // its justification, so a number's header sits over its digits.
+  .th[data-align="end"],
+  .td[data-align="end"] {
+    text-align: end;
+  }
+
+  .th[data-align="center"],
+  .td[data-align="center"] {
+    text-align: center;
+  }
+
+  .th[data-align="end"] > .headerContent {
+    justify-content: flex-end;
+  }
+
+  .th[data-align="center"] > .headerContent {
+    justify-content: center;
+  }
+
+  // Rows are transparent over the plane the table sits on. Hover is instant (no
+  // transition) and paints over the row, so a selected row keeps its wash and
+  // ring underneath.
+  .row {
+    @include table-chrome.row;
+    @include high-contrast-outline;
+
+    &:last-child {
+      border-block-end: 0;
+    }
+
+    @media (hover: hover) {
+      &:not(.stateRow):hover {
+        background-image: linear-gradient(
+          var(--fui-table-row-hover-bg, var(--fui-bg-hover, #{$fui-bg-hover})),
+          var(--fui-table-row-hover-bg, var(--fui-bg-hover, #{$fui-bg-hover}))
+        );
+      }
+    }
+  }
+
+  .td {
+    @include table-chrome.body-cell;
+  }
+
+  // The outer column starts 12 in, so content never meets a selected row's
+  // ring; the other cells pad 8. Only this table's own cells, not a nested
+  // table's.
+  .wrapper > .table {
+    > .thead > .row > .th:first-child,
+    > .tbody > .row > .td:first-child,
+    > .tfoot > .row > .td:first-child {
+      @include table-chrome.edge-cell;
+    }
+  }
+
+  // Wash and ring: the cells draw the ring. A collapsed divider paints over a
+  // cell's inset top edge in some engines, so the dividers on both sides of a
+  // selected row go clear and the ring alone draws its edges.
+  .row:has(+ .selected),
+  .selected {
+    border-block-end-color: transparent;
+  }
+
+  .selected {
+    @include selection.selected-cells(
+      ".td",
+      $wash: var(
+          --fui-table-row-selected-bg,
+          var(--fui-control-selected-bg, #{$fui-control-selected-bg})
+        ),
+      $ring: var(
+          --fui-table-row-selected-border,
+          var(--fui-control-selected-border, #{$fui-control-selected-border})
+        )
+    );
+  }
+
+  .tfoot {
+    border-block-start: var(
+        --fui-table-divider-size,
+        var(--fui-stroke-hairline, #{$fui-stroke-hairline})
+      )
+      solid var(--fui-border, #{$fui-border});
+  }
+
+  // Empty and loading rows: the empty row is one full-width cell holding a
+  // compact EmptyState; loading rows keep the track and the cell insets.
+  .stateCell {
+    padding: 0;
+  }
+
+  // The sheet: the one static surface (plane, hairline, surface corner). It
+  // frames the scrolling wrapper, so the edge fade never fades its hairline.
+  .bordered {
+    @include surface.plane;
+
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    overflow: hidden;
+
+    > .wrapper:not(.bounded) {
+      overflow-y: hidden;
+    }
+  }
+}

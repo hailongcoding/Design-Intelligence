@@ -1,0 +1,135 @@
+@use "../../tokens/variables" as *;
+@use "../../tokens/measurements.generated" as measurements;
+@use "../../tokens/mixins" as *;
+@use "../../recipes/action";
+@use "../../recipes/focus";
+@use "../../recipes/layout";
+@use "../../recipes/popup";
+@use "../../recipes/selection";
+@use "../../recipes/target";
+@use "../../recipes/typography";
+
+@layer fui.tokens, fui.base, fui.components;
+
+@layer fui.components {
+  .root {
+    @include typography.role("body-compact");
+  }
+
+  .list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--fui-raw-space-4, #{measurements.raw-space(4)});
+    margin: var(--fui-raw-space-0, #{measurements.raw-space(0)});
+    padding: var(--fui-raw-space-0, #{measurements.raw-space(0)});
+    list-style: none;
+  }
+
+  // One crumb and the separator after it.
+  .item {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--fui-raw-space-4, #{measurements.raw-space(4)});
+    min-inline-size: 0;
+  }
+
+  // A crumb you can press: h24 at the control radius, ink 2, the hover tint and
+  // ink 1 where the pointer can hover. Under a coarse pointer the hit area grows
+  // past the drawn row.
+  .crumb {
+    @include button-reset;
+    @include action.motion;
+    @include target.hit-area("micro");
+
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    block-size: action.track("micro");
+    padding-inline: var(--fui-raw-space-4, #{measurements.raw-space(4)});
+    border-radius: var(--fui-radius-control, $fui-radius-control);
+    color: var(--fui-text-secondary, $fui-text-secondary);
+    font: inherit;
+    text-decoration: none;
+
+    @include action.hover {
+      @include selection.hover-tint;
+
+      color: var(--fui-text-primary, $fui-text-primary);
+    }
+
+    @include focus.visible;
+  }
+
+  // The label truncates inside the crumb, so the crumb's hit area is not clipped.
+  // One long crumb must not push the rest of the trail off screen; the current
+  // page truncates at the same width.
+  .label {
+    min-inline-size: 0;
+    max-inline-size: layout.measure("menu-min");
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .fold {
+    &[data-popup-open] {
+      color: var(--fui-text-primary, $fui-text-primary);
+    }
+  }
+
+  // A crumb that holds its own control (a menu trigger, a picker).
+  .content {
+    display: inline-flex;
+    align-items: center;
+    min-inline-size: 0;
+  }
+
+  // The current page: the last item, not a link. Position and aria-current
+  // mark it; ink 1 only reinforces.
+  .current {
+    padding-inline: var(--fui-raw-space-4, #{measurements.raw-space(4)});
+    color: var(--fui-text-primary, $fui-text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-inline-size: layout.measure("menu-min");
+  }
+
+  // One separator: the ink 3 caret, turned for right-to-left pages.
+  .separator {
+    flex: 0 0 auto;
+    inline-size: var(--fui-icon-xs, #{measurements.target-value("icon", "xs")});
+    block-size: var(--fui-icon-xs, #{measurements.target-value("icon", "xs")});
+    color: var(--fui-text-tertiary, $fui-text-tertiary);
+
+    &:dir(rtl) {
+      transform: rotate(180deg);
+    }
+  }
+
+  .positioner {
+    z-index: var(--fui-overlay-layer-anchored, #{$fui-overlay-layer-anchored});
+  }
+
+  .popup {
+    @include popup.container;
+    @include popup.motion;
+
+    min-inline-size: layout.measure("menu-min");
+  }
+
+  .menuItem {
+    @include popup.row;
+
+    text-decoration: none;
+
+    &[data-highlighted] {
+      @include popup.highlight-state;
+    }
+
+    &[data-disabled] {
+      @include popup.disabled-state;
+    }
+  }
+}

@@ -1,0 +1,218 @@
+@use "../../tokens/variables" as *;
+@use "../../tokens/mixins" as *;
+@use "../../tokens/measurements.generated" as measurements;
+@use "../../recipes/boolean-range" as boolean;
+@use "../../recipes/choice-card";
+@use "../../recipes/field" as field;
+@use "../../recipes/focus" as focus;
+@use "../../recipes/target" as target;
+@use "../../recipes/typography" as typography;
+
+@layer fui.tokens, fui.base, fui.components;
+
+// The checkbox: one 16px box on the band with the
+// strong field edge, at the checkbox radius; checked = the selection fill and
+// the on-selection mark. The label is body-compact; the field label role (and
+// its strong weight) belongs to field labels, not to option labels.
+
+// r.check: min(4px, r × 0.5). No role token exists, so the formula reads the
+// one radius input; `--fui-checkbox-radius` stays the consumer hook.
+$_radius: var(--fui-checkbox-radius, min(4px, calc(var(--fui-radius, #{$fui-radius}) * 0.5)));
+$_mark: boolean.mark-size("md");
+$_label-role: "body-compact";
+$_hover-edge: color-mix(
+  in oklab,
+  var(--fui-text-primary, #{$fui-text-primary}) 55%,
+  var(--fui-field-border, #{$fui-field-border})
+);
+$_box-inert: "[data-disabled], [data-readonly], [data-invalid]";
+$_on: "[data-checked], [data-indeterminate]";
+
+@layer fui.components {
+  // Box + label row.
+  .wrapper {
+    // The boolean row at md, with the option-label role in place of the
+    // recipe row's ui-standard.
+    --_fui-boolean-mark-offset: calc((#{typography.line-height($_label-role)} - #{$_mark}) / 2);
+
+    display: grid;
+    grid-template-columns: $_mark minmax(0, 1fr);
+    column-gap: boolean.label-gap("md");
+    align-items: start;
+    cursor: pointer;
+    @include typography.role($_label-role);
+
+    &[data-disabled] {
+      @include disabled-state;
+    }
+
+    &[data-readonly] {
+      cursor: default;
+    }
+
+    // Hovering the label hovers the box, where the pointer can hover.
+    @media (hover: hover) {
+      &:hover > .checkbox:not(#{$_on}):not(#{$_box-inert}) {
+        border-color: $_hover-edge;
+      }
+
+      &:hover > .checkbox:is(#{$_on}):not([data-disabled], [data-readonly]) {
+        background-color: var(--fui-control-checked-bg-hover, $fui-control-checked-bg-hover);
+        border-color: var(--fui-control-checked-bg-hover, $fui-control-checked-bg-hover);
+      }
+    }
+  }
+
+  // The box.
+  .checkbox {
+    @include interactive-base;
+    @include boolean.mark("md");
+    @include target.hit-area("micro");
+    @include field.hover-state;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-sizing: border-box;
+    margin-block-start: var(--_fui-boolean-mark-offset, 0);
+    background-color: var(--fui-field-bg, $fui-field-bg);
+    border: var(--fui-stroke-hairline, 1px) solid var(--fui-field-border, $fui-field-border);
+    border-radius: $_radius;
+    cursor: inherit;
+    @include high-contrast-outline;
+
+    &:focus-visible {
+      @include field.focus-state;
+    }
+
+    &:is(#{$_on}) {
+      background-color: var(--fui-control-checked-bg, $fui-control-checked-bg);
+      border-color: var(--fui-control-checked-border, $fui-control-checked-bg);
+    }
+
+    @media (hover: hover) {
+      &:is(#{$_on}):hover:not([data-disabled], [data-readonly]) {
+        background-color: var(--fui-control-checked-bg-hover, $fui-control-checked-bg-hover);
+        border-color: var(--fui-control-checked-bg-hover, $fui-control-checked-bg-hover);
+      }
+    }
+
+    // Read-only: band fill and a dashed edge, no hover. A checked read-only box
+    // keeps its fill.
+    &[data-readonly]:not(#{$_on}) {
+      @include field.readonly-state;
+    }
+
+    // Invalid: the danger edge. A checked box keeps its fill; the message under
+    // the label carries the icon and the words.
+    &[data-invalid] {
+      @include field.invalid-state;
+
+      &:focus-visible {
+        @include field.invalid-focus-state;
+      }
+    }
+  }
+
+  // The mark (check or dash).
+  .indicator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--fui-control-checked-color, $fui-control-checked-color);
+
+    svg {
+      width: var(--fui-icon-xs, $fui-icon-xs);
+      height: var(--fui-icon-xs, $fui-icon-xs);
+    }
+
+    // The mark draws itself in (stroke-dashoffset over the pathLength-normalised
+    // glyphs) in the micro role; opacity keeps the exit from lingering.
+    opacity: 0;
+    transition: opacity var(--fui-duration-micro, $fui-duration-micro)
+      var(--fui-ease-standard, $fui-ease-standard);
+
+    svg :is(polyline, line) {
+      stroke-dasharray: 24;
+      stroke-dashoffset: 24;
+      transition: stroke-dashoffset var(--fui-duration-micro, $fui-duration-micro)
+        var(--fui-ease-standard, $fui-ease-standard);
+    }
+
+    :is(#{$_on}) > & {
+      opacity: 1;
+
+      svg :is(polyline, line) {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+
+      svg :is(polyline, line) {
+        transition: none;
+      }
+    }
+  }
+
+  // Label, helper and message.
+  .content {
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+  }
+
+  .label {
+    color: var(--fui-text-primary, $fui-text-primary);
+    user-select: none;
+  }
+
+  .helper {
+    @include field.helper;
+  }
+
+  .error {
+    @include field.error;
+
+    display: flex;
+    align-items: flex-start;
+    gap: var(--fui-raw-space-4, #{measurements.raw-space(4)});
+  }
+
+  .errorIcon {
+    flex: 0 0 auto;
+    inline-size: var(--fui-icon-sm, $fui-icon-sm);
+    block-size: var(--fui-icon-sm, $fui-icon-sm);
+    margin-block: calc(
+      (#{typography.line-height("caption")} - var(--fui-icon-sm, #{$fui-icon-sm})) / 2
+    );
+  }
+
+  .errorWords {
+    min-inline-size: 0;
+  }
+
+  // ============================================
+  // Outline: the choice card. The card draws the one focus ring around itself,
+  // so the box inside does not draw a second one. The card takes the surface
+  // radius (a choice card is a card), not the recipe's control radius.
+  // ============================================
+  .wrapperOutline {
+    @include choice-card.root;
+    @include choice-card.size("md");
+
+    border-radius: var(--fui-radius-surface, $fui-radius-surface);
+    width: 100%;
+
+    // Read-only: no hover tint (the recipe gates only disabled actions).
+    &[data-readonly] {
+      background-image: none;
+    }
+
+    > .checkbox:focus-visible {
+      @include focus.delegated;
+    }
+  }
+}

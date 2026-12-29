@@ -1,0 +1,312 @@
+@use "../../tokens/variables" as *;
+@use "../../tokens/mixins" as *;
+@use "../../tokens/measurements.generated" as measurements;
+@use "../../recipes/action";
+@use "../../recipes/field";
+@use "../../recipes/layout";
+@use "../../recipes/popup";
+@use "../../recipes/target";
+@use "../../recipes/focus";
+@use "../../recipes/typography";
+
+// What the shell checks on its input: the shell carries none of the input's
+// own attributes, so its states read them through :has().
+$_input-disabled: ":has(.input:is(:disabled, [data-disabled]))";
+$_input-readonly: ":has(.input:is([readonly], [data-readonly]))";
+$_input-invalid: ':has(.input:is([aria-invalid="true"], [data-invalid]))';
+
+@layer fui.tokens, fui.base, fui.components;
+
+@layer fui.components {
+  // ============================================
+  // The shell: the field Input draws — band fill, the 3:1 field edge, the
+  // control radius, the shared track. Chips wrap inside it and grow it.
+  // ============================================
+
+  .inputWrapper {
+    @include interactive-base;
+    @include field.size("md");
+    @include field.shell;
+
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: action.gap("sm");
+    width: 100%;
+    min-width: layout.measure("field-minimum");
+    // The trigger sits 4 from the end edge, the same as Input's clear button.
+    padding-inline-end: var(--fui-raw-space-4, #{measurements.raw-space(4)});
+    cursor: text;
+
+    &[data-size="xs"] {
+      @include field.size-xs;
+    }
+
+    &[data-size="sm"] {
+      @include field.size("sm");
+    }
+
+    &[data-size="lg"] {
+      @include field.size("lg");
+
+      gap: action.gap("md");
+    }
+
+    // Chips wrap: a few px above and below keep a wrapped row off the edge.
+    &[data-chips] {
+      padding-block: var(--fui-raw-space-2, #{measurements.raw-space(2)});
+    }
+
+    @media (hover: hover) {
+      &:hover:not(#{$_input-disabled}, #{$_input-readonly}, #{$_input-invalid}) {
+        border-color: color-mix(
+          in oklab,
+          var(--fui-text-primary, #{$fui-text-primary}) 55%,
+          var(--fui-field-border, #{$fui-field-border})
+        );
+      }
+    }
+
+    // The ring is the shell's, for keyboard focus inside it only.
+    &:has(:focus-visible) {
+      @include field.focus-state;
+    }
+
+    &#{$_input-readonly} {
+      @include field.readonly-state;
+    }
+
+    &#{$_input-invalid} {
+      @include field.invalid-state;
+
+      &:has(:focus-visible) {
+        @include field.invalid-focus-state;
+      }
+    }
+
+    // Dimmed once, on the box; the input, chips and trigger inside read 1.
+    &#{$_input-disabled} {
+      @include field.disabled-state;
+    }
+
+    @include high-contrast-outline;
+  }
+
+  // Text input: takes the shell's type role (and its coarse-pointer 16px).
+  .input {
+    font: inherit;
+    flex: 1;
+    align-self: stretch;
+    min-width: layout.measure("inline-floor");
+    min-block-size: 0;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    color: inherit;
+    // The shell draws the ring through :has(:focus-visible).
+    @include focus.delegated;
+
+    &::placeholder {
+      color: var(--fui-text-tertiary, $fui-text-tertiary);
+    }
+
+    &:is(:disabled, [data-disabled]) {
+      cursor: not-allowed;
+    }
+  }
+
+  // ============================================
+  // Chips (multiple): the Chip look — 24 tall at the control radius, band
+  // fill and the hairline, an 11px ink 1 label, a remove glyph with a 24/44
+  // hit area. Inside the field the chip's own edge separates it from the band.
+  // ============================================
+
+  .chips {
+    display: contents;
+  }
+
+  .chip {
+    @include typography.role("ui-compact");
+
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--fui-raw-space-2, #{measurements.raw-space(2)});
+    max-width: layout.measure("compact-content");
+    block-size: action.track("micro");
+    padding-inline: action.inline-inset("micro")
+      var(--fui-raw-space-2, #{measurements.raw-space(2)});
+    background-color: var(--fui-bg-secondary, $fui-bg-secondary);
+    border: var(--fui-stroke-hairline, #{$fui-stroke-hairline}) solid var(--fui-border, $fui-border);
+    border-radius: var(--fui-radius-control, $fui-radius-control);
+    color: var(--fui-text-primary, $fui-text-primary);
+    white-space: nowrap;
+
+    // Base UI highlights a chip as the arrow keys walk the chips.
+    &[data-highlighted] {
+      @include focus.ring;
+    }
+  }
+
+  .chipLabel {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .chipRemove {
+    @include button-reset;
+    @include action.motion;
+    @include target.hit-area("micro");
+
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--fui-raw-space-16, #{measurements.raw-space(16)});
+    block-size: var(--fui-raw-space-16, #{measurements.raw-space(16)});
+    border-radius: var(--fui-radius-indicator, $fui-radius-indicator);
+    color: var(--fui-text-secondary, $fui-text-secondary);
+
+    svg {
+      @include action.glyph("micro");
+    }
+
+    @include action.hover {
+      background-color: var(--fui-bg-hover, $fui-bg-hover);
+      color: var(--fui-text-primary, $fui-text-primary);
+    }
+
+    &:focus-visible {
+      @include focus.ring;
+    }
+  }
+
+  // ============================================
+  // The trigger: a quiet 24px icon button at the field end, hover gated to
+  // pointers that hover; no turn when open.
+  // ============================================
+
+  .trigger {
+    @include button-reset;
+    @include action.motion;
+    @include action.icon-only("micro");
+
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    margin-inline-start: auto;
+    border-radius: var(--fui-radius-control, $fui-radius-control);
+    color: var(--fui-text-secondary, $fui-text-secondary);
+
+    svg {
+      @include action.glyph("micro");
+    }
+
+    @include action.hover {
+      background-color: var(--fui-bg-hover, $fui-bg-hover);
+      color: var(--fui-text-primary, $fui-text-primary);
+    }
+
+    @include action.press(false) {
+      background-color: var(--fui-bg-active, $fui-bg-active);
+    }
+
+    &:focus-visible {
+      @include focus.ring;
+    }
+
+    &:is(:disabled, [data-disabled]) {
+      cursor: not-allowed;
+    }
+  }
+
+  // Positioner — z-index must exceed Dialog positioner (51)
+  .positioner {
+    z-index: var(--fui-overlay-layer-anchored, #{$fui-overlay-layer-anchored});
+  }
+
+  // Popup container
+  .popup {
+    @include popup.container;
+    @include popup.viewport;
+
+    min-width: var(--anchor-width);
+
+    @include popup.motion;
+  }
+
+  // The listbox draws nothing of its own; the popup is the surface.
+  .list {
+    display: contents;
+  }
+
+  // Individual option
+  .item {
+    @include popup.row;
+
+    // Base UI moves [data-highlighted] with the pointer as well as the keys,
+    // so one row is lit at a time.
+    &[data-highlighted] {
+      @include popup.highlight-state;
+    }
+
+    // The highlight paints over the selection wash, so a selected row keeps its
+    // wash and ring while highlighted.
+    &[data-selected] {
+      @include popup.selected-state;
+    }
+
+    &[data-disabled] {
+      @include popup.disabled-state;
+    }
+  }
+
+  // The check on the chosen row, in ink 1, at the row end: with the wash and
+  // the ring it is the third mark, never the only one.
+  .itemIndicator {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    margin-inline-start: auto;
+    color: var(--fui-text-primary, $fui-text-primary);
+
+    svg {
+      @include action.glyph("sm");
+    }
+  }
+
+  // Empty names the query and loading says it is searching: a row at the row
+  // inset in ink 2. Both are live regions that stay mounted, so with nothing to
+  // say they collapse to no height rather than leave the tree.
+  .empty,
+  .status {
+    @include popup.row;
+    @include typography.role("body-compact");
+
+    color: var(--fui-text-secondary, $fui-text-secondary);
+
+    &:empty {
+      min-block-size: 0;
+      padding-block: 0;
+    }
+  }
+
+  // Group container
+  .group {
+    &:not(:first-child)::before {
+      content: "";
+      display: block;
+      @include popup.group-separator;
+    }
+  }
+
+  // Group label
+  .groupLabel {
+    @include popup.group-label;
+  }
+}

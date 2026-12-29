@@ -1,0 +1,105 @@
+@use "../../tokens/variables" as *;
+@use "../../tokens/measurements.generated" as measurements;
+@use "../../tokens/mixins" as *;
+@use "../../recipes/action" as action;
+@use "../../recipes/overlay" as overlay;
+@use "../../recipes/popup" as popup;
+@use "../../recipes/typography" as typography;
+
+@layer fui.tokens, fui.base, fui.components;
+
+// The raised plane on the popup shadow, no edge. The title is the 12/550
+// anchored title (the shared recipe still reads ui-standard), the footer sits
+// on the same plane with no divider, and the arrow is fill only.
+@layer fui.components {
+  .positioner {
+    z-index: var(--fui-overlay-layer-anchored, #{$fui-overlay-layer-anchored});
+  }
+
+  .popup {
+    @include overlay.anchored-surface("md");
+
+    position: relative;
+
+    @include popup.motion;
+  }
+
+  .sm {
+    @include overlay.anchored-size("sm");
+  }
+
+  .title {
+    @include typography.role("body-compact");
+
+    margin: var(--fui-raw-space-0, #{measurements.raw-space(0)})
+      var(--fui-raw-space-0, #{measurements.raw-space(0)})
+      var(--fui-feedback-text-gap, var(--fui-raw-space-4, #{measurements.raw-space(4)}));
+    color: var(--fui-text-primary, $fui-text-primary);
+    font-weight: typography.weight("ui-standard");
+  }
+
+  .description {
+    @include typography.role("body-compact");
+
+    margin: var(--fui-raw-space-0, #{measurements.raw-space(0)});
+    color: var(--fui-text-secondary, $fui-text-secondary);
+  }
+
+  .close {
+    @include button-reset;
+    @include interactive-base;
+    @include overlay.close;
+  }
+
+  .popup:has(.close) .title {
+    padding-inline-end: calc(
+      #{action.track("sm")} +
+        var(--fui-overlay-section-gap, var(--fui-raw-space-8, #{measurements.raw-space(8)}))
+    );
+  }
+
+  .arrow {
+    @include overlay.arrow-box;
+
+    $_half: calc(
+      var(--fui-overlay-arrow-size, var(--fui-raw-space-10, #{measurements.raw-space(10)})) / -2
+    );
+
+    background-color: var(--fui-bg-elevated, $fui-bg-elevated);
+
+    &[data-side="bottom"] {
+      inset-block-start: $_half;
+    }
+
+    &[data-side="top"] {
+      inset-block-end: $_half;
+    }
+
+    &[data-side="left"] {
+      inset-inline-end: $_half;
+    }
+
+    &[data-side="right"] {
+      inset-inline-start: $_half;
+    }
+  }
+
+  .body {
+    margin-block-start: var(
+      --fui-overlay-section-gap,
+      var(--fui-raw-space-8, #{measurements.raw-space(8)})
+    );
+  }
+
+  .footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--fui-overlay-section-gap, var(--fui-raw-space-8, #{measurements.raw-space(8)}));
+    margin-block-start: var(
+      --fui-overlay-section-gap,
+      var(--fui-raw-space-8, #{measurements.raw-space(8)})
+    );
+  }
+}

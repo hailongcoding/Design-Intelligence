@@ -1,0 +1,43 @@
+@use "../../tokens/variables" as *;
+@use "../../tokens/measurements.generated" as measurements;
+@use "../../recipes/overlay" as overlay;
+@use "../../recipes/popup" as popup;
+@use "../../recipes/typography" as typography;
+
+@layer fui.tokens, fui.base, fui.components;
+
+// The one inverse floating surface: no edge, no arrow, opens and closes at
+// once. A shortcut follows the text at the regular weight.
+@layer fui.components {
+  .positioner {
+    z-index: var(--fui-overlay-layer-tooltip, #{$fui-overlay-layer-tooltip});
+    pointer-events: none;
+  }
+
+  .popup {
+    @include overlay.tooltip;
+
+    overflow-wrap: break-word;
+
+    @include popup.motion;
+  }
+
+  .shortcut {
+    margin-inline-start: var(--fui-raw-space-8, #{measurements.raw-space(8)});
+    font: inherit;
+    font-weight: typography.weight("caption");
+    font-variant-numeric: tabular-nums;
+    color: inherit;
+    white-space: nowrap;
+  }
+
+  // Carries the hover for a disabled control, which takes no pointer events.
+  .disabledHost {
+    display: inline-flex;
+    cursor: not-allowed;
+
+    > * {
+      pointer-events: none;
+    }
+  }
+}

@@ -1,0 +1,136 @@
+@use "../../tokens/variables" as *;
+@use "../../tokens/mixins" as *;
+@use "../../tokens/measurements.generated" as measurements;
+@use "../../recipes/field";
+@use "../../recipes/typography";
+
+// Fallbacks for the field recipe's size hooks when no size has set them.
+$_track: field.track("md");
+$_stroke: field.stroke();
+$_block-inset: var(--fui-raw-space-8, #{measurements.raw-space(8)});
+
+// The block size of n rows: the lines, the block inset and the edge.
+@function _rows($count) {
+  @return calc(
+    #{$count} * 1lh + 2 * var(--_fui-textarea-block-inset, #{$_block-inset}) + 2 *
+      var(--_fui-field-stroke, #{$_stroke})
+  );
+}
+
+@layer fui.tokens, fui.base, fui.components;
+
+@layer fui.components {
+  // The field and its counter stack; with no counter the wrapper draws no box.
+  .passthrough {
+    display: contents;
+  }
+
+  .withCounter {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .textarea {
+    // Inherit first, so the size's type role below wins over it.
+    font: inherit;
+
+    @include interactive-base;
+    @include field.size("md", $typed: false);
+    @include field.shell;
+    @include field.coarse-typed-text;
+
+    --_fui-textarea-block-inset: var(--fui-raw-space-8, #{measurements.raw-space(8)});
+
+    display: block;
+    width: 100%;
+    padding-block: var(--_fui-textarea-block-inset, #{$_block-inset});
+    // Grows with its text from minRows to maxRows, then scrolls. Where
+    // field-sizing is not supported the field holds minRows and scrolls.
+    field-sizing: content;
+    min-block-size: max(
+      var(--_fui-field-track, #{$_track}),
+      _rows(var(--_fui-textarea-min-rows, 3))
+    );
+    max-block-size: _rows(var(--_fui-textarea-max-rows, 1e4));
+    resize: vertical;
+
+    &::placeholder {
+      color: var(--fui-text-tertiary, $fui-text-tertiary);
+    }
+
+    &[data-size="xs"] {
+      @include field.size-xs($typed: false);
+
+      --_fui-textarea-block-inset: var(--fui-raw-space-4, #{measurements.raw-space(4)});
+
+      @include field.coarse-typed-text;
+    }
+
+    &[data-size="sm"] {
+      @include field.size("sm", $typed: false);
+
+      --_fui-textarea-block-inset: var(--fui-raw-space-6, #{measurements.raw-space(6)});
+
+      @include field.coarse-typed-text;
+    }
+
+    &[data-size="lg"] {
+      @include field.size("lg", $typed: false);
+
+      --_fui-textarea-block-inset: var(--fui-raw-space-10, #{measurements.raw-space(10)});
+
+      @include field.coarse-typed-text;
+    }
+
+    // One row is the field track: the inset centres the line, so a one-row
+    // textarea lines up with an Input beside it and grows from there.
+    &[data-single-row] {
+      --_fui-textarea-block-inset: calc(
+        (var(--_fui-field-track, #{$_track}) - 1lh - 2 * var(--_fui-field-stroke, #{$_stroke})) / 2
+      );
+    }
+
+    &[data-resize="none"] {
+      resize: none;
+    }
+
+    @include field.hover-state;
+
+    &[readonly] {
+      @include field.readonly-state;
+    }
+
+    &:focus-visible {
+      @include field.focus-state;
+    }
+
+    &:is([aria-invalid="true"], [data-invalid]) {
+      @include field.invalid-state;
+
+      &:focus-visible {
+        @include field.invalid-focus-state;
+      }
+    }
+
+    @include high-contrast-outline;
+  }
+
+  // The counter: ink 3 at the caption size, figures that line up, at the end
+  // under the field. Past the limit it says so in words, in the danger ink.
+  .counter {
+    @include typography.role("caption");
+
+    justify-self: end;
+    margin-block-start: var(
+      --fui-field-message-gap,
+      var(--fui-raw-space-4, #{measurements.raw-space(4)})
+    );
+    color: var(--fui-text-tertiary, $fui-text-tertiary);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+
+    &[data-over] {
+      color: var(--fui-color-danger-text, $fui-color-danger-text);
+    }
+  }
+}

@@ -1,0 +1,161 @@
+@use "../../tokens/variables" as *;
+@use "../../tokens/mixins" as *;
+@use "../../tokens/measurements.generated" as measurements;
+@use "../../recipes/action" as action;
+@use "../../recipes/focus" as focus;
+@use "../../recipes/radius" as radius;
+@use "../../recipes/selection" as selection;
+@use "../../recipes/surface" as surface;
+@use "../../recipes/typography" as typography;
+
+@layer fui.tokens, fui.base, fui.components;
+
+@layer fui.components {
+  // The private inset channels are element-scoped signals between a card's own
+  // classes, but custom properties inherit by default — a Card nested inside
+  // another surface would receive the outer card's requested inset and lose
+  // its padding. Register them as non-inheriting so each card resolves only
+  // its own channels.
+  @property --_card-root-requested-inset {
+    syntax: "*";
+    inherits: false;
+  }
+
+  @property --_card-body-inset {
+    syntax: "*";
+    inherits: false;
+  }
+
+  // The one surface: opaque surface, opaque hairline, surface corner, no
+  // shadow (surface.plane). Padding is the compact inset.
+  .card {
+    @include surface.plane;
+    @include typography.role("body-compact");
+    @include high-contrast-outline;
+
+    // The corner a child plane (an Alert) takes inside the card: concentric
+    // with the card corner across the compact inset.
+    --_fui-nested-radius: #{radius.nested(
+        var(--fui-radius-surface, #{$fui-radius-surface}),
+        surface.inset("compact")
+      )};
+
+    display: block;
+    padding: var(--_card-root-requested-inset, #{surface.inset("compact")});
+
+    // A divided header draws a full-bleed line; clip it to the card corner.
+    &:has(> .headerDivided) {
+      overflow: hidden;
+    }
+  }
+
+  // The only state chrome: a held card draws its edge in the danger ink.
+  .toneDanger {
+    border-color: var(--fui-color-danger-text, #{$fui-color-danger-text});
+  }
+
+  .paddingNone {
+    --_card-root-requested-inset: #{surface.inset("panel")};
+  }
+
+  .paddingMd {
+    --_card-root-requested-inset: #{surface.inset("compact")};
+  }
+
+  // An interactive card is a real link or button (`render`). The hover tint
+  // paints over the surface where the pointer can hover, the press scales it,
+  // and keyboard focus draws the ring. Nothing else moves.
+  .interactive {
+    @include action.motion;
+
+    inline-size: 100%;
+    text-align: start;
+    text-decoration: none;
+    cursor: pointer;
+
+    @include action.hover {
+      @include selection.hover-tint;
+    }
+
+    @include action.press;
+    @include focus.visible;
+  }
+
+  // Chosen: the selection wash, and the hairline turns into the ring.
+  .selected {
+    @include selection.selected($edge: "border");
+  }
+
+  .header {
+    display: grid;
+    gap: var(--fui-raw-space-4, #{measurements.raw-space(4)});
+    margin-block-end: var(--fui-raw-space-12, #{measurements.raw-space(12)});
+  }
+
+  // A 40px head with the hairline below and no fill (the sheet head). The
+  // title cluster and the trailing controls pin to opposite edges; wrap
+  // Title + Description in a stack so there are two children.
+  .headerDivided {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--fui-raw-space-12, #{measurements.raw-space(12)});
+    min-block-size: #{action.track("lg")};
+    padding-block: var(--fui-raw-space-8, #{measurements.raw-space(8)});
+    padding-inline: #{surface.inset("compact")};
+    margin-block-end: var(--fui-raw-space-0, #{measurements.raw-space(0)});
+    border-block-end: var(--fui-stroke-hairline, #{$fui-stroke-hairline}) solid
+      var(--fui-border, #{$fui-border});
+
+    // Multi-line copy: top-align trailing controls with the title line.
+    &:has(.description) {
+      align-items: flex-start;
+    }
+  }
+
+  // Title, Description and Body draw as spans inside a button card; block
+  // keeps them on their own lines either way.
+  .title {
+    @include typography.role("title-sm");
+
+    display: block;
+    margin: var(--fui-raw-space-0, #{measurements.raw-space(0)});
+    color: var(--fui-text-primary, #{$fui-text-primary});
+    font-weight: var(--fui-font-weight-semibold, #{$fui-font-weight-semibold});
+  }
+
+  .description {
+    @include typography.role("body-compact");
+
+    display: block;
+    margin: var(--fui-raw-space-0, #{measurements.raw-space(0)});
+    color: var(--fui-text-secondary, #{$fui-text-secondary});
+  }
+
+  .body {
+    @include typography.role("body-compact");
+
+    display: block;
+    padding: var(--_card-body-inset, var(--fui-raw-space-0, #{measurements.raw-space(0)}));
+    color: var(--fui-text-primary, #{$fui-text-primary});
+  }
+
+  .body.paddingNone {
+    --_card-body-inset: #{surface.inset("panel")};
+  }
+
+  .body.paddingMd {
+    --_card-body-inset: #{surface.inset("compact")};
+  }
+
+  .footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--fui-raw-space-8, #{measurements.raw-space(8)});
+    margin-block-start: var(--fui-raw-space-12, #{measurements.raw-space(12)});
+    padding-block-start: var(--fui-raw-space-12, #{measurements.raw-space(12)});
+    border-block-start: var(--fui-stroke-hairline, #{$fui-stroke-hairline}) solid
+      var(--fui-border, #{$fui-border});
+  }
+}

@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en" class="js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Design System Specimen — Design Intelligence</title>
+  <meta name="description" content="Internal specimen sheet for the repo-local design system: tokens, type, components and agent UI primitives.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="components.css">
+  <style>
+    /* Specimen-only chrome. Reusable styles stay in components.css. */
+    .specimen-bar { position: sticky; top: 0; z-index: 300; display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 3.5rem; padding-inline: clamp(1rem, 4vw, 2.5rem); border-bottom: 1px solid var(--color-border); background: var(--glass-bg); backdrop-filter: blur(16px); }
+    .specimen-bar strong { font-family: var(--font-mono); font-size: .6875rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; }
+    .specimen-hero { padding-block: clamp(4rem, 10vw, 8rem) clamp(3rem, 7vw, 5rem); border-bottom: 1px solid var(--color-border); position: relative; overflow: hidden; }
+    .specimen-hero::before { content: ""; position: absolute; inset: -30% -10% auto auto; width: 46rem; height: 46rem; border-radius: 50%; background: var(--gradient-mesh-hero); filter: blur(8px); opacity: .8; pointer-events: none; z-index: -1; }
+    .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: .75rem; }
+    .swatch { border: 1px solid var(--color-border); border-radius: var(--radius-md); overflow: hidden; background: var(--color-surface); }
+    .swatch i { display: block; height: 4.5rem; background: var(--sw, #fff); }
+    .swatch span { display: flex; justify-content: space-between; gap: .5rem; padding: .55rem .7rem; font-family: var(--font-mono); font-size: .625rem; color: var(--color-text-tertiary); }
+    .type-row { display: grid; gap: .35rem; padding-block: 1.25rem; border-bottom: 1px solid var(--color-border); }
+    .type-row small { font-family: var(--font-mono); font-size: .6875rem; color: var(--color-text-tertiary); }
+    .specimen-block { padding-block: clamp(2.5rem, 5vw, 4rem); border-bottom: 1px solid var(--color-border); }
+    .specimen-block > h2 { font-size: var(--text-2xl); margin-bottom: .5rem; }
+    .specimen-block > p { margin-bottom: 2rem; color: var(--color-text-secondary); font-size: var(--text-sm); }
+    .demo-canvas { padding: clamp(1.25rem, 4vw, 3rem); border: 1px solid var(--color-border); border-radius: var(--radius-2xl); background: var(--color-bg-subtle); }
+    .theme-toggle { display: inline-flex; align-items: center; gap: .45rem; min-height: 2rem; padding: 0 .75rem; border: 1px solid var(--color-border); border-radius: 999px; background: var(--color-surface); font-size: .6875rem; font-weight: 600; }
+    .grid-2 { display: grid; gap: 1rem; }
+    @media (min-width: 52rem) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to specimen</a>
+
+  <div class="specimen-bar">
+    <strong>Design Intelligence · Specimen</strong>
+    <button class="theme-toggle" type="button" id="theme-toggle" aria-pressed="false">
+      <span aria-hidden="true">◐</span> Toggle dark theme
+    </button>
+  </div>
+
+  <main id="main">
+    <section class="specimen-hero">
+      <div class="container">
+        <p class="eyebrow reveal">Internal reference · not a product page</p>
+        <h1 class="display reveal" style="--reveal-delay: 60ms; max-width: 13ch; margin-top: 1.5rem;">A quiet system for <span class="italic-accent">loud</span> ideas.</h1>
+        <p class="lead measure reveal" style="--reveal-delay: 120ms; margin-top: 1.75rem;">Tokens, primitives, and agent-interface patterns extracted from twenty source sites. Use this sheet to verify the visual baseline before designing a real surface.</p>
+        <div class="cluster reveal" style="--reveal-delay: 180ms; margin-top: 2rem;">
+          <span class="badge badge--highlight">v1.0</span>
+          <span class="badge badge--mono">tokens.css</span>
+          <span class="badge badge--mono">base.css</span>
+          <span class="badge badge--mono">components.css</span>
+          <span class="badge badge--mono">motion.js</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <section class="specimen-block" id="tokens">
+        <h2>01 · Color roles</h2>
+        <p>Reference semantic roles, not hex codes, inside components. Dark theme swaps role values only.</p>
+        <div class="swatches">
+          <div class="swatch"><i style="--sw: var(--color-bg)"></i><span>bg <b>base</b></span></div>
+          <div class="swatch"><i style="--sw: var(--color-surface-2)"></i><span>surface-2</span></div>
+          <div class="swatch"><i style="--sw: var(--color-text)"></i><span>text</span></div>
+          <div class="swatch"><i style="--sw: var(--color-text-secondary)"></i><span>text-2</span></div>
+          <div class="swatch"><i style="--sw: var(--color-primary)"></i><span>primary</span></div>
+          <div class="swatch"><i style="--sw: var(--color-highlight)"></i><span>highlight</span></div>
+          <div class="swatch"><i style="--sw: var(--color-success)"></i><span>success</span></div>
+          <div class="swatch"><i style="--sw: var(--color-warning)"></i><span>warning</span></div>
+          <div class="swatch"><i style="--sw: var(--color-danger)"></i><span>danger</span></div>
+          <div class="swatch"><i style="--sw: var(--color-info)"></i><span>info</span></div>
+        </div>
+      </section>
+
+      <section class="specimen-block" id="type">
+        <h2>02 · Typography</h2>
+        <p>A display face with tight tracking, a neutral text face, an editorial serif for emphasis, and mono for metadata.</p>
+        <div class="type-row"><small>Display / clamp 52→108px / -0.055em</small><p class="display">Ship the feeling.</p></div>
+        <div class="type-row"><small>Heading / clamp 44→72px / -0.03em</small><h2>Designed decisions, not decorated defaults.</h2></div>
+        <div class="type-row"><small>Heading 3 / 28px</small><h3>Agent surfaces need calm hierarchy.</h3></div>
+        <div class="type-row"><small>Lead / 18px / 1.65</small><p class="lead measure">The interface should make the next action obvious, keep state legible, and get out of the way when the work begins.</p></div>
+        <div class="type-row"><small>Body / 16px / 1.65</small><p class="measure">Durable interfaces are built from a small set of clear roles: navigation, message, composer, approval, result. Each role has a distinct job in the conversation.</p></div>
+        <div class="type-row"><small>Eyebrow / mono 12px / 0.16em</small><p class="eyebrow">System specimen</p></div>
+        <div class="type-row"><small>Serif accent / Instrument Serif italic</small><p class="serif" style="font-size: var(--text-3xl); line-height: 1.1;">Make the useful thing feel <span class="italic-accent">inevitable.</span></p></div>
+      </section>
+
+      <section class="specimen-block" id="buttons">
+        <h2>03 · Buttons, badges &amp; inputs</h2>
+        <p>One primary action per region. Every control has hover, active, focus-visible, disabled and busy states.</p>
+        <div class="demo-canvas stack" style="--stack-gap: 1.75rem;">
+          <div class="cluster">
+            <button class="btn btn--primary">Start building <span aria-hidden="true">→</span></button>
+            <button class="btn btn--highlight">Copy prompt</button>
+            <button class="btn btn--secondary">View docs</button>
+            <button class="btn btn--ghost">Skip tour</button>
+            <button class="btn btn--primary" aria-busy="true">Running</button>
+            <button class="btn" disabled>Disabled</button>
+          </div>
+          <div class="cluster">
+            <span class="badge">Default</span>
+            <span class="badge badge--primary">New</span>
+            <span class="badge badge--highlight"><i class="status-dot"></i>Live</span>
+            <span class="badge badge--success">Passed</span>
+            <span class="badge badge--warning">Needs review</span>
+            <span class="badge badge--danger">Failed</span>
+            <span class="badge badge--mono">v2.4.1</span>
+            <kbd>⌘</kbd><kbd>K</kbd>
+          </div>
+          <div class="auto-grid" style="--min: 15rem;">
+            <div class="field">
+              <label class="label" for="demo-email">Work email</label>
+              <input class="input" id="demo-email" type="email" placeholder="you@studio.com" autocomplete="email">
+              <span class="hint">We only use this for workspace invites.</span>
+            </div>
+            <div class="field">
+              <label class="label" for="demo-role">Role</label>
+              <select class="select" id="demo-role" aria-describedby="role-hint">
+                <option>Product designer</option>
+                <option>Frontend engineer</option>
+                <option>Founder</option>
+              </select>
+              <span class="hint" id="role-hint">Controls which starter blocks you see.</span>
+            </div>
+            <div class="field" data-invalid="true">
+              <label class="label" for="demo-error">Workspace slug</label>
+              <input class="input" id="demo-error" value="design studio" aria-invalid="true" aria-describedby="slug-error">
+              <span class="error" id="slug-error">Use lowercase letters, numbers and hyphens only.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="specimen-block" id="cards">
+        <h2>04 · Cards, bento &amp; proof</h2>
+        <p>Cards are containers for a single idea. Variation comes from span and content, not from decorative noise.</p>
+        <div class="bento">
+          <article class="card card--interactive bento__item bento__item--two-thirds reveal" data-glow>
+            <div class="card__eyebrow">Pattern 01</div>
+            <h3 style="font-size: var(--text-3xl); margin-bottom: .75rem;">Show the product doing the work.</h3>
+            <p class="card__text measure" style="font-size: var(--text-base);">Replace abstract claims with a framed, legible product moment. One strong interface screenshot or live demo beats six floating widgets.</p>
+            <div class="card__footer">
+              <span class="badge badge--primary">Big product screenshots</span>
+              <a class="link-arrow" href="#agent">See agent patterns</a>
+            </div>
+          </article>
+          <article class="card bento__item bento__item--third card--inverse reveal" style="--reveal-delay: 70ms;">
+            <div class="card__eyebrow" style="color: inherit; opacity: .55;">Specimen stat</div>
+            <div class="stat">
+              <span class="stat__value"><span data-count-to="1201" data-duration="1100">1,201</span></span>
+              <span class="stat__label" style="color: inherit; opacity: .68;">analysed site styles in the offline Refero catalog</span>
+            </div>
+            <div class="card__footer" style="border-color: rgba(255,255,255,.14);">
+              <span class="badge badge--mono" style="background: transparent; color: inherit; border-color: rgba(255,255,255,.2);">data-backed</span>
+            </div>
+          </article>
+          <article class="card card--interactive bento__item bento__item--third reveal" data-glow>
+            <span class="card__icon" aria-hidden="true">◈</span>
+            <h3 class="card__title">Constraint is a feature</h3>
+            <p class="card__text">One type family with range, one accent color, and generous negative space outperform a pile of effects.</p>
+          </article>
+          <article class="card card--interactive bento__item bento__item--third reveal" data-glow style="--reveal-delay: 70ms;">
+            <span class="card__icon" aria-hidden="true">⌁</span>
+            <h3 class="card__title">Motion earns attention</h3>
+            <p class="card__text">Animate what changed, where it came from, and what happens next. Everything else can stay still.</p>
+          </article>
+          <article class="card card--interactive bento__item bento__item--third reveal" data-glow style="--reveal-delay: 140ms;">
+            <span class="card__icon" aria-hidden="true">▤</span>
+            <h3 class="card__title">States are the interface</h3>
+            <p class="card__text">Empty, loading, streaming, partial, error, denied, done. Design them before polishing the happy path.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="specimen-block" id="agent">
+        <h2>05 · Agent interface patterns</h2>
+        <p>The recurring vocabulary across Kokonut UI Pro, HeroUI Pro, Cult UI, and Fragments UI, rendered with the base tokens.</p>
+
+        <div class="grid-2">
+          <div class="demo-canvas stack" style="--stack-gap: 1.25rem; align-content: start;">
+            <div>
+              <p class="eyebrow">Pattern A · Composer</p>
+              <p class="hint mt-2">Input grows; tools sit low-left; send becomes stop while streaming.</p>
+            </div>
+            <form class="prompt-composer" onsubmit="return false;">
+              <label class="sr-only" for="prompt-demo">Ask the agent</label>
+              <textarea class="prompt-composer__input" id="prompt-demo" rows="2" placeholder="Ask the agent to research, build or edit…">Turn our research notes into a launch page outline.</textarea>
+              <div class="prompt-composer__toolbar">
+                <div class="prompt-composer__tools">
+                  <button class="icon-btn" type="button" aria-label="Attach file" title="Attach file">＋</button>
+                  <button class="chip" type="button">Research <span aria-hidden="true">⌄</span></button>
+                  <button class="chip" type="button">Auto model <span aria-hidden="true">⌄</span></button>
+                </div>
+                <button class="prompt-composer__send" type="submit" aria-label="Send prompt">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5"/></svg>
+                </button>
+              </div>
+            </form>
+            <div class="suggestion-chips">
+              <button class="chip" type="button">↗ Outline a launch page</button>
+              <button class="chip" type="button">↗ Audit accessibility</button>
+              <button class="chip" type="button">↗ Compare pricing layouts</button>
+            </div>
+            <p class="hint">Enter to send · Shift+Enter for a new line · Drop files anywhere</p>
+          </div>
+
+          <div class="demo-canvas stack" style="--stack-gap: 1.25rem; align-content: start;">
+            <div>
+              <p class="eyebrow">Pattern B · Run trace &amp; approval</p>
+              <p class="hint mt-2">Show progress as steps, keep tool output collapsed, ask before side effects.</p>
+            </div>
+            <ol class="run-steps">
+              <li class="run-step" data-state="done"><span class="run-step__marker" aria-hidden="true">✓</span><div><div class="run-step__label">Read 18 research notes</div><div class="run-step__note">4 site docs · 14 references</div></div><time>1.2s</time></li>
+              <li class="run-step" data-state="done"><span class="run-step__marker" aria-hidden="true">✓</span><div><div class="run-step__label">Cluster component patterns</div><div class="run-step__note">Selected 8 landing sections</div></div><time>2.8s</time></li>
+              <li class="run-step" data-state="active"><span class="run-step__marker" aria-hidden="true">●</span><div><div class="run-step__label">Draft page outline</div><div class="run-step__note">Writing section hierarchy…</div></div><time>now</time></li>
+            </ol>
+            <details class="tool-call">
+              <summary><span class="status-dot" style="color: var(--color-success);"></span> read_file · references/landing-page-blueprint.md</summary>
+              <div class="tool-call__body">Loaded 14 sections, 6 quality gates and 3 narrative variants.</div>
+            </details>
+            <div class="approval-card">
+              <div class="approval-card__head">
+                <span class="badge badge--warning" aria-hidden="true">!</span>
+                <div>
+                  <div class="approval-card__title">Publish outline to shared workspace?</div>
+                  <div class="approval-card__detail">This will create a new document visible to 12 teammates.</div>
+                </div>
+              </div>
+              <div class="approval-card__actions">
+                <button class="btn btn--primary btn--sm" type="button">Approve publish</button>
+                <button class="btn btn--secondary btn--sm" type="button">Edit first</button>
+                <button class="btn btn--ghost btn--sm" type="button">Deny</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo-canvas mt-4">
+          <p class="eyebrow mb-4">Pattern C · Thread, thinking, streaming &amp; sources</p>
+          <div class="chat-thread">
+            <div class="message message--user">
+              <div class="message__body"><p>What should the launch page lead with?</p></div>
+              <span class="avatar" aria-hidden="true">You</span>
+            </div>
+            <div class="message">
+              <span class="avatar" aria-hidden="true" style="background: var(--color-primary); color: var(--color-primary-fg);">AI</span>
+              <div class="message__body">
+                <div class="message__meta"><span>Design agent</span><span>·</span><span>2 sources</span></div>
+                <p>Lead with the outcome your visitor is trying to reach, then prove it with the product itself. The hero should name the job in plain language before introducing a single feature.</p>
+                <p>Pair the headline with one concrete product moment, not a carousel. Save the deeper architecture for the sections that follow.<span class="stream-caret" aria-hidden="true"></span></p>
+                <div class="source-list" aria-label="Sources">
+                  <a class="source-pill" href="#type"><span aria-hidden="true">↗</span><span>Refero · AI startup styles</span></a>
+                  <a class="source-pill" href="#cards"><span aria-hidden="true">↗</span><span>References · landing blueprint</span></a>
+                </div>
+              </div>
+            </div>
+            <div class="message">
+              <span class="avatar" aria-hidden="true" style="background: var(--color-highlight); color: var(--color-highlight-fg);">AI</span>
+              <div class="message__body">
+                <div class="message__meta"><span>Research agent</span></div>
+                <div class="thinking" role="status" aria-live="polite">
+                  <span class="thinking__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span>Checking three landing-page references</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="specimen-block" id="commerce">
+        <h2>06 · Pricing &amp; FAQ</h2>
+        <p>Plans are columns, differences are rows, and the featured plan earns emphasis through border and copy — not a rainbow of badges.</p>
+        <div class="pricing-grid">
+          <article class="card pricing-card">
+            <div class="card__eyebrow">Starter</div>
+            <h3 class="card__title">For first experiments</h3>
+            <p class="card__text">One project, core components, community support.</p>
+            <div class="pricing-card__price">$0 <small>forever</small></div>
+            <ul><li>1 active project</li><li>Core component library</li><li>Community support</li></ul>
+            <button class="btn btn--secondary btn--block" type="button">Start free</button>
+          </article>
+          <article class="card pricing-card pricing-card--featured">
+            <div class="cluster" style="justify-content: space-between;"><div class="card__eyebrow" style="margin:0;">Studio</div><span class="badge badge--highlight">Most popular</span></div>
+            <h3 class="card__title" style="margin-top:.75rem;">For teams shipping weekly</h3>
+            <p class="card__text">Unlimited projects, shared patterns and review tools.</p>
+            <div class="pricing-card__price">$24 <small>per seat / month</small></div>
+            <ul><li>Unlimited projects</li><li>Shared design tokens</li><li>Review &amp; approval flows</li><li>Priority support</li></ul>
+            <button class="btn btn--primary btn--block" type="button">Choose Studio</button>
+          </article>
+          <article class="card pricing-card">
+            <div class="card__eyebrow">Enterprise</div>
+            <h3 class="card__title">For governed organizations</h3>
+            <p class="card__text">Security review, SSO and custom pattern governance.</p>
+            <div class="pricing-card__price">Custom</div>
+            <ul><li>Everything in Studio</li><li>SSO &amp; audit logs</li><li>Dedicated onboarding</li></ul>
+            <button class="btn btn--secondary btn--block" type="button">Talk to sales</button>
+          </article>
+        </div>
+        <div class="faq mt-8">
+          <details open><summary>Can I use this system in any framework?</summary><p>Yes. Tokens and primitives are plain CSS, motion helpers are dependency-free JavaScript, and the reference docs include recipes for React/Tailwind registries and motion libraries.</p></details>
+          <details><summary>Why not install every component library?</summary><p>Pick one primary registry per surface, one motion library per project, and copy only the components that fit the chosen style direction. Every added dependency must justify its weight.</p></details>
+          <details><summary>What about reduced motion?</summary><p>All helpers check <code>prefers-reduced-motion</code>; content remains visible without JavaScript, and decorative effects pause when motion is reduced.</p></details>
+        </div>
+      </section>
+
+      <section class="specimen-block" id="footer-demo" style="border-bottom: 0;">
+        <h2>07 · Section header &amp; proof</h2>
+        <div class="section-head section-head--center reveal">
+          <p class="eyebrow">Section anatomy</p>
+          <h2>Eyebrow, claim, proof, action.</h2>
+          <p>This four-part structure appears throughout the research. Anything that doesn’t help a visitor believe or act is decoration.</p>
+        </div>
+        <div class="quote reveal">
+          <blockquote>“The best agent interface is not a chat box with a product around it. It is a product whose work becomes visible, steerable, and reversible.”</blockquote>
+          <footer><span class="avatar avatar--sm">DI</span><span><strong>Design Intelligence synthesis</strong><br>Sourced from 4 agent UI libraries</span></footer>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__grid">
+      <div>
+        <a class="brand" href="#main"><span class="brand__mark" aria-hidden="true">DI</span>Design Intelligence</a>
+        <p class="hint mt-4" style="max-width: 30ch;">Repo-local design guidance and assets. This specimen sheet is an internal baseline, not the final landing or component page.</p>
+      </div>
+      <div><h3>System</h3><ul><li><a href="tokens.css">tokens.css</a></li><li><a href="base.css">base.css</a></li><li><a href="components.css">components.css</a></li><li><a href="motion.js">motion.js</a></li></ul></div>
+      <div><h3>References</h3><ul><li><a href="../references/visual-foundations.md">Visual foundations</a></li><li><a href="../references/agent-ai-ui-patterns.md">Agent UI patterns</a></li><li><a href="../references/motion-cookbook.md">Motion cookbook</a></li><li><a href="../references/landing-page-blueprint.md">Landing blueprint</a></li></ul></div>
+      <div><h3>Research</h3><ul><li><a href="../research/refero/style-atlas.md">Style atlas</a></li><li><a href="../research/refero/refero-stats.json">Refero stats</a></li><li><a href="../research/README.md">Source notes</a></li><li><a href="../AGENTS.md">AGENTS.md</a></li></ul></div>
+    </div>
+    <div class="container site-footer__bottom"><span>Internal specimen · v1.0</span><span>Built from the research in this repository.</span></div>
+  </footer>
+
+  <script src="motion.js" defer></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      window.DesignMotion.init();
+      var root = document.documentElement;
+      var toggle = document.getElementById("theme-toggle");
+      var stored = null;
+      try { stored = localStorage.getItem("di-theme"); } catch (e) {}
+      if (stored === "dark") { root.setAttribute("data-theme", "dark"); toggle.setAttribute("aria-pressed", "true"); }
+      toggle.addEventListener("click", function () {
+        var dark = root.getAttribute("data-theme") === "dark";
+        if (dark) { root.removeAttribute("data-theme"); } else { root.setAttribute("data-theme", "dark"); }
+        toggle.setAttribute("aria-pressed", dark ? "false" : "true");
+        try { localStorage.setItem("di-theme", dark ? "light" : "dark"); } catch (e) {}
+      });
+    });
+  </script>
+</body>
+</html>

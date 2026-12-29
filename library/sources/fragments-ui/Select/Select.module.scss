@@ -1,0 +1,225 @@
+@use "../../tokens/variables" as *;
+@use "../../tokens/measurements.generated" as measurements;
+@use "../../tokens/mixins" as *;
+@use "../../recipes/action";
+@use "../../recipes/field";
+@use "../../recipes/layout";
+@use "../../recipes/popup";
+
+@layer fui.tokens, fui.base, fui.components;
+
+@layer fui.components {
+  // The trigger is the field shell Input draws: band fill, the 3:1 field
+  // edge, the control radius, the shared track. Open darkens the edge to the
+  // hover colour and holds it; the focus ring stays for the keyboard.
+  .trigger {
+    @include button-reset;
+    @include interactive-base;
+    @include field.size("md", $typed: false);
+    @include field.shell;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: action.gap("md");
+    width: 100%;
+    min-width: layout.measure("field-minimum");
+    text-align: start;
+
+    &[data-size="xs"] {
+      @include field.size-xs($typed: false);
+
+      gap: action.gap("sm");
+    }
+
+    &[data-size="sm"] {
+      @include field.size("sm", $typed: false);
+
+      gap: action.gap("sm");
+    }
+
+    &[data-size="lg"] {
+      @include field.size("lg", $typed: false);
+
+      gap: action.gap("lg");
+    }
+
+    @include field.hover-state;
+
+    &[data-popup-open]:not([data-readonly]) {
+      border-color: color-mix(
+        in oklab,
+        var(--fui-text-primary, #{$fui-text-primary}) 55%,
+        var(--fui-field-border, #{$fui-field-border})
+      );
+    }
+
+    &:focus-visible {
+      @include field.focus-state;
+    }
+
+    // Read-only still opens to show the choices, so it needs its own cue: the
+    // dashed edge, and no caret promising a change.
+    &[data-readonly] {
+      @include field.readonly-state;
+    }
+
+    &:is([aria-invalid="true"], [data-invalid]) {
+      @include field.invalid-state;
+
+      &:focus-visible {
+        @include field.invalid-focus-state;
+      }
+    }
+
+    &:is(:disabled, [data-disabled]) {
+      @include field.disabled-state;
+    }
+
+    @include high-contrast-outline;
+  }
+
+  // Leading adornment on the trigger
+  .triggerIcon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    color: var(--fui-text-tertiary, $fui-text-tertiary);
+  }
+
+  // Value display
+  .value {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+
+    &[data-placeholder] {
+      color: var(--fui-text-tertiary, $fui-text-tertiary);
+    }
+  }
+
+  // Placeholder text
+  .placeholder {
+    color: var(--fui-text-tertiary, $fui-text-tertiary);
+  }
+
+  // The qualifier on an option — recessed, because it tells you which one this is
+  // rather than being the thing you are choosing.
+  .hint {
+    margin-inline-start: var(--fui-raw-space-6, #{measurements.raw-space(6)});
+    color: var(--fui-text-tertiary, $fui-text-tertiary);
+    font-weight: var(--fui-font-weight-normal, $fui-font-weight-normal);
+  }
+
+  // The caret: ink 2, no turn when open (small floating things do not move).
+  .icon {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    color: var(--fui-text-secondary, $fui-text-secondary);
+
+    svg {
+      @include action.glyph("sm");
+    }
+
+    [data-readonly] > & {
+      display: none;
+    }
+  }
+
+  // The leading glyph follows the action glyph ladder; the caret sits one step
+  // under it, so the value leads.
+  .triggerIcon svg {
+    @include action.glyph("md");
+  }
+
+  .trigger[data-size="xs"] .triggerIcon svg {
+    @include action.glyph("micro");
+  }
+
+  .trigger[data-size="sm"] .triggerIcon svg {
+    @include action.glyph("sm");
+  }
+
+  .trigger[data-size="lg"] .triggerIcon svg {
+    @include action.glyph("lg");
+  }
+
+  .trigger:is([data-size="xs"], [data-size="sm"]) .icon svg {
+    @include action.glyph("micro");
+  }
+
+  .trigger[data-size="lg"] .icon svg {
+    @include action.glyph("md");
+  }
+
+  // Positioner — z-index must exceed Dialog positioner (51)
+  .positioner {
+    z-index: var(--fui-overlay-layer-anchored, #{$fui-overlay-layer-anchored});
+  }
+
+  // Popup container
+  .popup {
+    @include popup.container;
+    @include popup.viewport;
+
+    min-width: var(--anchor-width);
+
+    @include popup.motion;
+  }
+
+  // Individual option
+  .item {
+    @include popup.row;
+
+    // Base UI sets [data-highlighted] on pointer-hover AND keyboard nav → one indicator.
+    &[data-highlighted] {
+      @include popup.highlight-state;
+    }
+
+    // The highlight paints over the selection wash, so a selected row keeps its
+    // wash and ring while highlighted.
+    &[data-selected] {
+      @include popup.selected-state;
+    }
+
+    &[data-disabled] {
+      @include popup.disabled-state;
+    }
+  }
+
+  // The check on the chosen row, in ink 1, at the row end: with the wash and
+  // the ring it is the third mark, never the only one.
+  .itemIndicator {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    margin-inline-start: auto;
+    color: var(--fui-text-primary, $fui-text-primary);
+
+    svg {
+      @include action.glyph("sm");
+    }
+  }
+
+  // Group container
+  .group {
+    &:not(:first-child)::before {
+      content: "";
+      display: block;
+      @include popup.group-separator;
+    }
+  }
+
+  // Group label
+  .groupLabel {
+    @include popup.group-label;
+  }
+}

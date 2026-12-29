@@ -1,0 +1,175 @@
+@use "../../tokens/variables" as *;
+@use "../../tokens/measurements.generated" as measurements;
+@use "../../recipes/action" as action;
+@use "../../recipes/feedback" as feedback;
+@use "../../recipes/layout" as layout;
+@use "../../recipes/typography" as typography;
+@use "../../recipes/working" as working;
+
+@layer fui.tokens, fui.base, fui.components;
+
+@layer fui.components {
+  @include working.keyframes;
+
+  .message {
+    display: flex;
+    gap: layout.gap("sm");
+    min-inline-size: 0;
+  }
+
+  // The user's bubble sits at the end; the reply is flush and full width.
+  .message[data-from="user"] {
+    flex-direction: row-reverse;
+    margin-inline-start: auto;
+    // Cap against the conversation, not the bubble's own shrink-wrapped width.
+    max-inline-size: 80%;
+  }
+
+  .body {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: layout.gap("xs");
+    min-inline-size: 0;
+  }
+
+  .message[data-from="user"] .body {
+    align-items: flex-end;
+  }
+
+  .content {
+    @include typography.role("body-compact");
+
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    color: var(--fui-text-primary, $fui-text-primary);
+    overflow-wrap: anywhere;
+  }
+
+  // The bubble: the band with a hairline edge and the surface corner, the
+  // same grammar as CodeBlock, so it reads on the canvas and on a sheet.
+  .message[data-from="user"] .content {
+    padding-block: layout.gap("sm");
+    padding-inline: layout.gap("md");
+    border: var(--fui-stroke-hairline, $fui-stroke-hairline) solid var(--fui-border, $fui-border);
+    border-radius: var(--fui-radius-surface, $fui-radius-surface);
+    background-color: var(--fui-bg-secondary, $fui-bg-secondary);
+  }
+
+  .text {
+    white-space: pre-wrap;
+  }
+
+  // Streaming: the work wash and sweep play over the reply (held still under
+  // reduced motion), with a still caret in ink 1 after the last word.
+  .message[data-status="streaming"] .content {
+    @include working.area;
+
+    border-radius: var(--fui-radius-surface, $fui-radius-surface);
+  }
+
+  .caret {
+    display: inline-block;
+    block-size: 1em;
+    margin-inline-start: var(--fui-raw-space-2, #{measurements.raw-space(2)});
+    border-inline-start: var(--fui-raw-space-2, #{measurements.raw-space(2)}) solid
+      var(--fui-text-primary, $fui-text-primary);
+    vertical-align: text-bottom;
+  }
+
+  // ============================================
+  // Meta line: time and actions
+  // ============================================
+
+  .meta {
+    display: flex;
+    align-items: center;
+    gap: layout.gap("sm");
+    min-block-size: action.track("micro");
+  }
+
+  .message[data-from="user"] .meta {
+    flex-direction: row-reverse;
+  }
+
+  .timestamp {
+    @include typography.role("caption");
+
+    color: var(--fui-text-tertiary, $fui-text-tertiary);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: layout.gap("xs");
+  }
+
+  // Where a pointer hovers, actions wait for hover or focus; on touch they stay.
+  @media (hover: hover) {
+    .actions {
+      opacity: 0;
+      transition: opacity var(--fui-duration-micro, $fui-duration-micro)
+        var(--fui-ease-standard, $fui-ease-standard);
+    }
+
+    .message:hover .actions,
+    .message:focus-within .actions {
+      opacity: 1;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .actions {
+        transition: none;
+      }
+    }
+  }
+
+  // ============================================
+  // Avatar: opt-in, a rounded square
+  // ============================================
+
+  .avatar {
+    @include typography.role("caption");
+
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    inline-size: action.track("micro");
+    block-size: action.track("micro");
+    overflow: hidden;
+    border-radius: var(--fui-radius-control, $fui-radius-control);
+    background-color: var(--fui-bg-secondary, $fui-bg-secondary);
+    color: var(--fui-text-secondary, $fui-text-secondary);
+  }
+
+  .avatarImage {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+
+  // ============================================
+  // Failure: the errbox under the message; the bubble is never tinted
+  // ============================================
+
+  .error {
+    @include feedback.errbox;
+
+    max-inline-size: 100%;
+  }
+
+  .errorIcon {
+    @include feedback.errbox-icon;
+  }
+
+  .errorWords {
+    @include feedback.errbox-words;
+  }
+
+  .errorActions {
+    @include feedback.errbox-actions;
+  }
+}

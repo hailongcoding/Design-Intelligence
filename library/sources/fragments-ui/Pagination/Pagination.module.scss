@@ -1,0 +1,82 @@
+@use "../../tokens/variables" as *;
+@use "../../tokens/mixins" as *;
+@use "../../tokens/measurements.generated" as measurements;
+@use "../../recipes/action";
+@use "../../recipes/focus";
+@use "../../recipes/layout";
+@use "../../recipes/selection";
+
+@layer fui.tokens, fui.base, fui.components;
+
+@layer fui.components {
+  .pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .list {
+    display: flex;
+    align-items: center;
+    gap: layout.gap("xs");
+    margin: var(--fui-raw-space-0, #{measurements.raw-space(0)});
+    padding: var(--fui-raw-space-0, #{measurements.raw-space(0)});
+    list-style: none;
+  }
+
+  // A page or step: square at the control radius, regular weight, tabular
+  // figures so the row does not shift as the numbers change.
+  .item {
+    @include button-reset;
+    @include action.base;
+    @include action.motion;
+
+    border-radius: var(--fui-radius-control, $fui-radius-control);
+    color: var(--fui-text-primary, $fui-text-primary);
+    font-weight: var(--fui-font-weight-normal, $fui-font-weight-normal);
+    font-variant-numeric: tabular-nums;
+    text-decoration: none;
+
+    // Hover paints over the item, so the current page keeps its wash.
+    @include action.hover {
+      @include selection.hover-tint;
+    }
+
+    @include focus.visible;
+    @include action.disabled;
+  }
+
+  // The current page: the nav marking, at the same weight.
+  .itemActive {
+    @include selection.current;
+    @include high-contrast-outline;
+  }
+
+  // The step caret turns for right-to-left pages.
+  .glyph:dir(rtl) {
+    transform: rotate(180deg);
+  }
+
+  .ellipsis {
+    @include action.base;
+
+    color: var(--fui-text-secondary, $fui-text-secondary);
+    user-select: none;
+  }
+
+  .sm :is(.item, .ellipsis) {
+    @include action.icon-only("sm");
+  }
+
+  .md :is(.item, .ellipsis) {
+    @include action.icon-only("md");
+  }
+
+  .sm .glyph {
+    @include action.glyph("sm");
+  }
+
+  .md .glyph {
+    @include action.glyph("md");
+  }
+}

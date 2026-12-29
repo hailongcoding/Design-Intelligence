@@ -1,0 +1,202 @@
+{
+  "$schema": "../../component-meta.schema.json",
+  "name": "AppShell",
+  "description": "Frames the application with header, sidebar, main and optional aside regions, sharing sidebar state.",
+  "category": "layout",
+  "tags": ["layout", "shell", "scaffold", "dashboard", "app-layout"],
+  "status": "stable",
+  "sourcePath": "src/components/AppShell/index.tsx",
+  "exportName": "AppShell",
+  "propsSummary": [
+    "children: node (required)",
+    "layout: default|sidebar (default: default)",
+    "collapsed / defaultCollapsed / onCollapsedChange: the desktop rail",
+    "open / defaultOpen / onOpenChange: the mobile panel",
+    "collapsible: icon|offcanvas|none (default: icon)",
+    "enableKeyboardShortcut: boolean (default: true)"
+  ],
+  "props": {
+    "children": {
+      "type": "node",
+      "description": "AppShell.Header, AppShell.Sidebar, AppShell.Main, AppShell.Aside",
+      "required": true
+    },
+    "layout": {
+      "type": "enum",
+      "description": "`default`: the header spans the top. `sidebar`: the rail runs the full height and the header sits beside it.",
+      "default": "default",
+      "required": false,
+      "values": ["default", "sidebar"]
+    },
+    "collapsed": {
+      "type": "boolean",
+      "description": "Desktop: the rail is collapsed (controlled)",
+      "required": false
+    },
+    "defaultCollapsed": {
+      "type": "boolean",
+      "description": "Desktop: the rail starts collapsed",
+      "default": false,
+      "required": false
+    },
+    "onCollapsedChange": {
+      "type": "function",
+      "description": "Called when the rail collapses or expands",
+      "required": false
+    },
+    "open": {
+      "type": "boolean",
+      "description": "Mobile: the panel is open (controlled)",
+      "required": false
+    },
+    "defaultOpen": {
+      "type": "boolean",
+      "description": "Mobile: the panel starts open",
+      "default": false,
+      "required": false
+    },
+    "onOpenChange": {
+      "type": "function",
+      "description": "Called when the mobile panel opens or closes",
+      "required": false
+    },
+    "collapsible": {
+      "type": "enum",
+      "description": "How the rail collapses: to its glyphs, off the canvas, or never",
+      "default": "icon",
+      "required": false,
+      "values": ["icon", "offcanvas", "none"]
+    },
+    "enableKeyboardShortcut": {
+      "type": "boolean",
+      "description": "Toggle the sidebar with Cmd/Ctrl+B",
+      "default": true,
+      "required": false
+    }
+  },
+  "usage": {
+    "when": [
+      "Dashboards and internal tools",
+      "Apps with persistent sidebar navigation",
+      "Layouts needing header, sidebar and main together",
+      "Navigation that must become a modal panel on small screens"
+    ],
+    "whenNot": [
+      "Marketing and landing pages",
+      "Content-first sites with no app navigation",
+      "Single-screen tools with no chrome"
+    ],
+    "guidelines": [
+      "Put a Main inside AppShell.Main: Main owns the 16 gutter and the <main> landmark; the slot adds neither",
+      "AppShell is the Sidebar.Provider: set sidebar state here, not on AppShell.Sidebar",
+      "Columns follow the slots' own token widths, so collapsing is instant and an absent slot takes no room",
+      "Every region is canvas, the aside included; hairlines separate them",
+      "Header.Trigger shows on small screens and when the rail is off the canvas",
+      "The aside drops under main below lg"
+    ],
+    "accessibility": [
+      "AppShell.Header is the banner landmark; a Header inside it renders a div",
+      "Main renders <main id=\"main-content\"> for Header.SkipLink",
+      "Below md the sidebar is a modal dialog with a focus trap, Escape and a scrim",
+      "Cmd/Ctrl+B toggles the sidebar"
+    ]
+  },
+  "examples": [
+    {
+      "name": "Default Layout",
+      "description": "Header across the top, the rail below it, the page beside it.",
+      "code": "import { ChartBar as OverviewIcon, GitPullRequest as PullRequestIcon, ListChecks as FindingsIcon, Palette as TokensIcon } from \"@phosphor-icons/react\";\nimport { AppShell } from '@/components/AppShell';\nimport { Avatar } from '@/components/Avatar';\nimport { Badge } from '@/components/Badge';\nimport { Header } from '@/components/Header';\nimport { Input } from '@/components/Input';\nimport { Main } from '@/components/Main';\nimport { Sidebar } from '@/components/Sidebar';\nimport { Table } from '@/components/Table';\n\nconst checks = [\n  { repo: 'web', result: <Badge tone=\"success\">Passing</Badge> },\n  { repo: 'checkout', result: <Badge tone=\"warning\">3 findings</Badge> },\n  { repo: 'marketing', result: <Badge tone=\"success\">Passing</Badge> },\n];\n\n<AppShell>\n  <AppShell.Header>\n    <Header>\n      <Header.SkipLink />\n      <Header.Trigger />\n      <Header.Brand href=\"/\">Fragments</Header.Brand>\n      <Header.Search expandable>\n        <Input placeholder=\"Search…\" aria-label=\"Search\" />\n      </Header.Search>\n      <Header.Actions>\n        <Avatar name=\"Alice Johnson\" size=\"sm\" />\n      </Header.Actions>\n    </Header>\n  </AppShell.Header>\n  <AppShell.Sidebar>\n    <Sidebar.Nav>\n      <Sidebar.Section label=\"Workspace\">\n        <Sidebar.Item icon={<OverviewIcon />} href=\"/overview\" active>Overview</Sidebar.Item>\n        <Sidebar.Item icon={<FindingsIcon />} href=\"/findings\" badge=\"3\">Findings</Sidebar.Item>\n        <Sidebar.Item icon={<PullRequestIcon />} href=\"/pull-requests\">Pull requests</Sidebar.Item>\n        <Sidebar.Item icon={<TokensIcon />} href=\"/tokens\">Tokens</Sidebar.Item>\n      </Sidebar.Section>\n    </Sidebar.Nav>\n  </AppShell.Sidebar>\n  <AppShell.Main>\n    <Main>\n      <Main.Header>\n        <Main.Title>Overview</Main.Title>\n        <Main.Description>Each repository is checked on every pull request.</Main.Description>\n      </Main.Header>\n      <Main.Content>\n        <Table aria-label=\"Latest checks\">\n          <Table.Head>\n            <Table.Row>\n              <Table.HeaderCell>Repository</Table.HeaderCell>\n              <Table.HeaderCell>Last check</Table.HeaderCell>\n            </Table.Row>\n          </Table.Head>\n          <Table.Body>\n            {checks.map((check) => (\n              <Table.Row key={check.repo}>\n                <Table.Cell>{check.repo}</Table.Cell>\n                <Table.Cell>{check.result}</Table.Cell>\n              </Table.Row>\n            ))}\n          </Table.Body>\n        </Table>\n      </Main.Content>\n    </Main>\n  </AppShell.Main>\n</AppShell>"
+    },
+    {
+      "name": "Dashboard",
+      "description": "Full-height rail with the brand and grouped sections, a header with search and actions, a page of metrics.",
+      "code": "import { ChartBar as OverviewIcon, Gear as SettingsIcon, GitPullRequest as PullRequestIcon, ListChecks as FindingsIcon, Palette as TokensIcon } from \"@phosphor-icons/react\";\nimport { AppShell } from '@/components/AppShell';\nimport { Avatar } from '@/components/Avatar';\nimport { Button } from '@/components/Button';\nimport { Card } from '@/components/Card';\nimport { Grid } from '@/components/Grid';\nimport { Header } from '@/components/Header';\nimport { Input } from '@/components/Input';\nimport { Main } from '@/components/Main';\nimport { Sidebar } from '@/components/Sidebar';\nimport { Text } from '@/components/Text';\n\nconst metrics = [\n  { value: '94%', label: 'Component coverage' },\n  { value: '3', label: 'Open findings' },\n];\n\n<AppShell layout=\"sidebar\">\n  <AppShell.Header>\n    <Header>\n      <Header.SkipLink />\n      <Header.Trigger />\n      <Header.Search expandable>\n        <Input placeholder=\"Search…\" aria-label=\"Search\" />\n      </Header.Search>\n      <Header.Actions>\n        <Button>New check</Button>\n        <Avatar name=\"Alice Johnson\" size=\"sm\" />\n      </Header.Actions>\n    </Header>\n  </AppShell.Header>\n  <AppShell.Sidebar>\n    <Sidebar.Header>Fragments</Sidebar.Header>\n    <Sidebar.Nav>\n      <Sidebar.Section label=\"Workspace\">\n        <Sidebar.Item icon={<OverviewIcon />} href=\"/overview\" active>Overview</Sidebar.Item>\n        <Sidebar.Item icon={<FindingsIcon />} href=\"/findings\" badge=\"3\">Findings</Sidebar.Item>\n        <Sidebar.Item icon={<PullRequestIcon />} href=\"/pull-requests\">Pull requests</Sidebar.Item>\n      </Sidebar.Section>\n      <Sidebar.Section label=\"Design system\">\n        <Sidebar.Item icon={<TokensIcon />} href=\"/tokens\">Tokens</Sidebar.Item>\n        <Sidebar.Item icon={<SettingsIcon />} href=\"/settings\">Settings</Sidebar.Item>\n      </Sidebar.Section>\n    </Sidebar.Nav>\n    <Sidebar.Footer>\n      <Sidebar.CollapseToggle />\n    </Sidebar.Footer>\n  </AppShell.Sidebar>\n  <AppShell.Main>\n    <Main>\n      <Main.Header>\n        <Main.Title>Overview</Main.Title>\n        <Main.Description>Three repositories, checked on every pull request.</Main.Description>\n      </Main.Header>\n      <Main.Content>\n        <Grid columns={2} gap=\"md\">\n          {metrics.map((metric) => (\n            <Card key={metric.label}>\n              <Card.Body>\n                <Text as=\"p\" type=\"display\" tabularNums>{metric.value}</Text>\n                <Text as=\"p\" color=\"secondary\">{metric.label}</Text>\n              </Card.Body>\n            </Card>\n          ))}\n        </Grid>\n      </Main.Content>\n    </Main>\n  </AppShell.Main>\n</AppShell>"
+    },
+    {
+      "name": "With Aside Panel",
+      "description": "A details panel beside the page, at the wide sidebar width: the list stays in view while one item is open.",
+      "code": "import { AppShell } from '@/components/AppShell';\nimport { Badge } from '@/components/Badge';\nimport { Button } from '@/components/Button';\nimport { Header } from '@/components/Header';\nimport { Main } from '@/components/Main';\nimport { Stack } from '@/components/Stack';\nimport { Table } from '@/components/Table';\nimport { Text } from '@/components/Text';\n\nconst findings = [\n  { rule: 'Raw color value', file: 'Checkout.tsx' },\n  { rule: 'Unknown spacing token', file: 'Cart.tsx' },\n  { rule: 'Button without a label', file: 'Header.tsx' },\n];\n\n<AppShell>\n  <AppShell.Header>\n    <Header>\n      <Header.SkipLink />\n      <Header.Brand href=\"/\">Fragments</Header.Brand>\n    </Header>\n  </AppShell.Header>\n  <AppShell.Main>\n    <Main>\n      <Main.Header>\n        <Main.Title>Findings</Main.Title>\n      </Main.Header>\n      <Main.Content>\n        <Table aria-label=\"Open findings\">\n          <Table.Head>\n            <Table.Row>\n              <Table.HeaderCell>Rule</Table.HeaderCell>\n              <Table.HeaderCell>File</Table.HeaderCell>\n            </Table.Row>\n          </Table.Head>\n          <Table.Body>\n            {findings.map((finding) => (\n              <Table.Row key={finding.rule}>\n                <Table.Cell>{finding.rule}</Table.Cell>\n                <Table.Cell>{finding.file}</Table.Cell>\n              </Table.Row>\n            ))}\n          </Table.Body>\n        </Table>\n      </Main.Content>\n    </Main>\n  </AppShell.Main>\n  <AppShell.Aside aria-label=\"Finding details\">\n    <Main as=\"div\">\n      <Main.Content>\n        <Stack gap=\"md\" align=\"start\">\n          <Stack gap=\"xs\">\n            <Text as=\"h2\" type=\"title\">Raw color value</Text>\n            <Text color=\"secondary\">Checkout.tsx, line 42</Text>\n          </Stack>\n          <Badge tone=\"warning\">Tokens</Badge>\n          <Text as=\"p\" color=\"secondary\">#1C1916 matches the text-primary token. Use the token so a theme change reaches this button.</Text>\n          <Button>Open fix PR</Button>\n        </Stack>\n      </Main.Content>\n    </Main>\n  </AppShell.Aside>\n</AppShell>"
+    },
+    {
+      "name": "Offcanvas Rail",
+      "description": "Collapsing takes the rail off the canvas for reading; Header.Trigger brings it back.",
+      "code": "import { BookOpen as GuideIcon, FileText as ReferenceIcon } from \"@phosphor-icons/react\";\nimport { AppShell } from '@/components/AppShell';\nimport { Header } from '@/components/Header';\nimport { Main } from '@/components/Main';\nimport { Sidebar } from '@/components/Sidebar';\nimport { Text } from '@/components/Text';\n\n<AppShell collapsible=\"offcanvas\" defaultCollapsed>\n  <AppShell.Header>\n    <Header>\n      <Header.SkipLink />\n      <Header.Trigger />\n      <Header.Brand href=\"/\">Fragments</Header.Brand>\n    </Header>\n  </AppShell.Header>\n  <AppShell.Sidebar>\n    <Sidebar.Nav>\n      <Sidebar.Section label=\"Guides\">\n        <Sidebar.Item icon={<GuideIcon />} href=\"/guides/components\" active>Choosing components</Sidebar.Item>\n        <Sidebar.Item icon={<GuideIcon />} href=\"/guides/tokens\">Adopting tokens</Sidebar.Item>\n      </Sidebar.Section>\n      <Sidebar.Section label=\"Reference\">\n        <Sidebar.Item icon={<ReferenceIcon />} href=\"/reference/rules\">Rules</Sidebar.Item>\n      </Sidebar.Section>\n    </Sidebar.Nav>\n  </AppShell.Sidebar>\n  <AppShell.Main>\n    <Main measure=\"narrow\">\n      <Main.Header>\n        <Main.Title>Choosing components</Main.Title>\n        <Main.Description>The rail stays off the canvas while you read; the menu button brings it back.</Main.Description>\n      </Main.Header>\n      <Main.Content>\n        <Text as=\"p\">Start from the components your product already has. Build a new one only when nothing fits, so every screen keeps one look and one behaviour.</Text>\n      </Main.Content>\n    </Main>\n  </AppShell.Main>\n</AppShell>"
+    }
+  ],
+  "relations": [
+    {
+      "component": "Theme",
+      "relationship": "parent",
+      "note": "AppShell sits inside the Theme provider"
+    },
+    {
+      "component": "Header",
+      "relationship": "child",
+      "note": "Header goes inside AppShell.Header"
+    },
+    {
+      "component": "Sidebar",
+      "relationship": "child",
+      "note": "Sidebar content goes inside AppShell.Sidebar; AppShell is its provider"
+    },
+    {
+      "component": "Main",
+      "relationship": "child",
+      "note": "Main goes inside AppShell.Main and owns the gutter and the <main> landmark"
+    }
+  ],
+  "ai": {
+    "compositionPattern": "compound",
+    "subComponents": ["Header", "Sidebar", "Main", "Aside"],
+    "commonPatterns": [
+      "<AppShell><AppShell.Header><Header>{bar}</Header></AppShell.Header><AppShell.Sidebar>{nav}</AppShell.Sidebar><AppShell.Main><Main>{page}</Main></AppShell.Main></AppShell>",
+      "<AppShell layout=\"sidebar\" collapsible=\"offcanvas\"><AppShell.Header><Header><Header.Trigger />{bar}</Header></AppShell.Header><AppShell.Sidebar>{nav}</AppShell.Sidebar><AppShell.Main><Main>{page}</Main></AppShell.Main></AppShell>"
+    ]
+  },
+  "provenance": {
+    "source": "migrated",
+    "verified": false,
+    "frameworkSupport": "native",
+    "extractedAt": "2026-03-13T23:18:50.550Z"
+  },
+  "cssVariables": [
+    "--fui-app-canvas-bg",
+    "--fui-appshell-sidebar-width-wide",
+    "--fui-border",
+    "--fui-header-z-index",
+    "--fui-stroke-hairline",
+    "--fui-text-primary"
+  ],
+  "attributes": [
+    {
+      "name": "data-layout",
+      "value": "default",
+      "fixture": "populated"
+    },
+    {
+      "name": "data-sidebar-state",
+      "value": "expanded",
+      "fixture": "populated"
+    },
+    {
+      "name": "data-slot",
+      "value": "app-shell",
+      "fixture": "populated"
+    },
+    {
+      "name": "data-slot",
+      "value": "scroll-area",
+      "fixture": "populated"
+    },
+    {
+      "name": "data-slot",
+      "value": "scroll-area-viewport",
+      "fixture": "populated"
+    },
+    {
+      "name": "data-slot",
+      "value": "app-shell-main",
+      "fixture": "populated"
+    }
+  ]
+}

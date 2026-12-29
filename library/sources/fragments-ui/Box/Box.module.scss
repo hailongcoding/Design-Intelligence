@@ -1,0 +1,84 @@
+@use "../../recipes/radius";
+@use "../../recipes/surface";
+@use "../../tokens/variables" as *;
+
+@layer fui.tokens, fui.base, fui.components;
+
+// Box puts content on one of the four planes. Layout (Stack, Grid), ink
+// (Text), scrolling (ScrollArea) and shadow (floating surfaces) live elsewhere.
+@layer fui.components {
+  .box {
+    box-sizing: border-box;
+  }
+
+  // Planes: each one resets ink to the primary text colour.
+  .plane-canvas {
+    color: var(--fui-text-primary, #{$fui-text-primary});
+    background-color: var(--fui-app-canvas-bg, #{$fui-body-bg});
+  }
+
+  .plane-band {
+    color: var(--fui-text-primary, #{$fui-text-primary});
+    background-color: var(--fui-bg-secondary, #{$fui-bg-secondary});
+  }
+
+  .plane-surface {
+    color: var(--fui-text-primary, #{$fui-text-primary});
+    background-color: var(--fui-bg-primary, #{$fui-bg-primary});
+  }
+
+  .plane-raised {
+    color: var(--fui-text-primary, #{$fui-text-primary});
+    background-color: var(--fui-bg-elevated, #{$fui-bg-elevated});
+  }
+
+  // The one hairline.
+  .border {
+    border: var(--fui-stroke-hairline, #{$fui-stroke-hairline}) solid
+      var(--fui-border, #{$fui-border});
+  }
+
+  .border-block-start {
+    border-block-start: var(--fui-stroke-hairline, #{$fui-stroke-hairline}) solid
+      var(--fui-border, #{$fui-border});
+  }
+
+  .border-block-end {
+    border-block-end: var(--fui-stroke-hairline, #{$fui-stroke-hairline}) solid
+      var(--fui-border, #{$fui-border});
+  }
+
+  // Corner roles.
+  .radius-none {
+    border-radius: var(--fui-radius-none, #{$fui-radius-none});
+  }
+
+  .radius-control {
+    border-radius: var(--fui-radius-control, #{$fui-radius-control});
+  }
+
+  // A box inset by the compact surface pad inside a surface corner.
+  .radius-nested {
+    border-radius: radius.nested(
+      var(--fui-radius-surface, #{$fui-radius-surface}),
+      surface.inset("compact")
+    );
+  }
+
+  .radius-surface {
+    border-radius: var(--fui-radius-surface, #{$fui-radius-surface});
+  }
+
+  // Inset roles.
+  .inset-none {
+    padding: 0;
+  }
+
+  .inset-compact {
+    @include surface.apply-inset("compact");
+  }
+
+  .inset-default {
+    @include surface.apply-inset("default");
+  }
+}

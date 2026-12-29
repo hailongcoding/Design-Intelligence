@@ -1,0 +1,205 @@
+@use "../../tokens/variables" as *;
+@use "../../tokens/mixins";
+@use "../../tokens/measurements.generated" as measurements;
+@use "../../recipes/feedback" as feedback;
+@use "../../recipes/loading" as loading;
+@use "../../recipes/overlay" as overlay;
+@use "../../recipes/typography" as typography;
+
+@layer fui.tokens, fui.base, fui.components;
+
+// The toast is always the raised plane on the popup shadow, no edge and no
+// tone fill. The tone shows only as the icon's ink. Title 12/550 in ink 1,
+// body 12 in ink 2. It appears and leaves in place: no keyframes, no scale.
+@layer fui.components {
+  .viewport {
+    position: fixed;
+    z-index: var(--fui-overlay-layer-toast, #{$fui-overlay-layer-toast});
+    display: flex;
+    flex-direction: column;
+    gap: var(--fui-raw-space-8, #{measurements.raw-space(8)});
+    inline-size: min(
+      var(--fui-overlay-popover-md, #{measurements.target-value("overlay", "popover-md")}),
+      calc(
+        100% - var(
+            --fui-feedback-viewport-inset-left,
+            max(var(--fui-raw-space-16, #{measurements.raw-space(16)}), env(safe-area-inset-left))
+          ) - var(
+            --fui-feedback-viewport-inset-right,
+            max(var(--fui-raw-space-16, #{measurements.raw-space(16)}), env(safe-area-inset-right))
+          )
+      )
+    );
+    pointer-events: none;
+
+    > * {
+      pointer-events: auto;
+    }
+  }
+
+  .bottomEnd {
+    @include feedback.viewport-stack("bottom-right");
+
+    right: auto;
+    inset-inline-end: var(
+      --fui-feedback-viewport-inset-right,
+      max(var(--fui-raw-space-16, #{measurements.raw-space(16)}), env(safe-area-inset-right))
+    );
+  }
+
+  .bottomCenter {
+    @include feedback.viewport-stack("bottom-center");
+  }
+
+  .topCenter {
+    @include feedback.viewport-stack("top-center");
+  }
+
+  .toast {
+    @include overlay.surface;
+    @include typography.role("body-compact");
+
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: var(--fui-raw-space-10, #{measurements.raw-space(10)});
+    min-inline-size: min(
+      var(--fui-overlay-popover-sm, #{measurements.target-value("overlay", "popover-sm")}),
+      100%
+    );
+    padding-block: var(--fui-raw-space-8, #{measurements.raw-space(8)});
+    padding-inline: var(--fui-raw-space-12, #{measurements.raw-space(12)})
+      var(--fui-raw-space-8, #{measurements.raw-space(8)});
+    overflow: hidden;
+
+    &:focus-visible {
+      @include mixins.focus-ring;
+    }
+
+    // A swipe follows the pointer, then the toast leaves in place.
+    &[data-swiping] {
+      transition: none;
+    }
+
+    &[data-limited] {
+      display: none;
+    }
+  }
+
+  // One line tall and dropped by the content's 2px inset, so the glyph sits on
+  // the title's line.
+  .icon {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    block-size: #{typography.line-height("body-compact")};
+    margin-block-start: var(--fui-raw-space-2, #{measurements.raw-space(2)});
+    color: var(--fui-text-secondary, #{$fui-text-secondary});
+
+    svg {
+      inline-size: var(--fui-icon-md, #{$fui-icon-md});
+      block-size: var(--fui-icon-md, #{$fui-icon-md});
+    }
+
+    &[data-tone="success"] {
+      color: var(--fui-color-success-text, #{$fui-color-success-text});
+    }
+
+    &[data-tone="warning"] {
+      color: var(--fui-color-warning-text, #{$fui-color-warning-text});
+    }
+
+    &[data-tone="danger"] {
+      color: var(--fui-color-danger-text, #{$fui-color-danger-text});
+    }
+  }
+
+  .spinner svg {
+    @include loading.spinner;
+  }
+
+  @include loading.keyframes;
+
+  .content {
+    display: grid;
+    flex: 1 1 auto;
+    gap: var(--fui-raw-space-2, #{measurements.raw-space(2)});
+    min-inline-size: 0;
+    padding-block: var(--fui-raw-space-2, #{measurements.raw-space(2)});
+  }
+
+  .titleRow {
+    display: flex;
+    gap: var(--fui-raw-space-8, #{measurements.raw-space(8)});
+    align-items: baseline;
+    min-inline-size: 0;
+  }
+
+  // A live toast's title and description are a heading and a paragraph; they
+  // keep the static toast's box, with no element margins.
+  .title {
+    @include typography.role("body-compact");
+
+    margin: var(--fui-raw-space-0, #{measurements.raw-space(0)});
+    font-weight: typography.weight("ui-standard");
+    color: var(--fui-text-primary, #{$fui-text-primary});
+    overflow-wrap: anywhere;
+  }
+
+  .count {
+    flex: 0 0 auto;
+    margin-inline-start: auto;
+    color: var(--fui-text-secondary, #{$fui-text-secondary});
+    font-variant-numeric: tabular-nums;
+  }
+
+  .description {
+    @include typography.role("body-compact");
+
+    margin: var(--fui-raw-space-0, #{measurements.raw-space(0)});
+    color: var(--fui-text-secondary, #{$fui-text-secondary});
+    overflow-wrap: anywhere;
+  }
+
+  .actions {
+    display: flex;
+    flex: 0 0 auto;
+    gap: var(--fui-raw-space-4, #{measurements.raw-space(4)});
+    align-items: center;
+  }
+
+  .shortcut {
+    margin-inline-start: var(--fui-raw-space-6, #{measurements.raw-space(6)});
+    font-family: inherit;
+    font-size: inherit;
+    font-variant-numeric: tabular-nums;
+    color: var(--fui-text-tertiary, #{$fui-text-tertiary});
+  }
+
+  .close {
+    flex: 0 0 auto;
+  }
+
+  // The busy line: two pixels along the foot of the toast, neutral ink.
+  .progress {
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline: 0;
+    block-size: var(--fui-stroke-default, #{$fui-stroke-default});
+    background-color: var(--fui-bg-secondary, #{$fui-bg-secondary});
+
+    &::after {
+      content: "";
+      display: block;
+      inline-size: var(--_toast-progress, 0%);
+      block-size: 100%;
+      background-color: var(--fui-border-strong, #{$fui-border-strong});
+    }
+
+    @media (forced-colors: active) {
+      &::after {
+        background-color: Highlight;
+      }
+    }
+  }
+}

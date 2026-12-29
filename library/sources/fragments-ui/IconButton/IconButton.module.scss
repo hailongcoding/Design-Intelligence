@@ -1,0 +1,97 @@
+@use "../../tokens/variables" as *;
+@use "../../tokens/mixins" as *;
+@use "../../recipes/action";
+@use "../../recipes/selection";
+@use "../../recipes/target";
+
+@layer fui.tokens, fui.base, fui.components;
+
+@layer fui.components {
+  @include action.pending-keyframes;
+
+  .iconButton {
+    @include button-reset;
+    @include action.base;
+    @include action.motion;
+    // Every size reaches the hit-area floor: 24px for a pointer, 44px for touch.
+    @include target.hit-area("micro");
+    @include high-contrast-outline;
+
+    border-radius: var(--fui-radius-control, $fui-radius-control);
+    color: var(--fui-text-secondary, $fui-text-secondary);
+    border: var(--fui-stroke-hairline, #{$fui-stroke-hairline}) solid transparent;
+    background-color: transparent;
+    flex-shrink: 0;
+
+    @include action.hover {
+      color: var(--fui-text-primary, $fui-text-primary);
+    }
+
+    // The press scale (0.985), never on a popup trigger.
+    @include action.press;
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+
+    @include action.disabled;
+    @include action.pending(".label", ".spinner");
+
+    svg {
+      display: block;
+    }
+  }
+
+  // Sizes on the one track: the width is the track height.
+  @each $size, $role in (xs: "micro", sm: "sm", md: "md", lg: "lg") {
+    .#{$size} {
+      @include action.icon-only($role);
+
+      svg {
+        @include action.glyph($role);
+      }
+    }
+  }
+
+  // Variants. Hover paints over the button (the hover tint is an image), so a
+  // pressed toggle keeps its wash and ring underneath.
+  .ghost {
+    @include action.hover {
+      @include selection.hover-tint;
+    }
+
+    @include action.press($scale: false) {
+      background-color: var(--fui-bg-active, $fui-bg-active);
+    }
+  }
+
+  // The neutral secondary, the same tint as Button soft: the hover tint at
+  // rest, the press tint on hover and press, and the soft edge (the strong
+  // edge under high contrast, none otherwise).
+  .soft {
+    border-color: var(--fui-button-soft-border, $fui-button-soft-border);
+    background-color: var(--fui-bg-hover, $fui-bg-hover);
+
+    &:not(.pressed) {
+      @include action.hover {
+        background-color: var(--fui-bg-active, $fui-bg-active);
+      }
+    }
+
+    &.pressed {
+      @include action.hover {
+        @include selection.hover-tint;
+      }
+    }
+
+    @include action.press($scale: false) {
+      background-color: var(--fui-bg-active, $fui-bg-active);
+    }
+  }
+
+  // Pressed is a persistent toggle selection, not the pointer-down state:
+  // the wash and the ring.
+  .pressed {
+    @include selection.selected;
+  }
+}

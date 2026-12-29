@@ -1,0 +1,116 @@
+@use "../../tokens/variables" as *;
+@use "../../tokens/measurements.generated" as measurements;
+@use "../../recipes/feedback" as feedback;
+@use "../../recipes/focus" as focus;
+@use "../../recipes/layout" as layout;
+@use "../../recipes/typography" as typography;
+
+@layer fui.tokens, fui.base, fui.components;
+
+@layer fui.components {
+  .root {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-block-size: 0;
+    color: var(--fui-text-primary, $fui-text-primary);
+  }
+
+  // The log scrolls; a keyboard reaches it and sees the ring inside its edge.
+  .scroller {
+    flex: 1 1 auto;
+    min-block-size: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    // The list anchors the reader itself; the browser's anchoring would fight it.
+    overflow-anchor: none;
+
+    @include focus.visible(true);
+  }
+
+  .content {
+    display: flex;
+    flex-direction: column;
+    gap: layout.gap("lg");
+    // Own the full height of the conversation, so anything measuring it
+    // measures the messages rather than the scroll port.
+    flex-shrink: 0;
+    min-block-size: 100%;
+    padding: layout.gap("lg");
+    box-sizing: border-box;
+  }
+
+  // ============================================
+  // Earlier messages: in flow above the log, never scrolled out of view
+  // ============================================
+
+  .history {
+    @include typography.role("caption");
+
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    gap: layout.gap("sm");
+    padding-block-start: layout.gap("lg");
+    color: var(--fui-text-tertiary, $fui-text-tertiary);
+  }
+
+  .historyError {
+    @include feedback.errbox;
+
+    flex: 0 0 auto;
+    margin-block-start: layout.gap("lg");
+    margin-inline: layout.gap("lg");
+  }
+
+  .historyErrorIcon {
+    @include feedback.errbox-icon;
+  }
+
+  .historyErrorWords {
+    @include feedback.errbox-words;
+  }
+
+  .historyErrorActions {
+    @include feedback.errbox-actions;
+  }
+
+  // ============================================
+  // Jump to latest: in flow under the log, never floating over it
+  // ============================================
+
+  .jump {
+    display: flex;
+    flex: 0 0 auto;
+    justify-content: center;
+    padding-block: layout.gap("sm");
+  }
+
+  // ============================================
+  // Event: a day break or something that happened, read in the log
+  // ============================================
+
+  .event {
+    @include typography.role("caption");
+
+    display: flex;
+    align-items: center;
+    gap: layout.gap("md");
+    color: var(--fui-text-tertiary, $fui-text-tertiary);
+  }
+
+  .eventLine {
+    flex: 1 1 auto;
+    block-size: var(--fui-stroke-hairline, $fui-stroke-hairline);
+    background-color: var(--fui-border, $fui-border);
+  }
+
+  .eventText {
+    flex: 0 1 auto;
+    min-inline-size: 0;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+}

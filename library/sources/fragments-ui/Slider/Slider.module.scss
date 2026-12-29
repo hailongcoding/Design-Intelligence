@@ -1,0 +1,200 @@
+@use "../../tokens/variables" as *;
+@use "../../tokens/measurements.generated" as measurements;
+@use "../../tokens/mixins" as *;
+@use "../../recipes/boolean-range" as boolean;
+@use "../../recipes/field" as field;
+@use "../../recipes/focus" as focus;
+@use "../../recipes/overlay" as overlay;
+@use "../../recipes/target" as target;
+@use "../../recipes/typography" as typography;
+
+@layer fui.tokens, fui.base, fui.components;
+
+// The slider: a 4px track on the band with one
+// hairline at the control radius, the selection fill up to the thumb, and a
+// 16px surface thumb with the strong field edge and no shadow (only the switch
+// and segment thumbs take a shadow). The value bubble is a floating
+// raised surface. Disabled dims once, on the wrapper.
+
+$_hairline: var(--fui-stroke-hairline, #{$fui-stroke-hairline});
+$_hover-edge: color-mix(
+  in oklab,
+  var(--fui-text-primary, #{$fui-text-primary}) 55%,
+  var(--fui-field-border, #{$fui-field-border})
+);
+
+@layer fui.components {
+  .wrapper {
+    @include field.wrapper;
+
+    &[data-disabled] {
+      @include disabled-state;
+    }
+  }
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--fui-raw-space-8, #{measurements.raw-space(8)});
+    margin-block-end: var(--fui-field-label-gap, #{measurements.raw-space(6)});
+  }
+
+  .label {
+    @include field.label;
+
+    margin-block-end: 0;
+  }
+
+  .value {
+    @include typography.role("ui-compact");
+
+    color: var(--fui-text-secondary, $fui-text-secondary);
+    min-inline-size: max-content;
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .root {
+    inline-size: 100%;
+  }
+
+  // The control strip: the pointer target along the track. Its height follows
+  // the field track for the size, so a slider sits level with a field beside it.
+  .control {
+    display: flex;
+    align-items: center;
+    inline-size: 100%;
+    min-block-size: field.track("md");
+
+    .wrapper[data-size="sm"] & {
+      min-block-size: field.track("sm");
+    }
+
+    .wrapper[data-size="lg"] & {
+      min-block-size: field.track("lg");
+    }
+  }
+
+  .track {
+    @include boolean.slider-track;
+
+    position: relative;
+    box-sizing: border-box;
+    inline-size: 100%;
+    background-color: var(--fui-bg-secondary, $fui-bg-secondary);
+    border: $_hairline solid var(--fui-border, $fui-border);
+    border-radius: var(--fui-radius-control, $fui-radius-control);
+    cursor: pointer;
+
+    .wrapper[data-invalid] & {
+      border-color: var(--fui-color-danger-text, $fui-color-danger-text);
+    }
+
+    .wrapper[data-readonly] & {
+      border-style: dashed;
+      cursor: default;
+    }
+
+    @include high-contrast-outline;
+  }
+
+  // The fill covers the track's hairline, so the chosen part reads as one bar
+  // (Base UI sets its block size to the track's own).
+  .indicator {
+    position: absolute;
+    inset-block-start: calc(-1 * #{$_hairline});
+    background-color: var(--fui-control-checked-bg, $fui-control-checked-bg);
+    border-radius: inherit;
+
+    @media (forced-colors: active) {
+      forced-color-adjust: none;
+      background-color: Highlight;
+    }
+  }
+
+  .thumb {
+    @include boolean.slider-thumb;
+    @include target.hit-area("compact");
+
+    box-sizing: border-box;
+    background-color: var(--fui-bg-primary, $fui-bg-primary);
+    border: $_hairline solid var(--fui-field-border, $fui-field-border);
+    border-radius: var(--fui-radius-control, $fui-radius-control);
+    cursor: grab;
+    transition: border-color var(--fui-duration-micro, $fui-duration-micro)
+      var(--fui-ease-standard, $fui-ease-standard);
+
+    &:active {
+      cursor: grabbing;
+    }
+
+    // The range input inside takes keyboard focus; the thumb draws the ring.
+    &:has(:focus-visible) {
+      @include focus.ring;
+    }
+
+    .wrapper[data-readonly] & {
+      cursor: default;
+    }
+
+    @media (hover: hover) {
+      .wrapper:not([data-disabled], [data-readonly], [data-invalid]) &:hover {
+        border-color: $_hover-edge;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+
+    @include high-contrast-outline;
+  }
+
+  .helper {
+    @include field.helper;
+  }
+
+  // The message: icon and words, never the danger colour alone.
+  .error {
+    @include field.error;
+
+    display: flex;
+    align-items: flex-start;
+    gap: var(--fui-raw-space-4, #{measurements.raw-space(4)});
+  }
+
+  .errorIcon {
+    flex: 0 0 auto;
+    inline-size: var(--fui-icon-sm, $fui-icon-sm);
+    block-size: var(--fui-icon-sm, $fui-icon-sm);
+    margin-block: calc(
+      (#{typography.line-height("caption")} - var(--fui-icon-sm, #{$fui-icon-sm})) / 2
+    );
+  }
+
+  .errorWords {
+    min-inline-size: 0;
+  }
+
+  // The drag bubble: a floating raised surface above the thumb (the overlay
+  // recipe: raised fill, popup radius, popup shadow, no border).
+  .bubble {
+    @include overlay.surface;
+    @include typography.role("ui-compact");
+
+    position: absolute;
+    inset-inline-start: 50%;
+    inset-block-end: calc(100% + var(--fui-raw-space-8, #{measurements.raw-space(8)}));
+    translate: -50% 0;
+    padding-block: var(--fui-raw-space-4, #{measurements.raw-space(4)});
+    padding-inline: var(--fui-raw-space-8, #{measurements.raw-space(8)});
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+    pointer-events: none;
+
+    &:dir(rtl) {
+      translate: 50% 0;
+    }
+  }
+}

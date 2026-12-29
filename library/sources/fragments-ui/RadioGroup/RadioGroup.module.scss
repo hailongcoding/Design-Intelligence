@@ -1,0 +1,247 @@
+@use "../../tokens/variables" as *;
+@use "../../tokens/mixins" as *;
+@use "../../tokens/measurements.generated" as measurements;
+@use "../../recipes/boolean-range" as boolean;
+@use "../../recipes/choice-card";
+@use "../../recipes/field" as field;
+@use "../../recipes/focus" as focus;
+@use "../../recipes/radius" as radius;
+@use "../../recipes/target" as target;
+@use "../../recipes/typography" as typography;
+
+@layer fui.tokens, fui.base, fui.components;
+
+// The radio: one 16px circle on the band with the
+// strong field edge, round by meaning (r.pill); checked = the selection fill
+// with the on-selection dot. Option labels are body-compact, like Checkbox.
+
+$_mark: boolean.mark-size("md");
+$_label-role: "body-compact";
+$_hover-edge: color-mix(
+  in oklab,
+  var(--fui-text-primary, #{$fui-text-primary}) 55%,
+  var(--fui-field-border, #{$fui-field-border})
+);
+$_dot: var(--fui-raw-space-6, #{measurements.raw-space(6)});
+$_inert: "[data-disabled], [data-readonly], [data-invalid]";
+
+@layer fui.components {
+  // Label + group + helper + message. A disabled group dims once, here.
+  .wrapper {
+    @include field.wrapper;
+
+    &[data-disabled] {
+      @include disabled-state;
+    }
+  }
+
+  .groupLabel {
+    @include field.label;
+  }
+
+  .group {
+    display: flex;
+    gap: var(--fui-raw-space-12, #{measurements.raw-space(12)});
+  }
+
+  .vertical {
+    flex-direction: column;
+  }
+
+  .horizontal {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  // Circle + label row.
+  .itemWrapper {
+    // The boolean row at md, with the option-label role in place of the
+    // recipe row's ui-standard.
+    --_fui-boolean-mark-offset: calc((#{typography.line-height($_label-role)} - #{$_mark}) / 2);
+
+    display: grid;
+    grid-template-columns: $_mark minmax(0, 1fr);
+    column-gap: boolean.label-gap("md");
+    align-items: start;
+    cursor: pointer;
+    @include typography.role($_label-role);
+
+    &[data-disabled] {
+      @include disabled-state;
+    }
+
+    &[data-readonly] {
+      cursor: default;
+    }
+
+    // A trailing value takes a third column so the label and helper keep
+    // theirs; it sits on the label's line at the end of the row.
+    &[data-has-trailing] {
+      grid-template-columns: $_mark minmax(0, 1fr) auto;
+    }
+
+    // Hovering the label hovers an unchecked circle, where the pointer can hover.
+    @media (hover: hover) {
+      &:hover > .radio:not([data-checked], #{$_inert}) {
+        border-color: $_hover-edge;
+      }
+    }
+  }
+
+  .trailing {
+    justify-self: end;
+    text-align: end;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  // The circle.
+  .radio {
+    @include interactive-base;
+    @include boolean.mark("md");
+    @include target.hit-area("micro");
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-sizing: border-box;
+    margin-block-start: var(--_fui-boolean-mark-offset, 0);
+    background-color: var(--fui-field-bg, $fui-field-bg);
+    border: var(--fui-stroke-hairline, 1px) solid var(--fui-field-border, $fui-field-border);
+    border-radius: radius.pill($_mark);
+    cursor: inherit;
+    @include high-contrast-outline;
+
+    // A checked circle has nothing to do on hover (picking it again changes
+    // nothing), so only an unchecked circle hovers.
+    &:not([data-checked]) {
+      @include field.hover-state;
+    }
+
+    &:focus-visible {
+      @include field.focus-state;
+    }
+
+    &[data-checked] {
+      background-color: var(--fui-control-checked-bg, $fui-control-checked-bg);
+      border-color: var(--fui-control-checked-border, $fui-control-checked-bg);
+    }
+
+    &[data-readonly]:not([data-checked]) {
+      @include field.readonly-state;
+    }
+
+    &[data-invalid] {
+      @include field.invalid-state;
+
+      &:focus-visible {
+        @include field.invalid-focus-state;
+      }
+    }
+  }
+
+  // The dot: one size, in the on-selection colour, in the micro role.
+  .indicator {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
+    inline-size: $_dot;
+    block-size: $_dot;
+    // The dot is ink on the selection fill, so it paints in the text colour.
+    color: var(--fui-control-checked-color, $fui-control-checked-color);
+    background-color: currentcolor;
+    border-radius: radius.pill($_dot);
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0);
+    transition:
+      opacity var(--fui-duration-micro, $fui-duration-micro)
+        var(--fui-ease-standard, $fui-ease-standard),
+      transform var(--fui-duration-micro, $fui-duration-micro)
+        var(--fui-ease-standard, $fui-ease-standard);
+
+    [data-checked] > & {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+
+    @media (forced-colors: active) {
+      forced-color-adjust: none;
+      background-color: CanvasText;
+    }
+  }
+
+  // Label content.
+  .content {
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+  }
+
+  .label {
+    color: var(--fui-text-primary, $fui-text-primary);
+    user-select: none;
+  }
+
+  .helper {
+    @include field.helper;
+  }
+
+  // The group message: icon and words, never the danger colour alone.
+  .error {
+    @include field.error;
+
+    display: flex;
+    align-items: flex-start;
+    gap: var(--fui-raw-space-4, #{measurements.raw-space(4)});
+  }
+
+  .errorIcon {
+    flex: 0 0 auto;
+    inline-size: var(--fui-icon-sm, $fui-icon-sm);
+    block-size: var(--fui-icon-sm, $fui-icon-sm);
+    margin-block: calc(
+      (#{typography.line-height("caption")} - var(--fui-icon-sm, #{$fui-icon-sm})) / 2
+    );
+  }
+
+  .errorWords {
+    min-inline-size: 0;
+  }
+
+  // ============================================
+  // Outline: each item is a choice card. The card draws the one focus ring (see
+  // the end of the file). The card takes the surface radius
+  // (a choice card is a card), not the recipe's control radius.
+  // ============================================
+  .itemWrapperOutline {
+    @include choice-card.root;
+    @include choice-card.size("md");
+
+    border-radius: var(--fui-radius-surface, $fui-radius-surface);
+    width: 100%;
+
+    // Read-only: no hover tint (the recipe gates only disabled actions).
+    &[data-readonly] {
+      background-image: none;
+    }
+  }
+
+  // An invalid group: every circle takes the danger edge.
+  .group[data-invalid] .radio {
+    @include field.invalid-state;
+
+    &:focus-visible {
+      @include field.invalid-focus-state;
+    }
+  }
+
+  // Inside a choice card the card draws the one focus ring, in every state.
+  .group .itemWrapperOutline > .radio:focus-visible {
+    @include focus.delegated;
+  }
+}

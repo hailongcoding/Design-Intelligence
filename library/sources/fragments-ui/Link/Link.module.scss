@@ -1,0 +1,48 @@
+@use "../../tokens/variables" as *;
+@use "../../tokens/mixins" as *;
+@use "../../recipes/action";
+
+@layer fui.tokens, fui.base, fui.components;
+
+// A link is always underlined: one hairline at the shared offset
+// (`--fui-link-underline-offset`, the same rule as Button link and prose
+// links), never a fill on hover. Accent reads the link ink; neutral reads
+// ink 1. Neither changes colour on hover.
+
+@layer fui.components {
+  .link {
+    @include action.inline;
+
+    display: inline;
+    cursor: pointer;
+    // The focus ring's shape: the indicator radius.
+    border-radius: var(--fui-radius-indicator, $fui-radius-indicator);
+    text-decoration-line: underline;
+    text-decoration-style: solid;
+    text-decoration-thickness: var(--fui-stroke-hairline, #{$fui-stroke-hairline});
+    text-underline-offset: var(--fui-link-underline-offset, #{$fui-link-underline-offset});
+    overflow-wrap: anywhere;
+    transition: color var(--fui-duration-micro, $fui-duration-micro)
+      var(--fui-ease-standard, $fui-ease-standard);
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+  }
+
+  // The accent ink is `--fui-link-ink` (the read-safe step, gated by
+  // read-safe-contrast.test.ts); hover keeps it.
+  .toneAccent {
+    color: var(--fui-link-ink, #{$fui-link-ink});
+  }
+
+  // Neutral reads ink 1 at rest, as running text does; the underline is the
+  // link's cue, so hover keeps the ink.
+  .toneNeutral {
+    color: var(--fui-text-primary, $fui-text-primary);
+  }
+}

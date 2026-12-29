@@ -1,0 +1,124 @@
+@use "../../tokens/variables" as *;
+@use "../../tokens/measurements.generated" as measurements;
+@use "../../recipes/action" as action;
+@use "../../recipes/representation" as representation;
+@use "../../recipes/skeleton" as skeleton;
+
+@layer fui.tokens, fui.base, fui.components;
+
+// A text bar is 10px: the ink of a 12px body line, not its line box. A heading
+// bar scales the same way for a 15px title. Lines of Skeleton.Text sit at the
+// body line pitch (18px): the bar plus an 8px gap.
+$_text-bar: measurements.raw-space(10);
+$_heading-bar: measurements.raw-space(12);
+
+@layer fui.components {
+  // The band pulsing toward the press tint and back (recipes/skeleton): the bar
+  // never fades out, only the tint over it does.
+  @include skeleton.keyframes;
+
+  .skeleton {
+    display: block;
+    border-radius: var(--fui-radius-indicator, #{$fui-radius-indicator});
+
+    @include skeleton.band;
+  }
+
+  .fill {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  // ============================================
+  // Semantic shapes
+  // ============================================
+
+  .text {
+    block-size: var(--fui-raw-space-10, #{$_text-bar});
+    inline-size: 100%;
+  }
+
+  .heading {
+    block-size: var(--fui-raw-space-12, #{$_heading-bar});
+    inline-size: 100%;
+  }
+
+  // Avatar: a square at the indicator radius, at Avatar's xs, sm and md sizes.
+  .avatar {
+    flex: 0 0 auto;
+  }
+
+  .avatar-sm {
+    inline-size: representation.avatar-size("xs");
+    block-size: representation.avatar-size("xs");
+  }
+
+  .avatar-md {
+    inline-size: representation.avatar-size("sm");
+    block-size: representation.avatar-size("sm");
+  }
+
+  .avatar-lg {
+    inline-size: representation.avatar-size("md");
+    block-size: representation.avatar-size("md");
+  }
+
+  // Control: a button or a field at its track and the control radius.
+  .control {
+    border-radius: var(--fui-radius-control, #{$fui-radius-control});
+  }
+
+  .control-sm {
+    block-size: action.track("sm");
+    inline-size: var(--fui-raw-space-64, #{measurements.raw-space(64)});
+  }
+
+  .control-md {
+    block-size: action.track("md");
+    inline-size: calc(
+      var(--fui-raw-space-64, #{measurements.raw-space(64)}) +
+        var(--fui-raw-space-16, #{measurements.raw-space(16)})
+    );
+  }
+
+  .control-lg {
+    block-size: action.track("lg");
+    inline-size: calc(
+      var(--fui-raw-space-64, #{measurements.raw-space(64)}) +
+        var(--fui-raw-space-32, #{measurements.raw-space(32)})
+    );
+  }
+
+  // Row: the row track with one text bar in it, for a list or a table row
+  // that has not arrived.
+  .row {
+    display: flex;
+    align-items: center;
+    inline-size: 100%;
+    block-size: var(--fui-control-height-md, #{$fui-control-height-md});
+  }
+
+  // Rect - generic rectangle (no preset dimensions)
+  .rect {
+    // Uses explicit width/height from props or fill
+  }
+
+  // ============================================
+  // Skeleton.Text - Multi-line text container
+  // ============================================
+
+  .textContainer {
+    display: flex;
+    flex-direction: column;
+    gap: var(--fui-raw-space-8, #{measurements.raw-space(8)});
+    inline-size: 100%;
+  }
+
+  .textLine {
+    block-size: var(--fui-raw-space-10, #{$_text-bar});
+    inline-size: 100%;
+    border-radius: var(--fui-radius-indicator, #{$fui-radius-indicator});
+
+    @include skeleton.band;
+  }
+}

@@ -1,0 +1,116 @@
+@use "../../tokens/variables" as *;
+@use "../../tokens/measurements.generated" as measurements;
+@use "../../recipes/action" as action;
+@use "../../recipes/focus" as focus;
+@use "../../recipes/representation" as representation;
+@use "../../recipes/target" as target;
+@use "../../recipes/tone" as tone;
+@use "../../recipes/typography" as typography;
+
+@layer fui.tokens, fui.base, fui.components;
+
+@layer fui.components {
+  // One badge: the 20px step, the indicator corner, 11/550. The tone class
+  // publishes the shared ramp (recipes/_tone.scss); neutral is the absence of
+  // a tone class and paints the band with secondary ink.
+  .badge {
+    --_fui-tone-tint: var(--fui-bg-secondary, #{$fui-bg-secondary});
+    --_fui-tone-tint-hover: var(--fui-bg-active, #{$fui-bg-active});
+    --_fui-tone-ink: var(--fui-text-secondary, #{$fui-text-secondary});
+
+    @include typography.role("ui-compact");
+
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    gap: var(--fui-raw-space-4, #{measurements.raw-space(4)});
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    block-size: representation.badge-track("sm");
+    padding-inline: var(--fui-raw-space-6, #{measurements.raw-space(6)});
+    border-radius: var(--fui-radius-indicator, #{$fui-radius-indicator});
+    background-color: var(--_fui-tone-tint, var(--fui-bg-secondary, #{$fui-bg-secondary}));
+    color: var(--_fui-tone-ink, var(--fui-text-secondary, #{$fui-text-secondary}));
+    font-weight: var(--fui-font-weight-semibold, #{$fui-font-weight-semibold});
+    vertical-align: middle;
+    white-space: nowrap;
+  }
+
+  .toneAccent {
+    @include tone.channels("accent");
+  }
+
+  .toneInfo {
+    @include tone.channels("info");
+  }
+
+  .toneSuccess {
+    @include tone.channels("success");
+  }
+
+  .toneWarning {
+    @include tone.channels("warning");
+  }
+
+  .toneDanger {
+    @include tone.channels("danger");
+  }
+
+  // A long label truncates inside its container; the badge never wraps.
+  .label {
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .dot {
+    flex: 0 0 auto;
+    inline-size: var(--fui-raw-space-6, #{measurements.raw-space(6)});
+    block-size: var(--fui-raw-space-6, #{measurements.raw-space(6)});
+    border-radius: var(--fui-radius-full, #{$fui-radius-full});
+    background-color: currentColor;
+  }
+
+  .icon {
+    @include representation.glyph("xs");
+
+    display: inline-flex;
+    align-items: center;
+
+    > svg {
+      inline-size: 100%;
+      block-size: 100%;
+    }
+  }
+
+  .badge:has(.remove) {
+    padding-inline-end: var(--fui-raw-space-2, #{measurements.raw-space(2)});
+  }
+
+  // Remove: a 16px glyph tile inside the badge, the tone's hover tint behind
+  // it where the pointer can hover, and the 24/44 hit area drawn around it.
+  .remove {
+    @include action.base;
+    @include action.inline;
+    @include action.motion;
+    @include target.hit-area("micro");
+
+    inline-size: var(--fui-raw-space-16, #{measurements.raw-space(16)});
+    block-size: var(--fui-raw-space-16, #{measurements.raw-space(16)});
+    border: 0;
+    border-radius: var(--fui-radius-indicator, #{$fui-radius-indicator});
+    background-color: transparent;
+    color: inherit;
+    cursor: pointer;
+
+    > svg {
+      @include representation.glyph("xs");
+    }
+
+    @include action.hover {
+      background-color: var(--_fui-tone-tint-hover, var(--fui-bg-active, #{$fui-bg-active}));
+    }
+
+    @include focus.visible;
+  }
+}

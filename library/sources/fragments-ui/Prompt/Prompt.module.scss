@@ -1,0 +1,355 @@
+@use "../../tokens/variables" as *;
+@use "../../tokens/measurements.generated" as measurements;
+@use "../../recipes/action" as action;
+@use "../../recipes/field" as field;
+@use "../../recipes/focus" as focus;
+@use "../../recipes/layout" as layout;
+@use "../../recipes/loading" as loading;
+@use "../../recipes/target" as target;
+@use "../../recipes/typography" as typography;
+@use "../../recipes/working" as working;
+
+@layer fui.tokens, fui.base, fui.components;
+
+@layer fui.components {
+  @include working.keyframes;
+  @include loading.keyframes;
+
+  // ============================================
+  // The composer: one field. The band, a 3:1 edge, the surface corner.
+  // ============================================
+
+  .prompt {
+    @include typography.role("body-compact");
+
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+    border: var(--fui-stroke-hairline, $fui-stroke-hairline) solid
+      var(--fui-field-border, $fui-field-border);
+    border-radius: var(--fui-radius-surface, $fui-radius-surface);
+    background-color: var(--fui-field-bg, $fui-field-bg);
+    color: var(--fui-text-primary, $fui-text-primary);
+
+    @include action.motion;
+    @include field.hover-state;
+
+    // Focus: the one ring on the frame; the text area hands its focus up.
+    &:has(.textarea:focus-visible) {
+      @include field.focus-state;
+    }
+
+    &[data-invalid] {
+      @include field.invalid-state;
+    }
+
+    &[data-readonly] {
+      @include field.readonly-state;
+    }
+
+    &[data-disabled] {
+      @include field.disabled-state;
+    }
+
+    // Working: the work wash plays over the field while the assistant responds.
+    // The field's own edge turns the working colour and is the one edge: the
+    // recipe's inner line would sit inside it as a second.
+    &[data-working] {
+      @include working.area;
+
+      border-color: var(--fui-working-edge, $fui-working-edge);
+
+      &::after {
+        box-shadow: none;
+      }
+    }
+
+    // Drop target: the selection ring inside the edge, and words.
+    &[data-dragging] {
+      box-shadow: inset 0 0 0 var(--fui-stroke-hairline, $fui-stroke-hairline)
+        var(--fui-control-selected-border, $fui-control-checked-bg);
+    }
+  }
+
+  .textarea {
+    @include field.coarse-typed-text;
+
+    box-sizing: border-box;
+    display: block;
+    inline-size: 100%;
+    min-block-size: calc(
+      var(--_fui-prompt-min-rows, 1) * #{typography.line-height("body-compact")} + 2 *
+        #{layout.gap("md")}
+    );
+    max-block-size: calc(
+      var(--_fui-prompt-max-rows, 8) * #{typography.line-height("body-compact")} + 2 *
+        #{layout.gap("md")}
+    );
+    padding: layout.gap("md");
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    resize: none;
+    field-sizing: content;
+
+    // 16px typed text under a coarse pointer, so a phone does not zoom in.
+    @include field.coarse-typed-text;
+    @include focus.delegated;
+
+    &::placeholder {
+      color: var(--fui-text-tertiary, $fui-text-tertiary);
+      opacity: 1;
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+    }
+  }
+
+  // ============================================
+  // Toolbar: controls on the same plane, no footer band and no rule
+  // ============================================
+
+  .toolbar {
+    display: flex;
+    align-items: center;
+    gap: layout.gap("xs");
+    min-inline-size: 0;
+    padding-inline: layout.gap("sm");
+    padding-block-end: layout.gap("sm");
+  }
+
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: layout.gap("xs");
+    margin-inline-start: auto;
+  }
+
+  .info {
+    @include typography.role("caption");
+
+    color: var(--fui-text-tertiary, $fui-text-tertiary);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  // ============================================
+  // Picker: a ghost control that opens a menu of choices
+  // ============================================
+
+  .picker {
+    @include action.base;
+    @include action.size("sm");
+    @include action.motion;
+    @include action.disabled;
+
+    min-inline-size: 0;
+    padding-inline: layout.gap("sm");
+    border: 0;
+    border-radius: var(--fui-radius-control, $fui-radius-control);
+    background: transparent;
+    color: var(--fui-text-secondary, $fui-text-secondary);
+    cursor: pointer;
+
+    @include action.hover {
+      background-color: var(--fui-bg-hover, $fui-bg-hover);
+      color: var(--fui-text-primary, $fui-text-primary);
+    }
+
+    @include action.press(false) {
+      background-color: var(--fui-bg-active, $fui-bg-active);
+    }
+
+    @include focus.visible;
+
+    &[data-popup-open] {
+      background-color: var(--fui-bg-active, $fui-bg-active);
+      color: var(--fui-text-primary, $fui-text-primary);
+    }
+  }
+
+  .pickerIcon {
+    display: inline-flex;
+    flex: 0 0 auto;
+  }
+
+  .pickerValue {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .pickerCaret {
+    flex: 0 0 auto;
+    color: var(--fui-text-tertiary, $fui-text-tertiary);
+  }
+
+  // ============================================
+  // Submit: the accent action, h32 at the control corner; Stop while working
+  // ============================================
+
+  .submit {
+    @include action.base;
+    @include action.icon-only("md");
+    @include action.motion;
+    @include action.disabled;
+    @include action.pending(".submitGlyph", ".submitSpinner");
+    @include target.hit-area("compact");
+
+    flex: 0 0 auto;
+    border: 0;
+    border-radius: var(--fui-radius-control, $fui-radius-control);
+    background-color: var(--fui-color-accent, $fui-color-accent);
+    color: var(--fui-color-on-accent, $fui-color-on-accent);
+    cursor: pointer;
+
+    @include action.hover {
+      background-color: var(--fui-color-accent-hover, $fui-color-accent-hover);
+    }
+
+    @include action.press {
+      background-color: var(--fui-color-accent-active, $fui-color-accent-active);
+    }
+
+    @include focus.visible;
+
+    &[data-pending] {
+      cursor: progress;
+    }
+  }
+
+  // Stop is the neutral secondary: the press tint, ink 1.
+  .stop {
+    background-color: var(--fui-bg-hover, $fui-bg-hover);
+    color: var(--fui-text-primary, $fui-text-primary);
+
+    @include action.hover {
+      background-color: var(--fui-bg-active, $fui-bg-active);
+    }
+
+    @include action.press {
+      background-color: var(--fui-bg-active, $fui-bg-active);
+    }
+  }
+
+  // ============================================
+  // Attachments: chips on the surface plane
+  // ============================================
+
+  .attachments {
+    display: flex;
+    flex-wrap: wrap;
+    gap: layout.gap("xs");
+    margin: 0;
+    padding-block-start: layout.gap("sm");
+    padding-inline: layout.gap("sm");
+    list-style: none;
+  }
+
+  .attachment {
+    @include typography.role("caption");
+
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: layout.gap("xs");
+    max-inline-size: 100%;
+    min-block-size: action.track("micro");
+    padding-inline: layout.gap("xs");
+    border: var(--fui-stroke-hairline, $fui-stroke-hairline) solid var(--fui-border, $fui-border);
+    border-radius: var(--fui-radius-control, $fui-radius-control);
+    background-color: var(--fui-bg-primary, $fui-bg-primary);
+    color: var(--fui-text-primary, $fui-text-primary);
+  }
+
+  .attachmentThumb {
+    inline-size: var(--fui-icon-md, #{$fui-icon-md});
+    block-size: var(--fui-icon-md, #{$fui-icon-md});
+    border-radius: var(--fui-radius-indicator, $fui-radius-indicator);
+    object-fit: cover;
+  }
+
+  .attachmentName {
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .attachmentSize {
+    color: var(--fui-text-tertiary, $fui-text-tertiary);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .attachmentRemove {
+    @include action.base;
+    @include action.icon-only("micro");
+    @include action.motion;
+    @include target.hit-area("micro");
+
+    inline-size: var(--fui-icon-md, #{$fui-icon-md});
+    min-block-size: var(--fui-icon-md, #{$fui-icon-md});
+    padding: 0;
+    border: 0;
+    border-radius: var(--fui-radius-indicator, $fui-radius-indicator);
+    background: transparent;
+    color: var(--fui-text-tertiary, $fui-text-tertiary);
+    cursor: pointer;
+
+    @include action.hover {
+      background-color: var(--fui-bg-hover, $fui-bg-hover);
+      color: var(--fui-text-primary, $fui-text-primary);
+    }
+
+    @include focus.visible;
+  }
+
+  // ============================================
+  // Invalid words and the drop hint
+  // ============================================
+
+  .error {
+    @include typography.role("caption");
+
+    display: flex;
+    align-items: center;
+    gap: layout.gap("xs");
+    margin: 0;
+    padding-inline: layout.gap("md");
+    padding-block-end: layout.gap("sm");
+    color: var(--fui-color-danger-text, $fui-color-danger-text);
+  }
+
+  .errorIcon {
+    flex: 0 0 auto;
+  }
+
+  .dropHint {
+    @include typography.role("body-compact");
+
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    border-radius: inherit;
+    background-color: var(--fui-field-bg, $fui-field-bg);
+    box-shadow: inset 0 0 0 var(--fui-stroke-hairline, $fui-stroke-hairline)
+      var(--fui-control-selected-border, $fui-control-checked-bg);
+    color: var(--fui-text-primary, $fui-text-primary);
+    pointer-events: none;
+  }
+
+  .hidden {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

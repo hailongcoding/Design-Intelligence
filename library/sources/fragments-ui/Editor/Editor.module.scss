@@ -1,0 +1,288 @@
+@use "../../tokens/variables" as *;
+@use "../../tokens/mixins" as *;
+@use "../../tokens/measurements.generated" as measurements;
+@use "../../recipes/field" as field;
+@use "../../recipes/focus";
+@use "../../recipes/layout" as layout;
+@use "../../recipes/prose" as prose;
+@use "../../recipes/typography" as typography;
+
+// The writing area's inset and its floor: `rows` lines of body text, as
+// Textarea counts them, plus the inset above and below.
+$_inset: var(--fui-raw-space-12, #{measurements.raw-space(12)});
+$_floor: calc(
+  var(--_fui-editor-rows, 8) *
+    var(--fui-type-body-compact-line, #{measurements.typography-value("body-compact", "line")}) +
+    2 * #{$_inset}
+);
+
+@layer fui.tokens, fui.base, fui.components;
+
+@layer fui.components {
+  .root {
+    @include field.wrapper;
+
+    inline-size: 100%;
+    min-inline-size: 0;
+  }
+
+  .label {
+    @include field.label;
+  }
+
+  .helper {
+    @include field.helper;
+  }
+
+  .error {
+    @include field.error;
+
+    display: flex;
+    align-items: center;
+    gap: var(--fui-raw-space-4, #{measurements.raw-space(4)});
+  }
+
+  .errorIcon {
+    flex-shrink: 0;
+    inline-size: var(--fui-icon-xs, $fui-icon-xs);
+    block-size: var(--fui-icon-xs, $fui-icon-xs);
+  }
+
+  // One band: the field fill, the strong edge, the surface corner. The toolbar
+  // and status bar sit on it with hairline dividers, no planes of their own.
+  .editor {
+    display: flex;
+    flex-direction: column;
+    inline-size: 100%;
+    min-inline-size: 0;
+    overflow: hidden;
+    border: field.stroke() solid var(--fui-field-border, $fui-field-border);
+    border-radius: var(--fui-radius-surface, $fui-radius-surface);
+    background: var(--fui-field-bg, $fui-field-bg);
+    color: var(--fui-text-primary, $fui-text-primary);
+
+    @include field.hover-state;
+
+    // The ring belongs to the writing area: a focused toolbar button rings
+    // itself, not the whole field.
+    &:has(.content :focus):not([data-disabled]) {
+      @include field.focus-state;
+    }
+
+    &[data-invalid] {
+      @include field.invalid-state;
+
+      &:has(.content :focus) {
+        @include field.invalid-focus-state;
+      }
+    }
+
+    &[data-readonly] {
+      @include field.readonly-state;
+    }
+
+    // Disabled dims the field and shows the not-allowed cursor every disabled
+    // field shows, but keeps scroll and selection: text can still be copied.
+    &[data-disabled] {
+      @include field.disabled-state;
+    }
+
+    @media (forced-colors: active) {
+      border-color: CanvasText;
+    }
+  }
+
+  .toolbar,
+  .statusBar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: layout.gap("sm");
+    padding-block: var(--fui-raw-space-4, #{measurements.raw-space(4)});
+    padding-inline: var(--fui-raw-space-6, #{measurements.raw-space(6)});
+  }
+
+  .toolbar {
+    justify-content: flex-start;
+    border-block-end: field.stroke() solid var(--fui-border, $fui-border);
+  }
+
+  // A trailing group (status, a verb) sits at the end edge.
+  .toolbarGroup:last-child:not(:first-child) {
+    margin-inline-start: auto;
+  }
+
+  .toolbarGroup,
+  .statusBarStart,
+  .statusBarEnd {
+    display: flex;
+    align-items: center;
+    gap: var(--fui-raw-space-2, #{measurements.raw-space(2)});
+  }
+
+  .statusBar {
+    min-block-size: var(--fui-control-height-xs, #{$fui-control-height-xs});
+    padding-inline: $_inset;
+    border-block-start: field.stroke() solid var(--fui-border, $fui-border);
+  }
+
+  .statusBarEnd {
+    gap: var(--fui-raw-space-8, #{measurements.raw-space(8)});
+    margin-inline-start: auto;
+  }
+
+  .statusIndicator,
+  .statusBarItem {
+    @include typography.role("caption");
+
+    display: inline-flex;
+    align-items: center;
+    gap: var(--fui-raw-space-4, #{measurements.raw-space(4)});
+    color: var(--fui-text-tertiary, $fui-text-tertiary);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .statusSeparator {
+    block-size: var(--fui-icon-xs, $fui-icon-xs);
+  }
+
+  .statusError,
+  .statusBarItemError {
+    color: var(--fui-color-danger-text, $fui-color-danger-text);
+  }
+
+  .statusBarItemWarning {
+    color: var(--fui-color-warning-text, $fui-color-warning-text);
+  }
+
+  .content {
+    flex: 1;
+    min-block-size: $_floor;
+    overflow-y: auto;
+  }
+
+  .contentRich :global(.tiptap) {
+    @include prose.root;
+    @include typography.role("body-compact");
+    @include field.coarse-typed-text;
+
+    min-block-size: $_floor;
+    padding: $_inset;
+    // The field rings through :has(:focus).
+    @include focus.delegated;
+
+    p {
+      @include prose.paragraph;
+      @include typography.role("body-compact");
+    }
+
+    // One heading step on the type ladder (15).
+    h1,
+    h2,
+    h3 {
+      @include typography.role("title-sm");
+
+      margin-inline: 0;
+    }
+
+    blockquote {
+      @include prose.blockquote;
+
+      color: var(--fui-text-secondary, $fui-text-secondary);
+    }
+
+    code {
+      @include prose.inline-code;
+    }
+
+    a {
+      @include prose.link;
+
+      color: var(--fui-link-ink, $fui-link-ink);
+      cursor: pointer;
+    }
+
+    // Lists at the editor's own size, so the marker and its text share a line.
+    ul {
+      @include prose.list("disc");
+      @include typography.role("body-compact");
+    }
+
+    ol {
+      @include prose.list("decimal");
+      @include typography.role("body-compact");
+    }
+
+    // TipTap wraps each item's text in a paragraph: its margin is the list's
+    // business, not the browser's.
+    li > p {
+      margin-block: 0;
+    }
+
+    // The list mixin zeroes its margins, so the flow's gap is restated after it.
+    > * + :is(ul, ol) {
+      margin-block-start: var(--fui-raw-space-12, #{measurements.raw-space(12)});
+    }
+
+    s {
+      text-decoration: line-through;
+    }
+  }
+
+  // TipTap's Placeholder extension is not a dependency, so the empty-document
+  // placeholder is driven from the wrapper's own data-placeholder attribute.
+  // An empty ProseMirror doc is exactly one paragraph holding a trailing break.
+  .contentRich[data-placeholder]:has(
+      :global(.tiptap) > p:only-child > br:global(.ProseMirror-trailingBreak)
+    ) {
+    position: relative;
+
+    &::before {
+      @include typography.role("body-compact");
+
+      content: attr(data-placeholder);
+      position: absolute;
+      inset-block-start: $_inset;
+      inset-inline: $_inset;
+      color: var(--fui-text-tertiary, $fui-text-tertiary);
+      pointer-events: none;
+    }
+  }
+
+  .contentTextarea {
+    @include button-reset;
+
+    // The role below sets size and line height; inherit the rest of the face.
+    font: inherit;
+
+    @include typography.role("body-compact");
+    @include field.coarse-typed-text("body-compact");
+
+    // button-reset marks pressables select-none; typed text must stay selectable.
+    user-select: text;
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    min-block-size: $_floor;
+    padding: $_inset;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    resize: none;
+    overflow-y: auto;
+
+    &::placeholder {
+      color: var(--fui-text-tertiary, $fui-text-tertiary);
+    }
+
+    &:focus-visible {
+      @include focus.delegated;
+    }
+
+    &[aria-disabled="true"] {
+      cursor: not-allowed;
+    }
+  }
+}

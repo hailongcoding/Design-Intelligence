@@ -1,0 +1,479 @@
+@use "../../tokens/measurements.generated" as measurements;
+@use "../../tokens/variables" as *;
+@use "../../tokens/mixins" as *;
+@use "../../recipes/action" as action;
+@use "../../recipes/navigation" as navigation;
+@use "../../recipes/overlay" as overlay;
+@use "../../recipes/selection";
+@use "../../recipes/target" as target;
+@use "../../recipes/typography" as typography;
+@use "../../recipes/working";
+@use "../../recipes/focus";
+
+$_gutter: navigation.gutter();
+$_leading-box: navigation.leading-box();
+$_hairline: var(--fui-stroke-hairline, #{$fui-stroke-hairline});
+$_line: $_hairline solid var(--fui-border, #{$fui-border});
+$_current-fill: var(--fui-sidebar-item-active-bg, var(--fui-bg-active, #{$fui-bg-active}));
+// No ring by default; a theme can draw one through the hook.
+$_current-ring: var(--fui-sidebar-item-active-border, transparent);
+$_hover-bg: var(--fui-sidebar-item-hover-bg, var(--fui-bg-hover, #{$fui-bg-hover}));
+
+// The rail and the mobile panel share these reads of the public
+// `--fui-sidebar-item-*` hooks (declared in tokens/_variables.scss).
+@mixin _inks {
+  @include navigation.properties;
+
+  --_fui-sidebar-ink: var(
+    --fui-sidebar-item-color,
+    var(--fui-text-secondary, #{$fui-text-secondary})
+  );
+  --_fui-sidebar-glyph: var(
+    --fui-sidebar-item-icon-color,
+    var(--fui-text-tertiary, #{$fui-text-tertiary})
+  );
+  --_fui-sidebar-current-ink: var(
+    --fui-sidebar-item-active-color,
+    var(--fui-text-primary, #{$fui-text-primary})
+  );
+}
+
+@layer fui.tokens, fui.base, fui.components;
+
+@layer fui.components {
+  @include working.keyframes;
+
+  // ============================================
+  // The rail (desktop)
+  // ============================================
+
+  // The canvas plane with one opaque hairline on the inline-end edge. Collapse
+  // is instant: the width switches, nothing moves.
+  .root {
+    @include _inks;
+
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    inline-size: var(--fui-appshell-sidebar-width, #{$fui-appshell-sidebar-width});
+    block-size: 100%;
+    overflow: hidden;
+    background-color: var(--fui-app-canvas-bg, #{$fui-body-bg});
+    border-inline-end: $_line;
+
+    &[data-state="collapsed"] {
+      inline-size: var(--fui-navigation-sidebar-collapsed-width, #{navigation.collapsed-width()});
+
+      .header,
+      .footer,
+      .sectionList {
+        align-items: center;
+      }
+
+      .item {
+        justify-content: center;
+        inline-size: var(--fui-navigation-row-track, #{navigation.row-track()});
+        padding-inline: 0;
+      }
+    }
+
+    // Offcanvas, or collapsed with no glyphs to show: the rail takes no width.
+    &[data-hidden] {
+      inline-size: 0;
+      border-inline-end-width: 0;
+      visibility: hidden;
+    }
+
+    // Below md the rail is the modal panel; this covers the first paint.
+    @include below-md {
+      display: none;
+    }
+  }
+
+  // ============================================
+  // The panel (mobile)
+  // ============================================
+
+  .scrim {
+    @include overlay.backdrop;
+    @include overlay.motion;
+  }
+
+  // The floating surface on the drawer geometry: shadow, no edge.
+  .panel {
+    @include _inks;
+    @include overlay.side-panel("start");
+    @include overlay.motion;
+  }
+
+  // The panel's visible close, at the corner every sheet puts it.
+  .panelClose {
+    @include overlay.modal-close;
+  }
+
+  .panel:has(.panelClose) .header {
+    @include overlay.header-beside-close;
+  }
+
+  // ============================================
+  // Regions
+  // ============================================
+
+  .header {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    align-items: stretch;
+    gap: var(--fui-raw-space-2, #{measurements.raw-space(2)});
+    padding: var(--fui-raw-space-12, #{measurements.raw-space(12)})
+      var(--fui-navigation-gutter, #{$_gutter}) 0;
+  }
+
+  .nav {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-block-size: 0;
+    overflow: hidden;
+  }
+
+  .navScrollArea {
+    flex: 1;
+    min-block-size: 0;
+  }
+
+  .navInner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--fui-raw-space-16, #{measurements.raw-space(16)});
+    padding: var(--fui-raw-space-12, #{measurements.raw-space(12)})
+      var(--fui-navigation-gutter, #{$_gutter});
+  }
+
+  .footer {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    gap: var(--fui-raw-space-2, #{measurements.raw-space(2)});
+    margin-block-start: auto;
+    padding: var(--fui-navigation-gutter, #{$_gutter});
+    border-block-start: $_line;
+  }
+
+  // ============================================
+  // Sections
+  // ============================================
+
+  .section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--fui-raw-space-2, #{measurements.raw-space(2)});
+  }
+
+  .sectionHeader {
+    @include navigation.section-row;
+
+    display: flex;
+    align-items: center;
+  }
+
+  // A group name is not a row: 11/550 in ink 3 on a shorter track, no hover
+  // surface, no glyph, natural case.
+  .sectionLabel {
+    flex: 1;
+    min-inline-size: 0;
+    font-size: var(--fui-sidebar-section-label-size, #{typography.font-size("caption")});
+    line-height: typography.line-height("caption");
+    font-weight: var(--fui-font-weight-semibold, #{$fui-font-weight-semibold});
+    color: var(--_fui-sidebar-glyph);
+    text-align: start;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  // The label is 16 tall; the hit area reaches the 24 pointer floor (44
+  // under a coarse pointer) without moving the section.
+  .sectionTrigger {
+    @include button-reset;
+    @include target.hit-area("micro");
+
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: var(--fui-raw-space-4, #{measurements.raw-space(4)});
+    min-inline-size: 0;
+    border-radius: var(--fui-radius-control, #{$fui-radius-control});
+
+    @include focus.visible($inset: true);
+
+    @include action.hover {
+      .sectionLabel,
+      .sectionChevron {
+        color: var(--_fui-sidebar-ink);
+      }
+    }
+  }
+
+  .sectionChevron {
+    display: flex;
+    flex-shrink: 0;
+    color: var(--_fui-sidebar-glyph);
+
+    svg {
+      @include action.glyph("micro");
+    }
+
+    &[data-open] svg {
+      rotate: 90deg;
+    }
+  }
+
+  .sectionActionWrapper {
+    flex-shrink: 0;
+  }
+
+  .sectionAction {
+    @include button-reset;
+    @include action.base;
+    @include action.icon-only("micro");
+    @include action.motion;
+    @include target.hit-area("compact");
+
+    border-radius: var(--fui-radius-control, #{$fui-radius-control});
+    color: var(--_fui-sidebar-glyph);
+
+    @include focus.visible($inset: true);
+
+    @include action.hover {
+      background-color: $_hover-bg;
+      color: var(--_fui-sidebar-ink);
+    }
+
+    @include action.press(false) {
+      background-color: var(--fui-bg-active, #{$fui-bg-active});
+    }
+
+    svg {
+      @include action.glyph("micro");
+    }
+  }
+
+  .sectionList,
+  .submenu {
+    display: flex;
+    flex-direction: column;
+    gap: var(--fui-raw-space-2, #{measurements.raw-space(2)});
+    margin: var(--fui-raw-space-0, #{measurements.raw-space(0)});
+    padding: var(--fui-raw-space-0, #{measurements.raw-space(0)});
+    list-style: none;
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  .itemWrapper,
+  .subItemWrapper,
+  .submenuWrapper {
+    list-style: none;
+  }
+
+  // ============================================
+  // Rows
+  // ============================================
+
+  // One row: 32 tall (44 under a coarse pointer), inset 8, the control corner,
+  // ink 2 regular with an ink 3 glyph. No edge at rest.
+  .item,
+  .subItem {
+    @include button-reset;
+    @include navigation.row;
+    @include action.motion;
+
+    position: relative;
+    display: flex;
+    align-items: center;
+    inline-size: 100%;
+    border-radius: var(--fui-radius-control, #{$fui-radius-control});
+    color: var(--_fui-sidebar-ink);
+    font-weight: var(--fui-font-weight-normal, #{$fui-font-weight-normal});
+    text-align: start;
+    text-decoration: none;
+
+    // The nav scrolls inside a clipping viewport, so the ring sits inside the edge.
+    @include focus.visible($inset: true);
+
+    @include action.hover {
+      background-color: $_hover-bg;
+      color: var(--fui-sidebar-item-hover-color, var(--fui-text-primary, #{$fui-text-primary}));
+
+      .itemIcon {
+        color: var(--_fui-sidebar-ink);
+      }
+    }
+
+    // The press tint plays the well while the row is held.
+    @include action.press(false) {
+      background-color: var(--fui-bg-active, #{$fui-bg-active});
+    }
+
+    // The current page is where you are, not a choice: the neutral current
+    // fill and ink 1 at the regular weight, no ring. Hover tints on
+    // top of the fill.
+    &[data-active] {
+      @include selection.current($_current-fill);
+
+      box-shadow: inset 0 0 0 $_hairline $_current-ring;
+      color: var(--_fui-sidebar-current-ink);
+
+      .itemIcon {
+        color: inherit;
+      }
+
+      @include action.hover {
+        @include selection.hover-tint;
+
+        background-color: $_current-fill;
+        color: var(--_fui-sidebar-current-ink);
+      }
+    }
+
+    &[data-disabled] {
+      @include disabled-state;
+    }
+
+    // An agent is working in this row: the working wash, edge and sweep.
+    &[data-working] {
+      @include working.area;
+    }
+  }
+
+  .itemIcon {
+    @include navigation.leading;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--_fui-sidebar-glyph);
+
+    svg {
+      inline-size: var(--fui-navigation-leading-box, #{$_leading-box});
+      block-size: var(--fui-navigation-leading-box, #{$_leading-box});
+    }
+  }
+
+  .itemLabel {
+    flex: 1;
+    min-inline-size: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    translate: 0 var(--fui-navigation-label-optical-y, #{navigation.label-optical-y()});
+  }
+
+  // A collapsed rail keeps the label for assistive tech and shows it in a tooltip.
+  .itemLabelHidden {
+    @include visually-hidden;
+  }
+
+  .itemBadge {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    margin-inline-start: auto;
+  }
+
+  .itemChevron {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    color: var(--_fui-sidebar-glyph);
+
+    svg {
+      inline-size: var(--fui-navigation-leading-box, #{$_leading-box});
+      block-size: var(--fui-navigation-leading-box, #{$_leading-box});
+    }
+
+    // Disclosure is instant: the chevron turns with the state, never animates.
+    &[data-open] svg {
+      rotate: 90deg;
+    }
+  }
+
+  // A submenu opens in place under its row, instantly.
+  .itemWrapper:not([data-expanded]) + .submenuWrapper {
+    display: none;
+  }
+
+  .submenu {
+    padding-inline-start: calc(
+      var(--fui-navigation-leading-box, #{$_leading-box}) +
+        var(--fui-navigation-content-gap, #{$_gutter})
+    );
+  }
+
+  // ============================================
+  // Collapse toggle (in the rail)
+  // ============================================
+
+  .collapseToggle {
+    @include button-reset;
+    @include action.base;
+    @include action.icon-only("md");
+    @include action.motion;
+
+    flex-shrink: 0;
+    align-self: flex-end;
+    border-radius: var(--fui-radius-control, #{$fui-radius-control});
+    color: var(--_fui-sidebar-glyph);
+
+    @include focus.visible($inset: true);
+
+    @include action.hover {
+      background-color: $_hover-bg;
+      color: var(--_fui-sidebar-ink);
+    }
+
+    @include action.press(false) {
+      background-color: var(--fui-bg-active, #{$fui-bg-active});
+    }
+
+    svg {
+      @include action.glyph("md");
+    }
+
+    .root[data-state="collapsed"] & {
+      align-self: center;
+    }
+  }
+
+  // ============================================
+  // Loading
+  // ============================================
+
+  .menuSkeleton {
+    display: flex;
+    flex-direction: column;
+    gap: var(--fui-raw-space-2, #{measurements.raw-space(2)});
+  }
+
+  .skeletonItem {
+    @include navigation.row;
+
+    display: flex;
+    align-items: center;
+  }
+
+  .skeletonIcon {
+    flex: 0 0 var(--fui-navigation-leading-box, #{$_leading-box});
+    inline-size: var(--fui-navigation-leading-box, #{$_leading-box});
+    block-size: var(--fui-navigation-leading-box, #{$_leading-box});
+  }
+
+  .skeletonLabel {
+    flex: 1;
+  }
+}

@@ -1,0 +1,100 @@
+@use "../../tokens/measurements.generated" as measurements;
+@use "../../tokens/variables" as *;
+@use "../../recipes/radius" as radius;
+@use "../../recipes/skeleton" as skeleton;
+@use "../../recipes/surface" as surface;
+@use "../../recipes/typography" as typography;
+
+@layer fui.tokens, fui.base, fui.components;
+
+@layer fui.components {
+  @include skeleton.keyframes;
+
+  // The frame sits on the band, so a slow or failed image never shows a hole.
+  .frame {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    background-color: var(--fui-bg-secondary, $fui-bg-secondary);
+
+    // While the image loads, the band pulses like a skeleton bar.
+    &[data-state="loading"] {
+      @include skeleton.band;
+    }
+  }
+
+  .image {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    opacity: 0;
+    transition: opacity var(--fui-duration-micro, $fui-duration-micro)
+      var(--fui-ease-standard, $fui-ease-standard);
+
+    [data-state="loaded"] > & {
+      opacity: 1;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  .fit-cover {
+    object-fit: cover;
+  }
+
+  .fit-contain {
+    object-fit: contain;
+  }
+
+  .aspect-1-1 {
+    aspect-ratio: 1 / 1;
+  }
+
+  .aspect-4-3 {
+    aspect-ratio: 4 / 3;
+  }
+
+  .aspect-16-9 {
+    aspect-ratio: 16 / 9;
+  }
+
+  // Corner roles. `none` leaves the corner to the container that clips it.
+  .radius-control {
+    border-radius: var(--fui-radius-control, $fui-radius-control);
+  }
+
+  .radius-nested {
+    border-radius: radius.nested(
+      var(--fui-radius-surface, #{$fui-radius-surface}),
+      surface.inset("compact")
+    );
+  }
+
+  .radius-surface {
+    border-radius: var(--fui-radius-surface, $fui-radius-surface);
+  }
+
+  // The built-in error fallback: the band, a glyph and the alt words in
+  // caption ink 3, so a broken image says what was meant to be there.
+  .fallback {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--fui-raw-space-4, #{measurements.raw-space(4)});
+    padding: var(--fui-raw-space-8, #{measurements.raw-space(8)});
+    color: var(--fui-text-tertiary, $fui-text-tertiary);
+    text-align: center;
+  }
+
+  .fallbackWords {
+    @include typography.role("caption");
+
+    max-inline-size: 100%;
+    overflow-wrap: anywhere;
+  }
+}

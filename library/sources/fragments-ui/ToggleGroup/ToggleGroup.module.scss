@@ -1,0 +1,41 @@
+@use "../../tokens/variables" as *;
+@use "../../tokens/mixins" as *;
+@use "../../recipes/action";
+@use "../../recipes/segmented";
+
+@layer fui.tokens, fui.base, fui.components;
+
+// One look: the segmented control. The band track with one opaque
+// hairline at the control radius, pad 2 and gap 2; each segment transparent in
+// ink 2 at the segment radius; the chosen one on the lifted thumb in ink 1 at
+// the strong weight. The same track as soft Tabs.
+
+@layer fui.components {
+  .group {
+    @include action.disabled;
+  }
+
+  @each $size, $role in (xs: "micro", sm: "sm", md: "md", lg: "lg") {
+    .size-#{$size} {
+      @include segmented.track($role);
+    }
+  }
+
+  .item {
+    @include button-reset;
+    @include segmented.segment("[data-pressed]");
+    @include action.disabled;
+  }
+
+  // Full width: the track fills its container and the segments share it.
+  .fullWidth {
+    display: flex;
+    inline-size: 100%;
+
+    .item {
+      flex: 1 1 0;
+      min-inline-size: 0;
+      overflow: hidden;
+    }
+  }
+}

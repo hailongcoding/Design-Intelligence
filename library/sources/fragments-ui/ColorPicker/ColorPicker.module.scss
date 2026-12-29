@@ -1,0 +1,167 @@
+@use "../../tokens/variables" as *;
+@use "../../tokens/measurements.generated" as measurements;
+@use "../../tokens/mixins" as *;
+@use "../../recipes/action";
+@use "../../recipes/field";
+@use "../../recipes/focus";
+@use "../../recipes/popup";
+@use "../../recipes/radius";
+
+// react-colorful lays its saturation square and hue strip out in pixels, so
+// the canvas size stays a component token: 25 grid steps of 8.
+$fui-colorpicker-size: measurements.raw-space(8) * 25 !default;
+$fui-colorpicker-hue-height: $fui-target-size-min !default;
+$fui-colorpicker-pointer-size: $fui-target-size-min !default;
+
+// The open (or hovered) swatch edge: ink 1 mixed into the field line.
+$_edge-strong: color-mix(
+  in oklab,
+  var(--fui-text-primary, #{$fui-text-primary}) 55%,
+  var(--fui-field-border, #{$fui-field-border})
+);
+
+@layer fui.tokens, fui.base, fui.components;
+
+@layer fui.components {
+  .wrapper {
+    @include field.wrapper;
+  }
+
+  .label {
+    @include field.label;
+  }
+
+  .helper {
+    @include field.helper;
+  }
+
+  .error {
+    @include field.error;
+
+    display: flex;
+    align-items: center;
+    gap: var(--fui-raw-space-4, #{measurements.raw-space(4)});
+  }
+
+  .errorIcon {
+    flex-shrink: 0;
+    inline-size: var(--fui-icon-xs, $fui-icon-xs);
+    block-size: var(--fui-icon-xs, $fui-icon-xs);
+  }
+
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: action.gap("md");
+  }
+
+  // The swatch is a square control: the field line on the control corner,
+  // filled with the current colour. Open darkens the edge, focus rings it.
+  .swatch {
+    @include button-reset;
+
+    --_fui-colorpicker-swatch: #{field.track("md")};
+
+    box-sizing: border-box;
+    flex-shrink: 0;
+    inline-size: var(--_fui-colorpicker-swatch);
+    block-size: var(--_fui-colorpicker-swatch);
+    border: field.stroke() solid var(--fui-field-border, $fui-field-border);
+    border-radius: var(--fui-radius-control, $fui-radius-control);
+    background-color: var(--_fui-colorpicker-value, transparent);
+    cursor: pointer;
+
+    @include field.hover-state;
+    @include focus.visible;
+
+    &[data-popup-open] {
+      border-color: $_edge-strong;
+    }
+
+    .wrapper[data-invalid] & {
+      @include field.invalid-state;
+
+      &:focus-visible {
+        @include field.invalid-focus-state;
+      }
+    }
+
+    &:disabled {
+      @include field.disabled-state;
+    }
+
+    .wrapper[data-readonly] & {
+      border-style: dashed;
+      cursor: default;
+    }
+
+    @media (forced-colors: active) {
+      forced-color-adjust: none;
+      border-color: CanvasText;
+    }
+  }
+
+  .sm .swatch {
+    --_fui-colorpicker-swatch: #{field.track("sm")};
+  }
+
+  // Wide enough for "#rrggbb" in the mono face plus the field's own inset.
+  .hexInput {
+    flex: 0 1 auto;
+    min-inline-size: calc(8ch + 2 * #{field.inline-inset("md")});
+  }
+
+  // The class lands on the <input> itself, where Input's size rules set the
+  // sans role at a class plus the size attribute; the element selector keeps
+  // the hex value in mono at every size.
+  input.hexInput,
+  input.hexInput[data-size] {
+    font-family: var(--fui-font-mono, #{$fui-font-mono});
+    font-variant-numeric: tabular-nums;
+  }
+
+  .positioner {
+    z-index: var(--fui-overlay-layer-anchored, #{$fui-overlay-layer-anchored});
+  }
+
+  .popup {
+    @include popup.container;
+    @include popup.motion;
+
+    // react-colorful styling overrides: corners nest inside the popup corner.
+    :global(.react-colorful) {
+      width: var(--fui-colorpicker-size, #{$fui-colorpicker-size});
+      height: var(--fui-colorpicker-size, #{$fui-colorpicker-size});
+    }
+
+    :global(.react-colorful__saturation) {
+      border-radius: radius.nested(
+        var(--fui-radius-popup, #{$fui-radius-popup}),
+        var(--fui-popup-container-inset, #{measurements.raw-space(4)})
+      );
+      border-block-end: 0;
+      margin-block-end: var(--fui-raw-space-12, #{measurements.raw-space(12)});
+    }
+
+    :global(.react-colorful__hue) {
+      height: var(--fui-colorpicker-hue-height, #{$fui-colorpicker-hue-height});
+      border-radius: var(--fui-radius-indicator, $fui-radius-indicator);
+    }
+
+    // The pointer is a thumb, not a floating panel: a ring in the popup's own
+    // plane and the small resting shadow.
+    :global(.react-colorful__pointer) {
+      width: var(--fui-colorpicker-pointer-size, #{$fui-colorpicker-pointer-size});
+      height: var(--fui-colorpicker-pointer-size, #{$fui-colorpicker-pointer-size});
+      border: var(--fui-raw-space-2, #{measurements.raw-space(2)}) solid
+        var(--fui-bg-elevated, $fui-bg-elevated);
+      box-shadow: var(--fui-shadow-sm, $fui-shadow-sm);
+    }
+  }
+
+  // Held at the canvas size while react-colorful resolves.
+  .canvasFallback {
+    inline-size: var(--fui-colorpicker-size, #{$fui-colorpicker-size});
+    block-size: var(--fui-colorpicker-size, #{$fui-colorpicker-size});
+  }
+}

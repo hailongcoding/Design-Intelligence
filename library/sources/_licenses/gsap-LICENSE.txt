@@ -1,0 +1,2 @@
+GSAP package.json license field: Standard 'no charge' license: https://gsap.com/standard-license.
+Repository: https://github.com/greensock/GSAP

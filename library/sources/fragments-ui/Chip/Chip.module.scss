@@ -1,0 +1,149 @@
+@use "../../tokens/variables" as *;
+@use "../../tokens/mixins" as *;
+@use "../../tokens/measurements.generated" as measurements;
+@use "../../recipes/action";
+@use "../../recipes/layout";
+@use "../../recipes/selection";
+@use "../../recipes/target";
+
+@layer fui.tokens, fui.base, fui.components;
+
+// One look: the micro track (24), the control radius, the band fill
+// with one opaque hairline, the compact label in ink 2, truncated. Colour is
+// never decorative: a chip is never toned. Selected is the selection:
+// the wash with the ring as its edge, at rest.
+
+$_hairline: var(--fui-stroke-hairline, #{$fui-stroke-hairline});
+$_pad: var(--fui-raw-space-2, #{measurements.raw-space(2)});
+
+@layer fui.components {
+  .chip {
+    @include button-reset;
+    @include action.base;
+    @include action.size("micro");
+    @include action.motion;
+
+    max-inline-size: 100%;
+    min-inline-size: 0;
+    border: $_hairline solid var(--fui-border, $fui-border);
+    border-radius: var(--fui-radius-control, $fui-radius-control);
+    background-color: var(--fui-bg-secondary, $fui-bg-secondary);
+    color: var(--fui-text-secondary, $fui-text-secondary);
+    white-space: nowrap;
+    cursor: default;
+
+    @include action.disabled;
+  }
+
+  // A chip that toggles (a button, or the button inside a removable chip).
+  .interactive {
+    cursor: pointer;
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+
+    &:not(.removable) {
+      @include action.hover {
+        @include selection.hover-tint;
+
+        color: var(--fui-text-primary, $fui-text-primary);
+      }
+    }
+
+    &.removable {
+      @media (hover: hover) {
+        &:has(> .body:hover:not(:disabled)) {
+          @include selection.hover-tint;
+
+          color: var(--fui-text-primary, $fui-text-primary);
+        }
+      }
+    }
+  }
+
+  .selected {
+    @include selection.selected($edge: "border");
+  }
+
+  .label {
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .icon {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+
+    > svg,
+    > img {
+      @include action.glyph("micro");
+    }
+
+    > img {
+      border-radius: var(--fui-radius-indicator, $fui-radius-indicator);
+      object-fit: cover;
+    }
+  }
+
+  // A removable chip: the label part and the remove control sit side by side.
+  .removable {
+    padding-inline-end: $_pad;
+  }
+
+  // The toggle inside a removable chip inherits the chip's look.
+  .body {
+    @include button-reset;
+
+    display: inline-flex;
+    align-items: center;
+    gap: inherit;
+    min-inline-size: 0;
+    align-self: stretch;
+    border-radius: inherit;
+    color: inherit;
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+  }
+
+  // The remove control: an X glyph, the indicator radius, the micro hit area
+  // (24 for a pointer, 44 coarse) and its own label.
+  .remove {
+    @include button-reset;
+    @include target.hit-area("micro");
+    @include action.motion;
+
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    inline-size: calc(#{action.icon-size("micro")} + 2 * #{$_pad});
+    block-size: calc(#{action.icon-size("micro")} + 2 * #{$_pad});
+    border-radius: var(--fui-radius-indicator, $fui-radius-indicator);
+    color: var(--fui-text-secondary, $fui-text-secondary);
+
+    > svg {
+      @include action.glyph("micro");
+    }
+
+    @include action.hover {
+      background-color: var(--fui-bg-hover, $fui-bg-hover);
+      color: var(--fui-text-primary, $fui-text-primary);
+    }
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+  }
+
+  // Chip.Group
+  .group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: layout.gap("xs");
+  }
+}

@@ -1,0 +1,233 @@
+@use "../../tokens/variables" as *;
+@use "../../tokens/mixins" as *;
+@use "../../recipes/action";
+@use "../../recipes/target";
+@use "../../recipes/tone" as tone;
+
+@layer fui.tokens, fui.base, fui.components;
+
+@layer fui.components {
+  // Two axes, one recipe. `tone` publishes the colour channels (fill, ink, wash,
+  // line); `variant` decides which channel paints which slot. Every channel and
+  // every slot carries a neutral fallback so a bare `.button` still renders.
+
+  @include action.pending-keyframes;
+
+  .button {
+    @include button-reset;
+    @include action.base;
+    @include action.motion;
+    @include target.hit-area("micro");
+    @include high-contrast-outline;
+
+    // Slots the variant paints.
+    --_button-bg: transparent;
+    --_button-bg-hover: var(--fui-bg-hover, #{$fui-bg-hover});
+    --_button-bg-active: var(--fui-bg-active, #{$fui-bg-active});
+    --_button-border: transparent;
+    --_button-border-hover: var(--_button-border, transparent);
+    --_button-color: var(--fui-text-primary, #{$fui-text-primary});
+    --_button-color-hover: var(--_button-color);
+
+    border: var(--fui-stroke-hairline, #{$fui-stroke-hairline}) solid
+      var(--_button-border, transparent);
+    border-radius: var(--fui-radius-control, #{$fui-radius-control});
+    background: var(--_button-bg, transparent);
+    color: var(--_button-color, var(--fui-text-primary, #{$fui-text-primary}));
+    font-weight: var(--fui-font-weight-semibold, $fui-font-weight-semibold);
+    white-space: nowrap;
+
+    // A rendered anchor (`render={<a href />}`) wears the button's own
+    // foreground, never the global link ink.
+    text-decoration: none;
+
+    @include action.hover {
+      border-color: var(--_button-border-hover, transparent);
+      background: var(--_button-bg-hover, var(--fui-bg-hover, #{$fui-bg-hover}));
+      color: var(--_button-color-hover, var(--_button-color));
+    }
+
+    // Press: the press tint, and the press scale (0.985) everywhere but a popup
+    // trigger, a pending or disabled button, and reduced motion.
+    @include action.press {
+      border-color: var(--_button-border-hover, transparent);
+      background: var(--_button-bg-active, var(--fui-bg-active, #{$fui-bg-active}));
+    }
+
+    // A pressed toggle (`render` onto a toggle) keeps the press colours.
+    &[data-pressed]:not(:disabled, [data-disabled], [aria-disabled="true"]) {
+      border-color: var(--_button-border-hover, transparent);
+      background: var(--_button-bg-active, var(--fui-bg-active, #{$fui-bg-active}));
+    }
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+
+    @include action.disabled;
+    @include action.pending(".label", ".spinner");
+  }
+
+  // ============================================
+  // Sizes: the one track (xs 24, sm 28, md 32, lg 40)
+  // ============================================
+
+  .xs {
+    @include action.size("micro");
+
+    > svg,
+    > .label > svg {
+      @include action.glyph("micro");
+    }
+  }
+
+  .sm {
+    @include action.size("sm");
+
+    > svg,
+    > .label > svg {
+      @include action.glyph("sm");
+    }
+  }
+
+  .md {
+    @include action.size("md");
+
+    > svg,
+    > .label > svg {
+      @include action.glyph("md");
+    }
+  }
+
+  .lg {
+    @include action.size("lg");
+
+    > svg,
+    > .label > svg {
+      @include action.glyph("lg");
+    }
+  }
+
+  // Optical alignment: icons (SVGs) carry built-in whitespace that makes
+  // symmetric padding look uneven. When an icon leads or trails text, reduce
+  // padding on the icon side so the content appears optically centered.
+  @each $size, $role in (xs: "micro", sm: "sm", md: "md", lg: "lg") {
+    .#{$size}:has(> svg:first-child:not(:last-child), > .label > svg:first-child:not(:last-child)) {
+      padding-inline-start: action.icon-side-inset($role);
+    }
+
+    .#{$size}:has(> svg:last-child:not(:first-child), > .label > svg:last-child:not(:first-child)) {
+      padding-inline-end: action.icon-side-inset($role);
+    }
+  }
+
+  // ============================================
+  // Tones: colour channels (recipes/_tone.scss)
+  // ============================================
+  // fill / fill-hover / fill-active / on-fill: the solid variant
+  // ink: the foreground of soft, ghost and link
+  // The accent tone is button chrome: it reads the `--fui-button-primary-*`
+  // consumer hooks first so a brand can restyle its primary action without
+  // touching the semantic ramp. Colour on an action is earned: soft and ghost
+  // never take a coloured tint, and danger reaches them as ink only.
+
+  .toneNeutral {
+    @include tone.channels-neutral;
+  }
+
+  .toneAccent {
+    @include tone.channels("accent");
+
+    --_fui-tone-fill: var(--fui-button-primary-bg, var(--fui-color-accent, #{$fui-color-accent}));
+    --_fui-tone-fill-hover: var(
+      --fui-button-primary-bg-hover,
+      var(--fui-color-accent-hover, #{$fui-color-accent-hover})
+    );
+    --_fui-tone-fill-active: var(
+      --fui-button-primary-bg-active,
+      var(--fui-color-accent-active, #{$fui-color-accent-active})
+    );
+    --_fui-tone-on-fill: var(
+      --fui-button-primary-color,
+      var(--fui-color-on-accent, #{$fui-color-on-accent})
+    );
+    --_button-fill-line: var(--fui-button-primary-border, var(--_fui-tone-fill));
+    --_button-fill-line-hover: var(--fui-button-primary-border-hover, var(--_fui-tone-fill-hover));
+  }
+
+  .toneDanger {
+    @include tone.channels("danger");
+  }
+
+  // ============================================
+  // Variants: which channel paints which slot
+  // ============================================
+
+  .solid {
+    --_button-bg: var(--_fui-tone-fill, var(--fui-bg-inverse, #{$fui-bg-inverse}));
+    --_button-bg-hover: var(--_fui-tone-fill-hover, var(--fui-bg-inverse, #{$fui-bg-inverse}));
+    --_button-bg-active: var(--_fui-tone-fill-active, var(--fui-bg-inverse, #{$fui-bg-inverse}));
+    --_button-border: var(
+      --_button-fill-line,
+      var(--_fui-tone-fill, var(--fui-bg-inverse, #{$fui-bg-inverse}))
+    );
+    --_button-border-hover: var(
+      --_button-fill-line-hover,
+      var(--_fui-tone-fill-hover, var(--fui-bg-inverse, #{$fui-bg-inverse}))
+    );
+    --_button-color: var(--_fui-tone-on-fill, var(--fui-text-inverse, #{$fui-text-inverse}));
+  }
+
+  // The neutral secondary: the hover tint at rest, the press tint on hover and
+  // press (the press tint plays the well role), no border. It reads on every
+  // plane, canvas or surface. Under high contrast the tint is not enough, so
+  // the soft edge (transparent at rest) turns to the strong edge.
+  .soft {
+    --_button-bg: var(--fui-bg-hover, #{$fui-bg-hover});
+    --_button-bg-hover: var(--fui-bg-active, #{$fui-bg-active});
+    --_button-bg-active: var(--fui-bg-active, #{$fui-bg-active});
+    --_button-border: var(--fui-button-soft-border, #{$fui-button-soft-border});
+    --_button-border-hover: var(--fui-button-soft-border, #{$fui-button-soft-border});
+    --_button-color: var(--_fui-tone-ink, var(--fui-text-primary, #{$fui-text-primary}));
+  }
+
+  .ghost {
+    --_button-bg: transparent;
+    --_button-bg-hover: var(--fui-bg-hover, #{$fui-bg-hover});
+    --_button-bg-active: var(--fui-bg-active, #{$fui-bg-active});
+    --_button-border: transparent;
+    --_button-border-hover: transparent;
+    --_button-color: var(--_fui-tone-ink, var(--fui-text-primary, #{$fui-text-primary}));
+  }
+
+  // Link: reads like a link, behaves like an action. Always underlined (one
+  // hairline at the shared link offset, the same rule as Link), never a fill,
+  // never a press scale. Accent takes the link ink; neutral steps ink 2 to
+  // ink 1 on hover.
+  .link {
+    --_fui-action-press-scale: 1;
+    --_button-bg: transparent;
+    --_button-bg-hover: transparent;
+    --_button-bg-active: transparent;
+    --_button-border: transparent;
+    --_button-border-hover: transparent;
+
+    text-decoration-line: underline;
+    text-decoration-thickness: var(--fui-stroke-hairline, #{$fui-stroke-hairline});
+    text-underline-offset: var(--fui-link-underline-offset, #{$fui-link-underline-offset});
+
+    &.toneAccent {
+      --_button-color: var(--fui-link-ink, #{$fui-link-ink});
+    }
+
+    &.toneNeutral {
+      --_button-color: var(--fui-text-secondary, #{$fui-text-secondary});
+      --_button-color-hover: var(--fui-text-primary, #{$fui-text-primary});
+    }
+  }
+
+  // Full width
+  .fullWidth {
+    width: 100%;
+  }
+}

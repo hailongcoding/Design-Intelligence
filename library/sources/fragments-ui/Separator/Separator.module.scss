@@ -1,0 +1,59 @@
+@use "../../recipes/layout";
+@use "../../recipes/typography";
+@use "../../tokens/variables" as *;
+@use "../../tokens/measurements.generated" as measurements;
+
+@layer fui.tokens, fui.base, fui.components;
+
+@layer fui.components {
+  // One hairline in the line colour. No opacity, no second weight.
+  .rule {
+    flex-shrink: 0;
+    margin: 0;
+    border: 0;
+    background-color: var(--fui-border, $fui-border);
+  }
+
+  .horizontal {
+    inline-size: 100%;
+    block-size: var(--fui-stroke-hairline, #{$fui-stroke-hairline});
+  }
+
+  .vertical {
+    inline-size: var(--fui-stroke-hairline, #{$fui-stroke-hairline});
+    align-self: stretch;
+  }
+
+  // The toolbar divider: the compact control height, centred, with a small
+  // margin either side so neighbouring controls do not touch it.
+  .control {
+    align-self: center;
+    block-size: var(--fui-control-height-xs, #{$fui-control-height-xs});
+    margin-inline: var(--fui-raw-space-4, #{measurements.raw-space(4)});
+  }
+
+  // Labelled break: rule, words, rule. Only the first rule carries the
+  // separator role; the words stay readable text.
+  .labelled {
+    display: flex;
+    align-items: center;
+    gap: layout.gap("sm");
+    inline-size: 100%;
+
+    > .rule {
+      flex: 1 1 0;
+      min-inline-size: var(--fui-raw-space-16, #{measurements.raw-space(16)});
+      block-size: var(--fui-stroke-hairline, #{$fui-stroke-hairline});
+    }
+  }
+
+  .label {
+    @include typography.role("caption");
+
+    flex: 0 1 auto;
+    min-inline-size: 0;
+    color: var(--fui-text-tertiary, $fui-text-tertiary);
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+}

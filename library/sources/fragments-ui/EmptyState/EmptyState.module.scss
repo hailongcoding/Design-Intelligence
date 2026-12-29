@@ -1,0 +1,112 @@
+@use "../../tokens/variables" as *;
+@use "../../tokens/measurements.generated" as measurements;
+@use "../../recipes/radius" as radius;
+@use "../../recipes/typography" as typography;
+
+@layer fui.tokens, fui.base, fui.components;
+
+@layer fui.components {
+  // Start-aligned, like the copy around it: a band icon tile, a title-sm
+  // title, ink-2 copy at the reading measure, then the actions. Size changes
+  // the padding and the measure token only; type and icon never move.
+  .emptyState {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--fui-feedback-text-gap, var(--fui-raw-space-4, #{measurements.raw-space(4)}));
+    text-align: start;
+    font-family: var(--fui-font-sans, #{$fui-font-sans});
+
+    // Icon and actions sit 12 away from the copy, netted against the flex gap
+    // so the copy block keeps its own text rhythm.
+    > .icon {
+      margin-block-end: calc(
+        var(--fui-raw-space-12, #{measurements.raw-space(12)}) - var(
+            --fui-feedback-text-gap,
+            var(--fui-raw-space-4, #{measurements.raw-space(4)})
+          )
+      );
+    }
+
+    > .actions {
+      margin-block-start: calc(
+        var(--fui-raw-space-12, #{measurements.raw-space(12)}) - var(
+            --fui-feedback-text-gap,
+            var(--fui-raw-space-4, #{measurements.raw-space(4)})
+          )
+      );
+    }
+  }
+
+  .sm {
+    --_fui-empty-measure: var(
+      --fui-feedback-empty-max-inline-sm,
+      #{$fui-feedback-empty-max-inline}
+    );
+
+    padding-block: var(--fui-raw-space-24, #{measurements.raw-space(24)});
+    padding-inline: var(--fui-raw-space-16, #{measurements.raw-space(16)});
+  }
+
+  .md {
+    --_fui-empty-measure: var(
+      --fui-feedback-empty-max-inline-md,
+      #{$fui-feedback-empty-max-inline}
+    );
+
+    padding-block: var(--fui-raw-space-32, #{measurements.raw-space(32)});
+    padding-inline: var(--fui-raw-space-24, #{measurements.raw-space(24)});
+  }
+
+  // A 36px tile on the band plane. Its corner nests inside the surface corner
+  // across the 12 the tile keeps from the copy, so it never out-rounds a card.
+  .icon {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    inline-size: calc(
+      var(--fui-raw-space-32, #{measurements.raw-space(32)}) +
+        var(--fui-raw-space-4, #{measurements.raw-space(4)})
+    );
+    block-size: calc(
+      var(--fui-raw-space-32, #{measurements.raw-space(32)}) +
+        var(--fui-raw-space-4, #{measurements.raw-space(4)})
+    );
+    border-radius: radius.nested(
+      var(--fui-radius-surface, #{$fui-radius-surface}),
+      var(--fui-raw-space-12, #{measurements.raw-space(12)})
+    );
+    background-color: var(--fui-bg-secondary, #{$fui-bg-secondary});
+    color: var(--fui-text-secondary, #{$fui-text-secondary});
+
+    svg {
+      inline-size: var(--fui-icon-lg, #{measurements.target-value("icon", "lg")});
+      block-size: var(--fui-icon-lg, #{measurements.target-value("icon", "lg")});
+    }
+  }
+
+  .title {
+    @include typography.role("title-sm");
+
+    margin: var(--fui-raw-space-0, #{measurements.raw-space(0)});
+    color: var(--fui-text-primary, #{$fui-text-primary});
+  }
+
+  .description {
+    @include typography.role("body-compact");
+
+    max-inline-size: var(--_fui-empty-measure, #{$fui-feedback-empty-max-inline});
+    margin: var(--fui-raw-space-0, #{measurements.raw-space(0)});
+    color: var(--fui-text-secondary, #{$fui-text-secondary});
+  }
+
+  // At most two verbs, start-aligned with the copy.
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: var(--fui-raw-space-8, #{measurements.raw-space(8)});
+  }
+}

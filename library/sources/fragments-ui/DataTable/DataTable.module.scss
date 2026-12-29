@@ -1,0 +1,193 @@
+@use "../../tokens/variables" as *;
+@use "../../tokens/mixins" as *;
+@use "../../tokens/measurements.generated" as measurements;
+@use "../../recipes/feedback" as feedback;
+@use "../../recipes/focus" as focus;
+@use "../../recipes/table-chrome" as table-chrome;
+@use "../../recipes/target" as target;
+
+// DataTable composes Table: rows, cells, the head, the selection marking, the
+// hover tint, the sheet and the empty and loading rows all come from Table.
+// This module only adds what a data table has and a plain table does not:
+// sorting, clickable rows, tree rows, column alignment and the error row.
+
+@layer fui.tokens, fui.base, fui.components;
+
+@layer fui.components {
+  .fixedLayout {
+    table-layout: fixed;
+  }
+
+  // ============================================
+  // Sorting: the glyph is always there, ink 3 at rest, ink 1 on the sorted
+  // column, so a sortable column reads as sortable before it is hovered.
+  // ============================================
+
+  // The words are 16 tall; the hit area reaches the 24 pointer floor (44
+  // under a coarse pointer) without moving the head.
+  .sortButton {
+    @include button-reset;
+    @include focus.visible($inset: true);
+    @include target.hit-area("micro");
+
+    display: inline-flex;
+    align-items: center;
+    gap: var(--fui-raw-space-4, #{measurements.raw-space(4)});
+    max-inline-size: 100%;
+    padding: 0;
+    border-radius: var(--fui-radius-indicator, #{$fui-radius-indicator});
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+
+    @media (hover: hover) {
+      &:hover {
+        color: var(--fui-text-primary, #{$fui-text-primary});
+      }
+    }
+
+    &[data-sorted] {
+      color: var(--fui-text-primary, #{$fui-text-primary});
+    }
+  }
+
+  .sortLabel {
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .sortGlyph {
+    display: inline-flex;
+    flex: 0 0 auto;
+    color: var(--fui-text-tertiary, #{$fui-text-tertiary});
+
+    svg {
+      inline-size: var(--fui-icon-xs, #{$fui-icon-xs});
+      block-size: var(--fui-icon-xs, #{$fui-icon-xs});
+    }
+
+    .sortButton[data-sorted] & {
+      color: var(--fui-text-primary, #{$fui-text-primary});
+    }
+  }
+
+  // ============================================
+  // Clickable rows: a press tint laid as an image over the row (the hover tint
+  // and the selection wash stay underneath), the inset focus ring.
+  // ============================================
+
+  .clickable {
+    @include focus.visible($inset: true);
+
+    cursor: pointer;
+  }
+
+  tr.clickable:active:not([data-table-state]) {
+    background-image: linear-gradient(
+      var(--fui-table-row-active-bg, var(--fui-bg-active, #{$fui-bg-active})),
+      var(--fui-table-row-active-bg, var(--fui-bg-active, #{$fui-bg-active}))
+    );
+  }
+
+  // ============================================
+  // Tree rows: sub-rows sit on the band, under their parent, and depth shows
+  // by indent. The band yields to the selection wash (zero specificity). The
+  // expand control is the 24 IconButton.
+  // ============================================
+
+  :where(.subRow) {
+    background-color: var(--fui-bg-secondary, #{$fui-bg-secondary});
+  }
+
+  // A block-level flex row, so the cell holds no line box beside it and the
+  // row keeps the 32 track.
+  .treeContent {
+    @include table-chrome.tree-indent;
+
+    display: flex;
+    align-items: center;
+    gap: var(--fui-raw-space-4, #{measurements.raw-space(4)});
+    max-inline-size: 100%;
+  }
+
+  .expandSpacer {
+    flex: 0 0 auto;
+    inline-size: var(--fui-control-height-xs, #{$fui-control-height-xs});
+  }
+
+  .expandGlyph {
+    transition: rotate var(--fui-duration-micro, #{$fui-duration-micro})
+      var(--fui-ease-standard, #{$fui-ease-standard});
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  .expandGlyphOpen {
+    rotate: 90deg;
+
+    &:dir(rtl) {
+      rotate: -90deg;
+    }
+  }
+
+  // ============================================
+  // Columns
+  // ============================================
+
+  .alignEnd {
+    text-align: end;
+
+    > * {
+      justify-content: flex-end;
+    }
+  }
+
+  .alignCenter {
+    text-align: center;
+
+    > * {
+      justify-content: center;
+    }
+  }
+
+  .truncate {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  // ============================================
+  // Error row: the errbox under the real header.
+  // ============================================
+
+  .errorCell {
+    padding: var(--fui-raw-space-8, #{measurements.raw-space(8)});
+  }
+
+  .errbox {
+    @include feedback.errbox($inset: var(--fui-raw-space-8, #{measurements.raw-space(8)}));
+  }
+
+  .errboxIcon {
+    @include feedback.errbox-icon;
+  }
+
+  .errboxWords {
+    @include feedback.errbox-words;
+  }
+
+  .errboxActions {
+    @include feedback.errbox-actions;
+  }
+
+  // Virtualizer spacer rows: height is measured state set inline; the chrome
+  // reset lives here so the spacer never paints a cell.
+  .virtualSpacer {
+    padding: var(--fui-raw-space-0, #{measurements.raw-space(0)});
+    border: 0;
+  }
+}

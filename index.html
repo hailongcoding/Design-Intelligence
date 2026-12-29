@@ -1,0 +1,1010 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design Intelligence — Taste, written down.</title>
+<meta name="description" content="A working field manual for interface craft: 1,201 real websites distilled into 44 style recipes, 52 token-built patterns and a library of 1,245 components — 592 of them preview live in your browser.">
+<meta name="theme-color" content="#f7f4ee">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2317161a'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23d7f24a'%3EDI%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="design-system/tokens.css">
+<link rel="stylesheet" href="design-system/base.css">
+<link rel="stylesheet" href="design-system/components.css">
+<link rel="stylesheet" href="design-system/patterns.css">
+<link rel="stylesheet" href="library/library.css">
+<link rel="stylesheet" href="landing/landing.css">
+<script>
+  (function () {
+    var d = document.documentElement;
+    d.classList.add("js");
+    try {
+      var t = localStorage.getItem("di-theme");
+      if (t === "dark" || t === "light") d.setAttribute("data-theme", t);
+    } catch (e) { /* file:// or private mode */ }
+  })();
+</script>
+</head>
+<body class="land" id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ======================================================================
+     TOP BAR
+     ====================================================================== -->
+<header class="top" id="site-top">
+  <div class="wrap top__inner">
+    <a class="brand" href="#top" aria-label="Design Intelligence — back to top">
+      <span class="brand__mark" aria-hidden="true">DI</span>
+      <span class="brand__name">Design Intelligence</span>
+      <span class="brand__sub mono" aria-hidden="true">Field manual · Vol. 01</span>
+    </a>
+    <nav class="topnav" aria-label="Page sections">
+      <a href="#evidence">Evidence</a>
+      <a href="#atlas">Atlas</a>
+      <a href="#patterns">Patterns</a>
+      <a href="#library">Library</a>
+      <a href="#method">Method</a>
+    </nav>
+    <div class="top__actions">
+      <button class="icon-btn theme-btn" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme">
+        <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5Z"/></svg>
+        <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a class="btn btn--primary top__cta" href="components.html#explore">Open the library <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <button class="icon-btn top__menu" id="menu-toggle" type="button" aria-expanded="false" aria-controls="drawer" aria-label="Open menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h11"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <!-- ====================================================================
+       HERO — the argument and the proof sheet
+       ==================================================================== -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <p class="eyebrow hero__eyebrow">A field manual for interface craft</p>
+        <h1 class="hero__title" id="hero-title">
+          <span class="hero__row">Taste,</span>
+          <span class="hero__row"><span class="hero__mark"><em class="hero__serif">written down.</em></span></span>
+        </h1>
+        <p class="hero__lede">A working manual for designers and coding agents who build interfaces. We read <strong>1,201 real websites</strong>, wrote down what held up, and turned it into 44 style recipes, 52 working patterns and 1,193 components that compile in your browser.</p>
+        <div class="hero__cta">
+          <a class="btn btn--primary btn--lg" href="components.html#explore">Open the pattern library <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="hero__quiet" href="#evidence">See the evidence <span aria-hidden="true">↓</span></a>
+        </div>
+        <p class="hero__risk mono"><span class="hero__dot" aria-hidden="true"></span>No install <span aria-hidden="true">·</span> no build step <span aria-hidden="true">·</span> runs from file://</p>
+      </div>
+
+      <aside class="sheet" aria-label="Proof sheet: live specimens rendered from the design system">
+        <span class="sheet__stamp" aria-hidden="true"><strong>17 / 17</strong><small>audit passed</small></span>
+        <header class="sheet__head">
+          <span class="sheet__title mono">Proof sheet · A</span>
+          <span class="sheet__sub mono">Live markup, not screenshots</span>
+        </header>
+        <div class="sheet__grid">
+<article class="proof proof--wide">
+  <div class="proof__stage" aria-hidden="true" inert>
+    <div class="lib-preview lib-preview--center lib-stack-3" data-preview aria-hidden="true">
+      <div class="lib-row lib-row--center">
+        <button class="btn btn--primary" type="button" tabindex="-1">Start building <span aria-hidden="true">→</span></button>
+        <button class="btn btn--secondary" type="button" tabindex="-1">View docs</button>
+        <button class="btn btn--ghost" type="button" tabindex="-1">Skip tour</button>
+      </div>
+      <div class="lib-row lib-row--center">
+        <button class="btn btn--highlight btn--sm" type="button" tabindex="-1">Copy prompt</button>
+        <button class="btn btn--primary btn--sm" type="button" tabindex="-1" aria-busy="true">Running</button>
+        <button class="btn btn--sm" type="button" tabindex="-1" disabled>Disabled</button>
+      </div>
+      <p class="lib-note">Primary · secondary · ghost · highlight</p>
+    </div>
+  </div>
+  <div class="proof__meta">
+    <span class="proof__fig mono">Fig. 01</span>
+    <a class="proof__hit" href="components.html#pattern-button-matrix">Button matrix<span class="sr-only"> — open in the Library</span></a>
+    <span class="proof__tag mono">Actions · 6 states</span>
+    <span class="proof__arrow" aria-hidden="true"><svg class="i-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </div>
+</article>
+<article class="proof">
+  <div class="proof__stage" aria-hidden="true" inert>
+    <div class="lib-preview" data-preview aria-hidden="true">
+      <div class="lib-form-demo">
+        <label class="field">
+          <span class="label">Work email</span>
+          <input class="input" type="email" placeholder="you@studio.com" autocomplete="off" tabindex="-1">
+          <span class="hint">Only used for workspace invites.</span>
+        </label>
+        <label class="field">
+          <span class="label">Workspace slug</span>
+          <input class="input" type="text" value="field-notes" autocomplete="off" tabindex="-1">
+          <span class="hint">Lowercase letters and hyphens.</span>
+        </label>
+      </div>
+    </div>
+  </div>
+  <div class="proof__meta">
+    <span class="proof__fig mono">Fig. 02</span>
+    <a class="proof__hit" href="components.html#pattern-field-stack">Field stack<span class="sr-only"> — open in the Library</span></a>
+    <span class="proof__tag mono">Forms &amp; Inputs · 6 states</span>
+    <span class="proof__arrow" aria-hidden="true"><svg class="i-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </div>
+</article>
+<article class="proof">
+  <div class="proof__stage" aria-hidden="true" inert>
+    <div class="lib-preview lib-preview--center" data-preview aria-hidden="true">
+      <figure class="lib-chart">
+        <figcaption class="lib-chart__head">
+          <span class="mono">Weekly installs</span>
+          <span class="lib-chart__value">2,408 <span class="badge badge--success">+18%</span></span>
+        </figcaption>
+        <div class="spark-chart" aria-hidden="true">
+          <span class="spark-chart__bar" style="--h: 34%; --i: 0"></span>
+          <span class="spark-chart__bar" style="--h: 42%; --i: 1"></span>
+          <span class="spark-chart__bar" style="--h: 38%; --i: 2"></span>
+          <span class="spark-chart__bar" style="--h: 55%; --i: 3"></span>
+          <span class="spark-chart__bar" style="--h: 49%; --i: 4"></span>
+          <span class="spark-chart__bar" style="--h: 63%; --i: 5"></span>
+          <span class="spark-chart__bar" style="--h: 58%; --i: 6"></span>
+          <span class="spark-chart__bar" style="--h: 71%; --i: 7"></span>
+          <span class="spark-chart__bar" style="--h: 66%; --i: 8"></span>
+          <span class="spark-chart__bar spark-chart__bar--peak" style="--h: 92%; --i: 9"></span>
+        </div>
+        <div class="spark-chart__axis" aria-hidden="true"><span>W1</span><span>W2</span><span>W3</span><span>W4</span><span>W5</span></div>
+      </figure>
+    </div>
+  </div>
+  <div class="proof__meta">
+    <span class="proof__fig mono">Fig. 03</span>
+    <a class="proof__hit" href="components.html#pattern-sparkline-chart">Sparkline chart<span class="sr-only"> — open in the Library</span></a>
+    <span class="proof__tag mono">Display &amp; Metadata · 4 states</span>
+    <span class="proof__arrow" aria-hidden="true"><svg class="i-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </div>
+</article>
+<article class="proof proof--wide">
+  <div class="proof__stage" aria-hidden="true" inert>
+    <div class="lib-preview lib-preview--center" data-preview aria-hidden="true">
+      <form class="prompt-composer lib-composer" data-composer-form>
+        <textarea class="prompt-composer__input" rows="2" placeholder="Ask the agent to research, build or edit…" aria-label="Prompt the agent" tabindex="-1">Turn our research notes into a launch page outline.</textarea>
+        <div class="prompt-composer__toolbar">
+          <div class="prompt-composer__tools">
+            <button class="icon-btn" type="button" aria-label="Attach file" title="Attach file" tabindex="-1">＋</button>
+            <button class="chip" type="button" tabindex="-1">Research <span aria-hidden="true">⌄</span></button>
+          </div>
+          <button class="prompt-composer__send" type="submit" data-composer-send aria-label="Send prompt" title="Send prompt" tabindex="-1">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5"/></svg>
+          </button>
+        </div>
+      </form>
+      <p class="hint" data-composer-status>Enter to send · Shift+Enter for a new line</p>
+    </div>
+  </div>
+  <div class="proof__meta">
+    <span class="proof__fig mono">Fig. 04</span>
+    <a class="proof__hit" href="components.html#pattern-prompt-composer">Prompt composer<span class="sr-only"> — open in the Library</span></a>
+    <span class="proof__tag mono">Agent &amp; AI · 6 states</span>
+    <span class="proof__arrow" aria-hidden="true"><svg class="i-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </div>
+</article>
+        </div>
+        <footer class="sheet__foot">
+          <div class="pal" role="img" aria-label="House palette: paper, ink, cobalt for action, lime for evidence, plus four specimen inks — magenta, tangerine, teal and gold.">
+            <span class="pal__chip pal__chip--ring" style="--sw: var(--color-bg)" aria-hidden="true"></span>
+            <span class="pal__chip" style="--sw: var(--color-text)" aria-hidden="true"></span>
+            <span class="pal__chip" style="--sw: var(--color-primary)" aria-hidden="true"></span>
+            <span class="pal__chip" style="--sw: var(--color-highlight)" aria-hidden="true"></span>
+            <span class="pal__chip" style="--sw: var(--swatch-magenta)" aria-hidden="true"></span>
+            <span class="pal__chip" style="--sw: var(--swatch-tangerine)" aria-hidden="true"></span>
+            <span class="pal__chip" style="--sw: var(--swatch-teal)" aria-hidden="true"></span>
+            <span class="pal__chip" style="--sw: var(--swatch-gold)" aria-hidden="true"></span>
+          </div>
+          <p class="sheet__pal-note mono"><span>paper · ink · cobalt · lime</span><span class="sheet__pal-extra">+ 4 specimen inks</span></p>
+        </footer>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       01 — EVIDENCE
+       ==================================================================== -->
+  <section class="sec" id="evidence" aria-labelledby="evidence-title">
+    <div class="wrap">
+      <p class="folio mono"><span class="folio__num">01</span> Evidence <span class="folio__meta">Counted, never estimated</span></p>
+      <div class="sec-head reveal">
+        <h2 id="evidence-title">Every number is <span class="serif-accent">on file.</span></h2>
+        <p class="sec-lede">Nothing here is rounded up for effect. Each figure is counted from a file in this repository and re-checked by <code>scripts/audit.ps1</code> before any hand-off — open the file and count it yourself.</p>
+      </div>
+      <div class="ev">
+        <ol class="ledger reveal" aria-label="What this repository measured">
+          <li class="ledger__row">
+            <span class="ledger__what"><span class="ledger__label">Websites read for type, palette &amp; surface</span><span class="ledger__src mono">research/refero/refero-styles-catalog.json</span></span>
+            <span class="ledger__dots" aria-hidden="true"></span>
+            <span class="ledger__val"><strong>1,201</strong><small>records</small></span>
+          </li>
+          <li class="ledger__row">
+            <span class="ledger__what"><span class="ledger__label">Font families identified across them</span><span class="ledger__src mono">research/refero/refero-stats.json</span></span>
+            <span class="ledger__dots" aria-hidden="true"></span>
+            <span class="ledger__val"><strong>1,542</strong><small>families</small></span>
+          </li>
+          <li class="ledger__row">
+            <span class="ledger__what"><span class="ledger__label">House styles written up as recipes</span><span class="ledger__src mono">research/refero/style-atlas.md</span></span>
+            <span class="ledger__dots" aria-hidden="true"></span>
+            <span class="ledger__val"><strong>44</strong><small>directions</small></span>
+          </li>
+          <li class="ledger__row">
+            <span class="ledger__what"><span class="ledger__label">Sites studied for scroll &amp; motion</span><span class="ledger__src mono">research/showcase/lenis-showcase.json</span></span>
+            <span class="ledger__dots" aria-hidden="true"></span>
+            <span class="ledger__val"><strong>276</strong><small>sites</small></span>
+          </li>
+          <li class="ledger__row">
+            <span class="ledger__what"><span class="ledger__label">Source dossiers on the shelf</span><span class="ledger__src mono">research/README.md</span></span>
+            <span class="ledger__dots" aria-hidden="true"></span>
+            <span class="ledger__val"><strong>16</strong><small>dossiers</small></span>
+          </li>
+          <li class="ledger__row">
+            <span class="ledger__what"><span class="ledger__label">In-house patterns, across eight families</span><span class="ledger__src mono">library/data/patterns.js</span></span>
+            <span class="ledger__dots" aria-hidden="true"></span>
+            <span class="ledger__val"><strong>52</strong><small>patterns</small></span>
+          </li>
+          <li class="ledger__row">
+            <span class="ledger__what"><span class="ledger__label">States those patterns account for</span><span class="ledger__src mono">library/data/patterns.js</span></span>
+            <span class="ledger__dots" aria-hidden="true"></span>
+            <span class="ledger__val"><strong>260</strong><small>states</small></span>
+          </li>
+          <li class="ledger__row">
+            <span class="ledger__what"><span class="ledger__label">Components &amp; sources extracted verbatim</span><span class="ledger__src mono">library/sources/index.json</span></span>
+            <span class="ledger__dots" aria-hidden="true"></span>
+            <span class="ledger__val"><strong>1,193</strong><small>entries</small></span>
+          </li>
+          <li class="ledger__row">
+            <span class="ledger__what"><span class="ledger__label">Source files kept beside their licenses</span><span class="ledger__src mono">library/sources/README.md</span></span>
+            <span class="ledger__dots" aria-hidden="true"></span>
+            <span class="ledger__val"><strong>5,361</strong><small>files</small></span>
+          </li>
+          <li class="ledger__row">
+            <span class="ledger__what"><span class="ledger__label">Entries that preview live, in-browser</span><span class="ledger__src mono">library/data/catalog.js</span></span>
+            <span class="ledger__dots" aria-hidden="true"></span>
+            <span class="ledger__val"><strong>592</strong><small>live</small></span>
+          </li>
+          <li class="ledger__row">
+            <span class="ledger__what"><span class="ledger__label">Hand-off checks, all passing</span><span class="ledger__src mono">scripts/audit.ps1</span></span>
+            <span class="ledger__dots" aria-hidden="true"></span>
+            <span class="ledger__val"><strong>17 / 17</strong><small>checks</small></span>
+          </li>
+        </ol>
+
+        <aside class="audit reveal" aria-labelledby="audit-title">
+          <div class="audit__head">
+            <div>
+              <p class="audit__kicker mono">Integrity audit</p>
+              <h3 class="audit__title" id="audit-title"><mark>17 / 17</mark> gates passing</h3>
+            </div>
+            <span class="audit__seal mono" aria-hidden="true">exit 0</span>
+          </div>
+          <p class="audit__text">Run before every hand-off. It reads the repository the way a reviewer reads a proof: files, frontmatter, data shape, references, braces, script balance, encoding and regressions.</p>
+          <div class="audit__cmd">
+            <code id="audit-cmd">powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\audit.ps1</code>
+            <button class="audit__copy" type="button" data-copy="#audit-cmd" data-copy-label="Copy command" aria-label="Copy the audit command">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+              <span>Copy</span>
+            </button>
+          </div>
+          <p class="audit__status mono" role="status" aria-live="polite" data-copy-status></p>
+          <ol class="checks" aria-label="The seventeen checks">
+            <li><span class="mono" aria-hidden="true">01</span>Required files exist</li>
+            <li><span class="mono" aria-hidden="true">02</span>Skill frontmatter</li>
+            <li><span class="mono" aria-hidden="true">03</span>tokens.json structure</li>
+            <li><span class="mono" aria-hidden="true">04</span>Refero catalog count &amp; shape</li>
+            <li><span class="mono" aria-hidden="true">05</span>Refero stats</li>
+            <li><span class="mono" aria-hidden="true">06</span>Lenis showcase JSON</li>
+            <li><span class="mono" aria-hidden="true">07</span>Lenis showcase Markdown</li>
+            <li><span class="mono" aria-hidden="true">08</span>Markdown links resolve</li>
+            <li><span class="mono" aria-hidden="true">09</span>HTML local references resolve</li>
+            <li><span class="mono" aria-hidden="true">10</span>Backticked repo paths resolve</li>
+            <li><span class="mono" aria-hidden="true">11</span>CSS brace balance</li>
+            <li><span class="mono" aria-hidden="true">12</span>motion.js syntax &amp; API surface</li>
+            <li><span class="mono" aria-hidden="true">13</span>Inline script balance</li>
+            <li><span class="mono" aria-hidden="true">14</span>UTF-8 validity &amp; mojibake</li>
+            <li><span class="mono" aria-hidden="true">15</span>Vanta 14-effect content</li>
+            <li><span class="mono" aria-hidden="true">16</span>Research index coverage</li>
+            <li><span class="mono" aria-hidden="true">17</span>Style atlas recipe count</li>
+          </ol>
+          <p class="ledger__note mono">1,245 catalogue entries = 52 in-house patterns + 1,193 extracted components from 15 public collections · 50.8 MB of extracted source</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       02 — THE ATLAS
+       ==================================================================== -->
+  <section class="sec sec--atlas" id="atlas" aria-labelledby="atlas-title">
+    <div class="wrap">
+      <p class="folio mono"><span class="folio__num">02</span> The Atlas <span class="folio__meta">44 directions · read from 1,201 sites</span></p>
+      <div class="sec-head reveal">
+        <h2 id="atlas-title">Forty-four directions, <span class="serif-accent">none of them vibes.</span></h2>
+        <p class="sec-lede">Every recipe names the palette, type pairing, layout signature and traps behind a look — then cites the real sites it was read from. Pick one to set the tone; the detail layer is yours to add.</p>
+      </div>
+      <div class="atlas reveal" id="atlas-app">
+        <div class="atlas__index">
+          <div class="atlas__index-head mono"><span>Index</span><span>44 styles</span></div>
+          <div class="atlas__names" id="atlas-names">
+<ol class="atlas__list">
+  <li><span class="mono">01</span><span>Friendly startup</span></li>
+  <li><span class="mono">02</span><span>Game studio</span></li>
+  <li><span class="mono">03</span><span>Acid lime accent</span></li>
+  <li><span class="mono">04</span><span>Loud maximalist</span></li>
+  <li><span class="mono">05</span><span>Retro web</span></li>
+  <li><span class="mono">06</span><span>Uppercase type</span></li>
+  <li><span class="mono">07</span><span>Fashion brand</span></li>
+  <li><span class="mono">08</span><span>Playful &amp; colorful</span></li>
+  <li><span class="mono">09</span><span>Premium dark</span></li>
+  <li><span class="mono">10</span><span>3D objects</span></li>
+  <li><span class="mono">11</span><span>Bold sans headlines</span></li>
+  <li><span class="mono">12</span><span>Fintech</span></li>
+  <li><span class="mono">13</span><span>Black with one accent</span></li>
+  <li><span class="mono">14</span><span>Hairline grid lines</span></li>
+  <li><span class="mono">15</span><span>Everything rounded</span></li>
+  <li><span class="mono">16</span><span>Deep forest green</span></li>
+  <li><span class="mono">17</span><span>Hand-drawn illustrations</span></li>
+  <li><span class="mono">18</span><span>AI startup</span></li>
+  <li><span class="mono">19</span><span>E-commerce</span></li>
+  <li><span class="mono">20</span><span>Dark with neon glow</span></li>
+  <li><span class="mono">21</span><span>Huge serif headlines</span></li>
+  <li><span class="mono">22</span><span>Mobile app landing</span></li>
+  <li><span class="mono">23</span><span>Warm indie SaaS</span></li>
+  <li><span class="mono">24</span><span>Cinematic dark</span></li>
+  <li><span class="mono">25</span><span>Quiet luxury</span></li>
+  <li><span class="mono">26</span><span>Music &amp; audio</span></li>
+  <li><span class="mono">27</span><span>Developer tool</span></li>
+  <li><span class="mono">28</span><span>Architecture studio</span></li>
+  <li><span class="mono">29</span><span>Sharp corners</span></li>
+  <li><span class="mono">30</span><span>Editorial magazine</span></li>
+  <li><span class="mono">31</span><span>Agency</span></li>
+  <li><span class="mono">32</span><span>Minimal &amp; clean</span></li>
+  <li><span class="mono">33</span><span>Cream &amp; serif</span></li>
+  <li><span class="mono">34</span><span>Monospace &amp; terminal</span></li>
+  <li><span class="mono">35</span><span>Portfolio</span></li>
+  <li><span class="mono">36</span><span>Type foundry</span></li>
+  <li><span class="mono">37</span><span>Big product screenshots</span></li>
+  <li><span class="mono">38</span><span>White with one accent</span></li>
+  <li><span class="mono">39</span><span>Black &amp; white only</span></li>
+  <li><span class="mono">40</span><span>Calm &amp; soft</span></li>
+  <li><span class="mono">41</span><span>Swiss grid editorial</span></li>
+  <li><span class="mono">42</span><span>Bento grid</span></li>
+  <li><span class="mono">43</span><span>Film grain &amp; photos</span></li>
+  <li><span class="mono">44</span><span>Hardware product</span></li>
+</ol>
+          </div>
+        </div>
+        <div class="atlas__detail" id="atlas-detail">
+<article class="recipe" data-recipe="01">
+  <header class="recipe__head">
+    <span class="recipe__num" aria-hidden="true">01</span>
+    <div class="recipe__intro">
+      <p class="recipe__kicker mono">Style recipe · 01 of 44</p>
+      <h3 class="recipe__name">Friendly startup</h3>
+      <p class="recipe__thesis">A warm, low-friction product that feels safe to try in the first 5 seconds.</p>
+    </div>
+  </header>
+  <ul class="recipe__swatches" aria-label="Palette named in this recipe">
+    <li><span class="recipe__swatch" style="--sw:#ffffff"></span><span class="recipe__hex mono">#ffffff</span></li>
+    <li><span class="recipe__swatch" style="--sw:#fafaf9"></span><span class="recipe__hex mono">#fafaf9</span></li>
+    <li><span class="recipe__swatch" style="--sw:#0075de"></span><span class="recipe__hex mono">#0075de</span></li>
+    <li><span class="recipe__swatch" style="--sw:#f6f5f4"></span><span class="recipe__hex mono">#f6f5f4</span></li>
+    <li><span class="recipe__swatch" style="--sw:#e6f3fe"></span><span class="recipe__hex mono">#e6f3fe</span></li>
+    <li><span class="recipe__swatch" style="--sw:#eadbfa"></span><span class="recipe__hex mono">#eadbfa</span></li>
+    <li><span class="recipe__swatch" style="--sw:#042c60"></span><span class="recipe__hex mono">#042c60</span></li>
+    <li><span class="recipe__swatch" style="--sw:#58cc02"></span><span class="recipe__hex mono">#58cc02</span></li>
+    <li><span class="recipe__swatch" style="--sw:#1cb0f6"></span><span class="recipe__hex mono">#1cb0f6</span></li>
+  </ul>
+  <dl class="recipe__fields">
+    <div class="recipe__field"><dt class="mono">Palette</dt><dd>Off-white canvas (#ffffff/#fafaf9), near-black ink, one friendly action color (blue #0075de, green, coral) plus soft tinted washes (#f6f5f4, #e6f3fe, lilac #eadbfa). Geometric/neutral sans (Inter, DM Sans, Manrope) at 56–72px, weight 600–700, tracking −0.02 to −0.04em; body 16–18px; optional serif italic for quotes.</dd></div>
+    <div class="recipe__field"><dt class="mono">Layout signature</dt><dd>Centered promise over a real product visual; 12–20px radii; soft cards; human copy; 150–300ms fades/rises, small celebratory feedback on success.</dd></div>
+    <div class="recipe__field"><dt class="mono">Start from</dt><dd>Notion record (paper canvas, blue #0075de, soft washes, 96px w600 display); Duolingo palette (navy #042c60, #58cc02, #1cb0f6).</dd></div>
+    <div class="recipe__field"><dt class="mono">Avoid</dt><dd>Primary-color overload, clip-art, three accents competing.</dd></div>
+  </dl>
+  <footer class="recipe__foot mono"><span>Source · research/refero/style-atlas.md</span><a href="research/refero/style-atlas.md">Open the atlas <span aria-hidden="true">↗</span></a></footer>
+</article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       03 — IN-HOUSE PATTERNS
+       ==================================================================== -->
+  <section class="sec" id="patterns" aria-labelledby="patterns-title">
+    <div class="wrap">
+      <p class="folio mono"><span class="folio__num">03</span> In-house patterns <span class="folio__meta">52 patterns · 8 families · 260 states</span></p>
+      <div class="sec-head reveal">
+        <h2 id="patterns-title">Fifty-two patterns, <span class="serif-accent">drawn to be opened.</span></h2>
+        <p class="sec-lede">Buttons, forms, charts, surfaces, navigation, AI primitives and motion — each one built from the same semantic tokens in light and dark, with its states, accessibility contract and copyable markup written down beside it.</p>
+      </div>
+      <div class="pat-bar reveal">
+        <div class="pat-filter" id="pat-filter" role="group" aria-label="Filter patterns by family"></div>
+        <p class="pat-status mono" id="pat-status" role="status" aria-live="polite">Showing 8 of 52 — one specimen from each family</p>
+      </div>
+      <div class="pat-grid" id="pat-grid">
+<article class="pat" data-pattern="toggle-chips">
+  <div class="pat__stage" aria-hidden="true" inert><div class="pat__fit">
+    <div class="lib-preview lib-preview--center lib-stack-3" data-preview aria-hidden="true">
+      <div class="lib-row lib-row--center">
+        <button class="chip chip--lg" type="button" tabindex="-1" aria-pressed="true">Motion</button>
+        <button class="chip chip--lg" type="button" tabindex="-1" aria-pressed="false">Tokens</button>
+        <button class="chip chip--lg" type="button" tabindex="-1" aria-pressed="false">Agent</button>
+      </div>
+      <p class="lib-note">Pressed state carries border and tint, not colour alone</p>
+    </div>
+  </div></div>
+  <div class="pat__body">
+    <p class="pat__meta mono"><span>03</span><span>Actions</span><span>5 states</span></p>
+    <a class="pat__hit" href="components.html#pattern-toggle-chips">
+      <h3 class="pat__name">Toggle chips</h3>
+      <p class="pat__desc">Compact pressable chips that flip an option on or off without opening a menu.</p>
+    </a>
+    <span class="pat__arrow" aria-hidden="true"><svg class="i-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </div>
+</article>
+<article class="pat" data-pattern="search-input">
+  <div class="pat__stage" aria-hidden="true" inert><div class="pat__fit">
+    <div class="lib-preview" data-preview aria-hidden="true">
+      <div class="lib-form-demo">
+        <label class="field">
+          <span class="label">Search patterns</span>
+          <span class="lib-search__wrap has-value">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input class="input" type="search" value="agent" placeholder="Search names, traits, notes…" autocomplete="off" tabindex="-1">
+            <span class="lib-search__clear" aria-hidden="true">×</span>
+          </span>
+          <span class="hint">Press / to focus · Esc clears</span>
+        </label>
+      </div>
+    </div>
+  </div></div>
+  <div class="pat__body">
+    <p class="pat__meta mono"><span>12</span><span>Forms &amp; Inputs</span><span>7 states</span></p>
+    <a class="pat__hit" href="components.html#pattern-search-input">
+      <h3 class="pat__name">Search input</h3>
+      <p class="pat__desc">The search box used on this page: leading magnifier icon, keyboard hint and a clear button that appears once there is a query.</p>
+    </a>
+    <span class="pat__arrow" aria-hidden="true"><svg class="i-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </div>
+</article>
+<article class="pat" data-pattern="stat-figure">
+  <div class="pat__stage" aria-hidden="true" inert><div class="pat__fit">
+    <div class="lib-preview lib-preview--center" data-preview aria-hidden="true">
+      <div class="lib-stat-row">
+        <div class="stat"><span class="stat__value">1,201</span><span class="stat__label">Site styles</span></div>
+        <div class="stat"><span class="stat__value">44</span><span class="stat__label">Directions</span></div>
+        <div class="stat"><span class="stat__value">17</span><span class="stat__label">Audit checks</span></div>
+      </div>
+      <p class="lib-note">One idea per figure · label names the unit</p>
+    </div>
+  </div></div>
+  <div class="pat__body">
+    <p class="pat__meta mono"><span>14</span><span>Display &amp; Metadata</span><span>4 states</span></p>
+    <a class="pat__hit" href="components.html#pattern-stat-figure">
+      <h3 class="pat__name">Stat figure</h3>
+      <p class="pat__desc">A display-face number with a short label underneath — the evidence unit for ledgers and proof sections.</p>
+    </a>
+    <span class="pat__arrow" aria-hidden="true"><svg class="i-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </div>
+</article>
+<article class="pat" data-pattern="glow-card">
+  <div class="pat__stage" aria-hidden="true" inert><div class="pat__fit">
+    <div class="lib-preview lib-preview--center" data-preview aria-hidden="true">
+      <article class="lib-glow">
+        <span class="lib-glow__meta">Gradient hairline · zero animation</span>
+        <h3 class="lib-glow__title">Glow card</h3>
+        <p class="lib-copy">A single gradient hairline and soft corner wash mark the card without lighting up everything around it.</p>
+      </article>
+    </div>
+  </div></div>
+  <div class="pat__body">
+    <p class="pat__meta mono"><span>23</span><span>Surfaces</span><span>5 states</span></p>
+    <a class="pat__hit" href="components.html#pattern-glow-card">
+      <h3 class="pat__name">Glow card</h3>
+      <p class="pat__desc">A card marked by a single gradient hairline and a soft corner wash, without animating anything.</p>
+    </a>
+    <span class="pat__arrow" aria-hidden="true"><svg class="i-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </div>
+</article>
+<article class="pat" data-pattern="browser-frame">
+  <div class="pat__stage" aria-hidden="true" inert><div class="pat__fit">
+    <div class="lib-preview" data-preview aria-hidden="true">
+      <div class="browser-frame">
+        <div class="browser-frame__bar">
+          <span class="browser-frame__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="browser-frame__address">field-guide.local/library</span>
+        </div>
+        <div class="browser-frame__body">
+          <div>
+            <p class="eyebrow">Specimen 30</p>
+            <p class="lib-display lib-display--sm">Hairline chrome, one clear action.</p>
+          </div>
+          <div class="lib-row">
+            <span class="badge badge--success">AA contrast</span>
+            <span class="badge badge--mono">17 checks</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div></div>
+  <div class="pat__body">
+    <p class="pat__meta mono"><span>30</span><span>Navigation &amp; Chrome</span><span>4 states</span></p>
+    <a class="pat__hit" href="components.html#pattern-browser-frame">
+      <h3 class="pat__name">Browser frame</h3>
+      <p class="pat__desc">A light frame with dots and an address pill that turns any small mock into a product moment.</p>
+    </a>
+    <span class="pat__arrow" aria-hidden="true"><svg class="i-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </div>
+</article>
+<article class="pat" data-pattern="pricing-card">
+  <div class="pat__stage" aria-hidden="true" inert><div class="pat__fit">
+    <div class="lib-preview lib-preview--center" data-preview aria-hidden="true">
+      <article class="card pricing-card pricing-card--featured lib-price">
+        <div class="lib-price__top">
+          <span class="card__eyebrow">Studio</span>
+          <span class="badge badge--highlight">Popular</span>
+        </div>
+        <h3 class="card__title">For teams shipping weekly</h3>
+        <p class="card__text">Unlimited projects, shared tokens and review tools.</p>
+        <div class="pricing-card__price">$24 <small>per seat / month</small></div>
+        <ul>
+          <li>Unlimited projects</li>
+          <li>Shared design tokens</li>
+          <li>Review &amp; approval flows</li>
+        </ul>
+        <button class="btn btn--primary btn--block" type="button" tabindex="-1">Choose Studio</button>
+      </article>
+    </div>
+  </div></div>
+  <div class="pat__body">
+    <p class="pat__meta mono"><span>34</span><span>Marketing &amp; Sections</span><span>5 states</span></p>
+    <a class="pat__hit" href="components.html#pattern-pricing-card">
+      <h3 class="pat__name">Pricing card</h3>
+      <p class="pat__desc">A single plan column: plan name, price, three-line feature list and one button pinned to the bottom.</p>
+    </a>
+    <span class="pat__arrow" aria-hidden="true"><svg class="i-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </div>
+</article>
+<article class="pat" data-pattern="agent-run-steps">
+  <div class="pat__stage" aria-hidden="true" inert><div class="pat__fit">
+    <div class="lib-preview" data-preview aria-hidden="true">
+      <ol class="run-steps lib-run">
+        <li class="run-step" data-state="done">
+          <span class="run-step__marker" aria-hidden="true">✓</span>
+          <div><div class="run-step__label">Read 18 research notes</div><div class="run-step__note">4 site docs · 14 references</div></div>
+          <time>1.2s</time>
+        </li>
+        <li class="run-step" data-state="done">
+          <span class="run-step__marker" aria-hidden="true">✓</span>
+          <div><div class="run-step__label">Cluster component patterns</div><div class="run-step__note">Selected 8 landing sections</div></div>
+          <time>2.8s</time>
+        </li>
+        <li class="run-step" data-state="active">
+          <span class="run-step__marker" aria-hidden="true">●</span>
+          <div><div class="run-step__label">Draft page outline</div><div class="run-step__note">Writing section hierarchy…</div></div>
+          <time>now</time>
+        </li>
+        <li class="run-step">
+          <span class="run-step__marker" aria-hidden="true">4</span>
+          <div><div class="run-step__label">Run the integrity audit</div><div class="run-step__note">Queued · 17 checks</div></div>
+          <time>—</time>
+        </li>
+      </ol>
+    </div>
+  </div></div>
+  <div class="pat__body">
+    <p class="pat__meta mono"><span>47</span><span>Agent &amp; AI</span><span>5 states</span></p>
+    <a class="pat__hit" href="components.html#pattern-agent-run-steps">
+      <h3 class="pat__name">Agent run steps</h3>
+      <p class="pat__desc">An ordered trace of an agent run: done steps ticked, the active step ringed, queued steps muted.</p>
+    </a>
+    <span class="pat__arrow" aria-hidden="true"><svg class="i-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </div>
+</article>
+<article class="pat" data-pattern="field-plate">
+  <div class="pat__stage" aria-hidden="true" inert><div class="pat__fit">
+    <div class="lib-preview lib-preview--center" data-preview aria-hidden="true">
+      <div class="field-plate">
+        <span class="field-plate__orb" aria-hidden="true"></span>
+        <div class="field-plate__top"><span>Field plate 01</span><span>Orbit grid</span></div>
+        <span class="field-plate__caption">Static poster · zero WebGL</span>
+      </div>
+    </div>
+  </div></div>
+  <div class="pat__body">
+    <p class="pat__meta mono"><span>52</span><span>Motion &amp; Media</span><span>5 states</span></p>
+    <a class="pat__hit" href="components.html#pattern-field-plate">
+      <h3 class="pat__name">Field plate</h3>
+      <p class="pat__desc">A static poster for an orbit-field shader: radial grid, drifting orb and a mono caption, drawn in CSS alone.</p>
+    </a>
+    <span class="pat__arrow" aria-hidden="true"><svg class="i-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </div>
+</article>
+      </div>
+      <div class="pat-foot reveal">
+        <p><strong>All 52 live in the Library</strong> — open any one for its code, states, accessibility contract and when to use it.</p>
+        <a class="link-arrow" href="components.html#collection/di">Browse the Design Intelligence collection <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       04 — THE LIBRARY
+       ==================================================================== -->
+  <section class="sec sec--library" id="library" aria-labelledby="library-title">
+    <div class="wrap">
+      <p class="folio mono"><span class="folio__num">04</span> The Library <span class="folio__meta">components.html · one page, three views</span></p>
+      <div class="sec-head reveal">
+        <h2 id="library-title">1,245 entries. <span class="serif-accent">One page.</span></h2>
+        <p class="sec-lede">Explore opens everything. A collection opens its shelf. A family narrows it. Any item opens its own page — live preview or cover plate, the real source with file chips, facts and the license it travels under.</p>
+      </div>
+
+      <dl class="figures reveal" aria-label="The Library in numbers">
+        <div><dt>Entries</dt><dd>1,245</dd></div>
+        <div><dt>Live previews</dt><dd>592</dd></div>
+        <div><dt>Collections</dt><dd>16</dd></div>
+        <div><dt>Source files</dt><dd>5,361</dd></div>
+        <div><dt>Extracted size</dt><dd>50.8 <small>MB</small></dd></div>
+      </dl>
+
+      <div class="frame reveal" role="group" aria-label="An illustrated replica of the Library's Explore view. Every card opens the real entry.">
+        <div class="frame__chrome" aria-hidden="true">
+          <span class="frame__dots"><i></i><i></i><i></i></span>
+          <span class="frame__url mono"><span class="frame__lock">file://</span> …/components.html <span class="frame__hash">#explore</span></span>
+          <span class="frame__tag mono">static · no server</span>
+        </div>
+        <div class="frame__top" aria-hidden="true">
+          <span class="frame__brand"><span class="frame__mark">DI</span><span class="frame__bname">Design Intelligence</span><span class="frame__slash">/</span><span class="frame__page">Library</span></span>
+          <span class="frame__top-aux mono">Field manual <span class="frame__sun"></span></span>
+        </div>
+        <div class="frame__body">
+          <div class="frame__side" aria-hidden="true">
+            <div class="frame__search"><span>Search 1,245 entries</span><kbd>/</kbd></div>
+            <div class="frame__side-row"><span class="mono">Collections</span><span class="mono">16</span></div>
+            <ul class="frame__tree">
+              <li class="is-current"><span>Explore all</span><b class="mono">1,245</b></li>
+              <li><span>Design Intelligence</span><b class="mono">52</b></li>
+              <li class="is-open">
+                <span class="frame__branch"><i class="frame__chev"></i>React Bits</span><b class="mono">242</b>
+                <ul class="frame__sub">
+                  <li><span>Animations</span><b class="mono">39</b></li>
+                  <li><span>Backgrounds</span><b class="mono">69</b></li>
+                  <li><span>Components</span><b class="mono">49</b></li>
+                  <li><span>Micro-interactions</span><b class="mono">51</b></li>
+                  <li><span>Text animations</span><b class="mono">34</b></li>
+                </ul>
+              </li>
+              <li><span>Aceternity UI</span><b class="mono">121</b></li>
+              <li><span>Kokonut UI</span><b class="mono">148</b></li>
+              <li><span>Cult UI</span><b class="mono">155</b></li>
+              <li><span>Bklit UI</span><b class="mono">65</b></li>
+              <li><span>HeroUI v3</span><b class="mono">87</b></li>
+              <li><span>Fragments UI</span><b class="mono">71</b></li>
+              <li><span>Shaders</span><b class="mono">202</b></li>
+              <li><span>Vanta.js</span><b class="mono">14</b></li>
+              <li class="frame__more"><span>+ 6 more collections</span></li>
+            </ul>
+          </div>
+          <div class="frame__main">
+            <div class="frame__head">
+              <div class="frame__headline">
+                <p class="frame__eyebrow mono">The index · 16 collections</p>
+                <p class="frame__title">Explore all <em>1,245</em> components.</p>
+              </div>
+              <div class="frame__stats" aria-hidden="true">
+                <span><b>1,245</b><i>Entries</i></span>
+                <span><b>592</b><i>Live previews</i></span>
+                <span><b>1,193</b><i>Extracted</i></span>
+                <span><b>50.8 MB</b><i>Source</i></span>
+              </div>
+            </div>
+            <div class="frame__jump" aria-hidden="true">
+              <span class="is-on">Explore all</span><span>Design Intelligence <b>52</b></span><span>React Bits <b>242</b></span><span>Aceternity UI <b>121</b></span><span>Kokonut UI <b>148</b></span><span>Cult UI <b>155</b></span><span>Shaders <b>202</b></span><span>HeroUI <b>87</b></span>
+            </div>
+            <div class="frame__bar" aria-hidden="true">
+              <span class="frame__count"><b>Showing 24 of 1,245 entries</b></span>
+              <span class="frame__sort">Curated <i class="frame__caret"></i></span>
+            </div>
+            <div class="frame__grid">
+<article class="fcard">
+  <div class="fcard__stage" aria-hidden="true">
+    <img src="library/sources/shaders/Aurora/cover.jpg" alt="" width="512" height="512" loading="lazy" decoding="async">
+    <span class="fcard__badge mono">Cover</span>
+  </div>
+  <div class="fcard__body">
+    <p class="fcard__meta mono">Shaders · Shader</p>
+    <a class="fcard__hit" href="components.html#source/shaders/Aurora"><span class="fcard__title">Aurora</span><span class="sr-only"> — open in the Library</span></a>
+  </div>
+</article>
+<article class="fcard">
+  <div class="fcard__stage fcard__stage--local" aria-hidden="true" inert><div class="fcard__fit">
+    <div class="lib-preview lib-preview--center" data-preview aria-hidden="true">
+      <article class="lib-glow">
+        <span class="lib-glow__meta">Gradient hairline · zero animation</span>
+        <h3 class="lib-glow__title">Glow card</h3>
+        <p class="lib-copy">A single gradient hairline and soft corner wash mark the card without lighting up everything around it.</p>
+      </article>
+    </div>
+  </div><span class="fcard__badge fcard__badge--local mono">Live</span></div>
+  <div class="fcard__body">
+    <p class="fcard__meta mono">Design Intelligence · Pattern</p>
+    <a class="fcard__hit" href="components.html#pattern-glow-card"><span class="fcard__title">Glow card</span><span class="sr-only"> — open in the Library</span></a>
+  </div>
+</article>
+<article class="fcard">
+  <div class="fcard__stage" aria-hidden="true">
+    <img src="library/sources/shaders/AngularBlur/cover.jpg" alt="" width="512" height="512" loading="lazy" decoding="async">
+    <span class="fcard__badge mono">Cover</span>
+  </div>
+  <div class="fcard__body">
+    <p class="fcard__meta mono">Shaders · Shader</p>
+    <a class="fcard__hit" href="components.html#source/shaders/AngularBlur"><span class="fcard__title">Angular Blur</span><span class="sr-only"> — open in the Library</span></a>
+  </div>
+</article>
+<article class="fcard">
+  <div class="fcard__stage fcard__stage--local" aria-hidden="true" inert><div class="fcard__fit">
+    <div class="lib-preview" data-preview aria-hidden="true">
+      <div class="chat-thread lib-thread">
+        <div class="message message--user">
+          <div class="message__body"><p>What should the launch page lead with?</p></div>
+          <span class="avatar lib-avatar--ink" aria-hidden="true">You</span>
+        </div>
+        <div class="message">
+          <span class="avatar lib-avatar--ai" aria-hidden="true">AI</span>
+          <div class="message__body">
+            <div class="message__meta"><span>Design agent</span><span>·</span><span>2 sources</span></div>
+            <p>Lead with the outcome the visitor is trying to reach, then prove it with the product itself.</p>
+            <p>Pair the headline with one concrete product moment, not a carousel.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div><span class="fcard__badge fcard__badge--local mono">Live</span></div>
+  <div class="fcard__body">
+    <p class="fcard__meta mono">Design Intelligence · Pattern</p>
+    <a class="fcard__hit" href="components.html#pattern-chat-thread"><span class="fcard__title">Chat thread</span><span class="sr-only"> — open in the Library</span></a>
+  </div>
+</article>
+<article class="fcard">
+  <div class="fcard__stage" aria-hidden="true">
+    <img src="library/sources/shaders/BarShift/cover.jpg" alt="" width="512" height="512" loading="lazy" decoding="async">
+    <span class="fcard__badge mono">Cover</span>
+  </div>
+  <div class="fcard__body">
+    <p class="fcard__meta mono">Shaders · Shader</p>
+    <a class="fcard__hit" href="components.html#source/shaders/BarShift"><span class="fcard__title">Bar Shift</span><span class="sr-only"> — open in the Library</span></a>
+  </div>
+</article>
+<article class="fcard">
+  <div class="fcard__stage fcard__stage--plate" aria-hidden="true">
+    <div class="fcard__plate"><span class="mono">.TSX</span><i></i><i></i><i></i><b>Source only</b></div>
+    <span class="fcard__badge fcard__badge--source mono">Source</span>
+  </div>
+  <div class="fcard__body">
+    <p class="fcard__meta mono">Aceternity UI · Component</p>
+    <a class="fcard__hit" href="components.html#source/aceternity/sparkles"><span class="fcard__title">Sparkles</span><span class="sr-only"> — open in the Library</span></a>
+  </div>
+</article>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="paths reveal" aria-label="How the Library is organised">
+        <a class="path" href="components.html#explore">
+          <span class="path__num mono">01</span>
+          <span class="path__title">Explore all</span>
+          <span class="path__text">All 1,245 entries in one filterable grid. Search, live-only, kind and sort stay in the tree while you browse.</span>
+          <svg class="path__arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="path" href="components.html#collection/react-bits">
+          <span class="path__num mono">02</span>
+          <span class="path__title">Collections</span>
+          <span class="path__text">React Bits, Aceternity, Kokonut, Cult, Bklit, HeroUI, Fragments, Shaders, Vanta, Motion, GSAP, Anime.js, Lenis, AutoAnimate, R3F — and our own.</span>
+          <svg class="path__arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="path" href="components.html#collection/react-bits/animations">
+          <span class="path__num mono">03</span>
+          <span class="path__title">Families</span>
+          <span class="path__text">Each collection opens its own families — Animations, Backgrounds, Components, Micro-interactions, Text animations — as tabs and as branches in the tree.</span>
+          <svg class="path__arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="path" href="components.html#source/react-bits/Animations/AnimatedContent">
+          <span class="path__num mono">04</span>
+          <span class="path__title">Items</span>
+          <span class="path__text">An item never nests further. It opens a full page: preview, file chips, highlighted source, facts, license and previous / next through the shelf.</span>
+          <svg class="path__arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+      <p class="lib-note reveal mono">Cover plates for 201 WebGPU shaders · 452 entries stay source-only with the reason shown on the card · nothing is faked to look like it runs</p>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       05 — METHOD
+       ==================================================================== -->
+  <section class="sec" id="method" aria-labelledby="method-title">
+    <div class="wrap">
+      <p class="folio mono"><span class="folio__num">05</span> Method <span class="folio__meta">AGENTS.md → skill → tokens → audit</span></p>
+      <div class="sec-head reveal">
+        <h2 id="method-title">A brief goes in. <span class="serif-accent">A checked build comes out.</span></h2>
+        <p class="sec-lede">The manual is the workflow. Point any agent that reads files at the repository, and the same four moves happen every time.</p>
+      </div>
+      <div class="method">
+        <ol class="steps reveal">
+          <li class="step">
+            <span class="step__num" aria-hidden="true">01</span>
+            <div class="step__body">
+              <h3 class="step__title">Read</h3>
+              <p>The agent loads <code>AGENTS.md</code>, then follows the <code>design-intelligence</code> skill. It routes to one craft skill and only the references the task needs.</p>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step__num" aria-hidden="true">02</span>
+            <div class="step__body">
+              <h3 class="step__title">Choose</h3>
+              <p>Pick one direction from the 44 style recipes — palette, type, layout signature — and add a single detail layer of your own.</p>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step__num" aria-hidden="true">03</span>
+            <div class="step__body">
+              <h3 class="step__title">Build</h3>
+              <p>Compose from semantic tokens and the pattern shelf. Every state in light and dark: hover, focus, active, disabled, busy, empty, error, success.</p>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step__num" aria-hidden="true">04</span>
+            <div class="step__body">
+              <h3 class="step__title">Prove</h3>
+              <p>Run <code>scripts/audit.ps1</code> — 17 checks, exit code 0 — then verify at 360, 768 and 1280px+, keyboard-only, reduced motion, no console errors.</p>
+            </div>
+          </li>
+        </ol>
+        <aside class="brief reveal" aria-labelledby="brief-title">
+          <div class="brief__bar mono"><span id="brief-title">Kick-off brief</span><span>paste into your agent</span></div>
+          <pre class="brief__text" id="brief-text" tabindex="0" aria-label="Kick-off prompt for a coding agent">Read AGENTS.md, then follow the design-intelligence skill.
+Pick one direction from research/refero/style-atlas.md,
+build with the design-system tokens and components,
+and run scripts/audit.ps1 before you finish.</pre>
+          <div class="brief__foot">
+            <button class="btn btn--highlight btn--sm" type="button" data-copy="#brief-text" data-copy-label="Copy brief">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+              <span>Copy brief</span>
+            </button>
+            <span class="brief__note mono">No API keys · no plugins · just files</span>
+            <span class="brief__status mono" role="status" aria-live="polite" data-copy-status></span>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       06 — FINAL CALL
+       ==================================================================== -->
+  <section class="cta" id="start" aria-labelledby="cta-title">
+    <div class="wrap">
+      <p class="folio folio--band mono"><span class="folio__num">06</span> Start here <span class="folio__meta">Everything is already in the room</span></p>
+      <div class="cta__grid reveal">
+        <h2 class="cta__title" id="cta-title">The system is already <span class="cta__mark"><em>in the room.</em></span></h2>
+        <div class="cta__side">
+          <p class="cta__lede">Open the Library to run any specimen, copy its markup and read the license it travels under. Then point your agent at the repository and ask for something real.</p>
+          <div class="cta__actions">
+            <a class="btn btn--primary btn--lg" href="components.html#explore">Open the pattern library <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="cta__quiet" href="AGENTS.md">Read AGENTS.md <span aria-hidden="true">↗</span></a>
+          </div>
+          <ol class="cta__steps mono" aria-label="Three moves from here">
+            <li><b>01</b> Read</li>
+            <li><b>02</b> Choose</li>
+            <li><b>03</b> Build &amp; check</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ======================================================================
+     FOOTER
+     ====================================================================== -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__top">
+      <div class="foot__brand">
+        <a class="brand" href="#top" aria-label="Design Intelligence — back to top">
+          <span class="brand__mark" aria-hidden="true">DI</span>
+          <span class="brand__name">Design Intelligence</span>
+        </a>
+        <p>A working field manual for interfaces with a point of view: research, rules, tokens and checks an agent can actually use.</p>
+      </div>
+      <nav class="foot__cols" aria-label="Repository links">
+        <div class="foot__col">
+          <h2 class="foot__h mono">System</h2>
+          <ul>
+            <li><a href="AGENTS.md">AGENTS.md</a></li>
+            <li><a href="README.md">README.md</a></li>
+            <li><a href="design-system/tokens.css">tokens.css</a></li>
+            <li><a href="design-system/patterns.css">patterns.css</a></li>
+            <li><a href="design-system/motion.js">motion.js</a></li>
+          </ul>
+        </div>
+        <div class="foot__col">
+          <h2 class="foot__h mono">Research</h2>
+          <ul>
+            <li><a href="research/refero/style-atlas.md">Style atlas · 44 recipes</a></li>
+            <li><a href="research/refero.md">Refero study · 1,201 records</a></li>
+            <li><a href="research/showcase/lenis-showcase.md">Lenis showcase · 276 sites</a></li>
+            <li><a href="research/README.md">Index · 16 dossiers</a></li>
+          </ul>
+        </div>
+        <div class="foot__col">
+          <h2 class="foot__h mono">Library</h2>
+          <ul>
+            <li><a href="components.html#explore">Open the Library</a></li>
+            <li><a href="components.html#collection/di">Design Intelligence · 52</a></li>
+            <li><a href="components.html#collection/react-bits">React Bits · 242</a></li>
+            <li><a href="library/sources/README.md">Source notes &amp; licenses</a></li>
+          </ul>
+        </div>
+        <div class="foot__col">
+          <h2 class="foot__h mono">Field guides</h2>
+          <ul>
+            <li><a href="references/landing-page-blueprint.md">Landing blueprint</a></li>
+            <li><a href="references/component-taxonomy.md">Component taxonomy</a></li>
+            <li><a href="references/agent-ai-ui-patterns.md">Agent UI patterns</a></li>
+            <li><a href="references/accessibility-performance.md">Accessibility &amp; performance</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <div class="foot__base mono">
+      <span>Design Intelligence · Field manual Vol. 01 · 28 Dec 2026</span>
+      <span>17 / 17 checks passing · built from files in this repository</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ======================================================================
+     MOBILE DRAWER
+     ====================================================================== -->
+<div class="drawer" id="drawer" hidden>
+  <div class="drawer__scrim" data-drawer-close></div>
+  <div class="drawer__panel" id="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title" tabindex="-1">
+    <div class="drawer__head">
+      <span class="drawer__title mono" id="drawer-title">Field manual · contents</span>
+      <button class="icon-btn" id="drawer-close" type="button" aria-label="Close menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <nav class="drawer__nav" aria-label="Page sections">
+      <a href="#evidence"><span class="mono">01</span>Evidence</a>
+      <a href="#atlas"><span class="mono">02</span>The Atlas</a>
+      <a href="#patterns"><span class="mono">03</span>In-house patterns</a>
+      <a href="#library"><span class="mono">04</span>The Library</a>
+      <a href="#method"><span class="mono">05</span>Method</a>
+      <a href="#start"><span class="mono">06</span>Start here</a>
+    </nav>
+    <a class="btn btn--primary btn--lg btn--block" href="components.html#explore">Open the pattern library <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <p class="drawer__note mono">1,245 entries · 592 live previews · works from file://</p>
+  </div>
+</div>
+
+<script src="design-system/motion.js" defer></script>
+<script src="library/library.js" defer></script>
+<script src="library/data/patterns.js" defer></script>
+<script src="landing/catalog-index.js" defer></script>
+<script src="landing/atlas-recipes.js" defer></script>
+<script src="landing/landing.js" defer></script>
+</body>
+</html>

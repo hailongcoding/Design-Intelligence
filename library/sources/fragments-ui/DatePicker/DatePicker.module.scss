@@ -1,0 +1,409 @@
+@use "../../tokens/variables" as *;
+@use "../../tokens/mixins" as *;
+@use "../../tokens/measurements.generated" as measurements;
+@use "../../recipes/action";
+@use "../../recipes/field";
+@use "../../recipes/focus";
+@use "../../recipes/layout";
+@use "../../recipes/popup";
+@use "../../recipes/surface";
+@use "../../recipes/typography";
+
+// The open (or hovered) trigger edge: ink 1 mixed into the field line.
+$_edge-strong: color-mix(
+  in oklab,
+  var(--fui-text-primary, #{$fui-text-primary}) 55%,
+  var(--fui-field-border, #{$fui-field-border})
+);
+
+// One day cell: the md control track (32).
+$_day: action.track("md");
+
+@layer fui.tokens, fui.base, fui.components;
+
+@layer fui.components {
+  .wrapper {
+    @include field.wrapper;
+  }
+
+  .label {
+    @include field.label;
+  }
+
+  .helper {
+    @include field.helper;
+  }
+
+  .errorMessage {
+    @include field.error;
+
+    display: flex;
+    align-items: center;
+    gap: var(--fui-raw-space-4, #{measurements.raw-space(4)});
+  }
+
+  .errorIcon {
+    flex-shrink: 0;
+    inline-size: var(--fui-icon-xs, $fui-icon-xs);
+    block-size: var(--fui-icon-xs, $fui-icon-xs);
+  }
+
+  // ============================================
+  // Trigger: the Input shell. Open darkens the edge; only focus rings it.
+  // ============================================
+
+  .trigger {
+    @include button-reset;
+    @include field.size("md", $typed: false);
+    @include field.shell;
+    @include field.hover-state;
+    @include focus.visible;
+
+    display: inline-flex;
+    align-items: center;
+    gap: action.gap("md");
+    inline-size: 100%;
+    min-inline-size: layout.measure("field-minimum");
+    text-align: start;
+    cursor: pointer;
+
+    &[data-popup-open] {
+      border-color: $_edge-strong;
+    }
+
+    // The error edge, matching Input. Set from the wrapper's data-invalid so the
+    // control reads as failed, not just the message beneath it.
+    .wrapper[data-invalid] & {
+      @include field.invalid-state;
+
+      &:focus-visible {
+        @include field.invalid-focus-state;
+      }
+    }
+
+    &[data-readonly] {
+      @include field.readonly-state;
+
+      cursor: default;
+    }
+
+    &:disabled {
+      @include field.disabled-state;
+    }
+
+    @include high-contrast-outline;
+
+    @media (forced-colors: active) {
+      border-color: CanvasText;
+    }
+  }
+
+  .triggerSm {
+    @include field.size("sm", $typed: false);
+
+    gap: action.gap("sm");
+  }
+
+  .triggerIcon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--fui-text-secondary, $fui-text-secondary);
+
+    svg {
+      @include action.glyph("md");
+    }
+  }
+
+  .triggerSm .triggerIcon svg {
+    @include action.glyph("sm");
+  }
+
+  .triggerValue,
+  .triggerPlaceholder {
+    flex: 1;
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .triggerValue {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .triggerPlaceholder {
+    color: var(--fui-text-tertiary, $fui-text-tertiary);
+  }
+
+  // ============================================
+  // Popup: raised, popup corner, popup shadow, instant
+  // ============================================
+
+  .positioner {
+    z-index: var(--fui-overlay-layer-anchored, #{$fui-overlay-layer-anchored});
+  }
+
+  .popup {
+    @include popup.container;
+    @include popup.motion;
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--fui-raw-space-8, #{measurements.raw-space(8)});
+    padding: surface.inset("compact");
+  }
+
+  // ============================================
+  // Calendar
+  // ============================================
+
+  .calendar {
+    @include typography.role("body-compact");
+
+    position: relative;
+    color: var(--fui-text-primary, $fui-text-primary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .months {
+    display: flex;
+    gap: var(--fui-raw-space-24, #{measurements.raw-space(24)});
+  }
+
+  .month {
+    position: relative;
+  }
+
+  .monthCaption {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: var(--fui-control-height-xs, #{$fui-control-height-xs});
+    margin-block-end: var(--fui-raw-space-8, #{measurements.raw-space(8)});
+  }
+
+  .captionLabel {
+    @include typography.role("body-compact");
+
+    font-weight: var(--fui-font-weight-semibold, $fui-font-weight-semibold);
+    color: var(--fui-text-primary, $fui-text-primary);
+  }
+
+  // ============================================
+  // Navigation: ghost icon buttons on the 24 track
+  // ============================================
+
+  .nav {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    pointer-events: none;
+  }
+
+  .navButton {
+    @include button-reset;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--fui-control-height-xs, #{$fui-control-height-xs});
+    block-size: var(--fui-control-height-xs, #{$fui-control-height-xs});
+    border-radius: var(--fui-radius-control, $fui-radius-control);
+    color: var(--fui-text-secondary, $fui-text-secondary);
+    cursor: pointer;
+    pointer-events: auto;
+
+    @include focus.visible;
+
+    @media (hover: hover) {
+      &:hover:not(:disabled) {
+        background-color: var(--fui-bg-hover, $fui-bg-hover);
+        color: var(--fui-text-primary, $fui-text-primary);
+      }
+    }
+
+    &:disabled {
+      color: var(--fui-text-tertiary, $fui-text-tertiary);
+      cursor: default;
+    }
+
+    svg {
+      @include action.glyph("sm");
+    }
+  }
+
+  .chevron {
+    display: none; // Custom chevron icons render in its place.
+  }
+
+  // ============================================
+  // Grid
+  // ============================================
+
+  .monthGrid {
+    border-collapse: collapse;
+    border-spacing: 0;
+  }
+
+  .weekday {
+    @include typography.role("caption");
+
+    inline-size: $_day;
+    block-size: $_day;
+    padding: 0;
+    color: var(--fui-text-tertiary, $fui-text-tertiary);
+    font-weight: var(--fui-font-weight-normal, $fui-font-weight-normal);
+    text-align: center;
+    vertical-align: middle;
+  }
+
+  .weekdays,
+  .weeks,
+  .week {
+    // react-day-picker hooks; the grid needs no extra paint here.
+  }
+
+  .day {
+    position: relative;
+    inline-size: $_day;
+    block-size: $_day;
+    padding: 0;
+    text-align: center;
+    vertical-align: middle;
+  }
+
+  .dayButton {
+    @include button-reset;
+
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: $_day;
+    block-size: $_day;
+    border-radius: var(--fui-radius-control, $fui-radius-control);
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+
+    @include focus.visible;
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--fui-bg-hover, $fui-bg-hover);
+      }
+    }
+  }
+
+  // ============================================
+  // Day markings
+  // ============================================
+
+  // Today: the strong field line as an inset, nothing else.
+  .today > .dayButton {
+    box-shadow: inset 0 0 0 var(--fui-stroke-hairline, #{$fui-stroke-hairline})
+      var(--fui-field-border, $fui-field-border);
+  }
+
+  // Picked days (single, range start and end) take the checked fill.
+  .selected > .dayButton,
+  .rangeStart > .dayButton,
+  .rangeEnd > .dayButton {
+    background-color: var(--fui-control-checked-bg, $fui-control-checked-bg);
+    color: var(--fui-control-checked-color, $fui-control-checked-color);
+    font-weight: var(--fui-font-weight-semibold, $fui-font-weight-semibold);
+    box-shadow: none;
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--fui-control-checked-bg-hover, $fui-control-checked-bg-hover);
+      }
+    }
+
+    @media (forced-colors: active) {
+      forced-color-adjust: none;
+      background-color: Highlight;
+      color: HighlightText;
+    }
+  }
+
+  // Days outside the shown month recede to ink 3 and stay clickable.
+  .outside > .dayButton {
+    color: var(--fui-text-tertiary, $fui-text-tertiary);
+  }
+
+  .disabled > .dayButton {
+    color: var(--fui-text-tertiary, $fui-text-tertiary);
+    text-decoration: line-through;
+    cursor: default;
+    pointer-events: none;
+  }
+
+  // ============================================
+  // Range band: the selection tint behind the days between the ends
+  // ============================================
+
+  .rangeMiddle::before,
+  .rangeStart::before,
+  .rangeEnd::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    z-index: 0;
+    background-color: var(--fui-control-selected-bg, $fui-control-selected-bg);
+  }
+
+  .rangeMiddle {
+    &::before {
+      inset-inline: 0;
+    }
+
+    > .dayButton {
+      color: var(--fui-text-primary, $fui-text-primary);
+    }
+  }
+
+  .rangeStart::before {
+    inset-inline: 50% 0;
+  }
+
+  .rangeEnd::before {
+    inset-inline: 0 50%;
+  }
+
+  // Start and end on one day: no band.
+  .rangeStart.rangeEnd::before {
+    display: none;
+  }
+
+  // ============================================
+  // Loading: the calendar's footprint as a skeleton
+  // ============================================
+
+  .calendarSkeleton {
+    display: flex;
+    gap: var(--fui-raw-space-24, #{measurements.raw-space(24)});
+  }
+
+  .calendarSkeletonMonth {
+    inline-size: calc(#{$_day} * 7);
+    block-size: calc(
+      var(--fui-control-height-xs, #{$fui-control-height-xs}) +
+        var(--fui-raw-space-8, #{measurements.raw-space(8)}) + #{$_day} * 7
+    );
+  }
+
+  // ============================================
+  // Presets: library Buttons, full width, start-aligned
+  // ============================================
+
+  .preset {
+    justify-content: flex-start;
+  }
+}

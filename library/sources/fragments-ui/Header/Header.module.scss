@@ -1,0 +1,314 @@
+@use "../../tokens/variables" as *;
+@use "../../tokens/measurements.generated" as measurements;
+@use "../../tokens/mixins" as *;
+@use "../../recipes/action" as action;
+@use "../../recipes/focus";
+@use "../../recipes/layout" as layout;
+@use "../../recipes/popup" as popup;
+@use "../../recipes/selection";
+@use "../../recipes/target" as target;
+@use "../../recipes/typography" as typography;
+
+$_hairline: var(--fui-stroke-hairline, #{$fui-stroke-hairline});
+$_track: action.track("md");
+
+@layer fui.tokens, fui.base, fui.components;
+
+@layer fui.components {
+  // ============================================
+  // Root: the canvas plane, the header height token, the 16 page gutter
+  // ============================================
+
+  .header {
+    // Children answer the bar's width, not the viewport's.
+    @include container(fui-header);
+
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    inline-size: 100%;
+    block-size: var(--fui-appshell-header-height, #{$fui-appshell-header-height});
+    flex-shrink: 0;
+    padding-inline: layout.page-gutter();
+    background-color: var(--fui-app-canvas-bg, #{$fui-body-bg});
+    color: var(--fui-text-primary, #{$fui-text-primary});
+    z-index: var(--fui-header-z-index, #{$fui-header-z-index});
+  }
+
+  .sticky {
+    position: sticky;
+    inset-block-start: 0;
+  }
+
+  // The hairline that appears once the page scrolls: an edge, never a shadow.
+  .elevatedOnScroll {
+    border-block-end: $_hairline solid transparent;
+    transition: border-color var(--fui-duration-micro, #{$fui-duration-micro})
+      var(--fui-ease-standard, #{$fui-ease-standard});
+
+    &[data-scrolled="true"] {
+      border-block-end-color: var(--fui-border, #{$fui-border});
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  .container {
+    display: flex;
+    align-items: center;
+    gap: var(--fui-raw-space-16, #{measurements.raw-space(16)});
+    inline-size: 100%;
+    min-inline-size: 0;
+
+    @include container-max($fui-breakpoint-md, fui-header) {
+      gap: var(--fui-raw-space-8, #{measurements.raw-space(8)});
+    }
+  }
+
+  // ============================================
+  // Brand: the product name at the small title role
+  // ============================================
+
+  .brand {
+    @include typography.role("title-sm");
+
+    display: inline-flex;
+    align-items: center;
+    gap: var(--fui-raw-space-8, #{measurements.raw-space(8)});
+    flex-shrink: 0;
+    border-radius: var(--fui-radius-control, #{$fui-radius-control});
+    color: var(--fui-text-primary, #{$fui-text-primary});
+    text-decoration: none;
+
+    @include focus.visible;
+
+    img,
+    svg {
+      inline-size: auto;
+    }
+  }
+
+  // ============================================
+  // Navigation: md rows, regular weight, ink 2
+  // ============================================
+
+  .nav {
+    display: none;
+
+    @include container-min($fui-breakpoint-md, fui-header) {
+      display: flex;
+      align-items: center;
+      min-inline-size: 0;
+    }
+  }
+
+  .navList {
+    display: flex;
+    align-items: center;
+    gap: var(--fui-raw-space-2, #{measurements.raw-space(2)});
+    margin: var(--fui-raw-space-0, #{measurements.raw-space(0)});
+    padding: var(--fui-raw-space-0, #{measurements.raw-space(0)});
+    list-style: none;
+  }
+
+  .navListItem {
+    display: flex;
+  }
+
+  .navItem {
+    @include button-reset;
+    @include action.base;
+    @include action.size("md");
+    @include action.weight("regular");
+    @include action.motion;
+
+    @include target.hit-area("compact");
+
+    block-size: $_track;
+    border-radius: var(--fui-radius-control, #{$fui-radius-control});
+    color: var(--fui-text-secondary, #{$fui-text-secondary});
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+
+    @include focus.visible;
+
+    @include action.hover {
+      background-color: var(--fui-bg-hover, #{$fui-bg-hover});
+      color: var(--fui-text-primary, #{$fui-text-primary});
+    }
+
+    @include action.press(false) {
+      background-color: var(--fui-bg-active, #{$fui-bg-active});
+      color: var(--fui-text-primary, #{$fui-text-primary});
+    }
+
+    @include action.disabled;
+
+    &[data-popup-open] {
+      background-color: var(--fui-bg-hover, #{$fui-bg-hover});
+      color: var(--fui-text-primary, #{$fui-text-primary});
+    }
+  }
+
+  // The current nav item: the wash and ring every chosen thing takes, at the
+  // item's regular weight. Hover tints over it.
+  .navItemActive {
+    @include selection.current;
+
+    &.navItem {
+      @include action.hover {
+        @include selection.current;
+        @include selection.hover-tint;
+      }
+    }
+
+    &[data-popup-open] {
+      @include selection.current;
+      @include selection.hover-tint;
+    }
+  }
+
+  // ============================================
+  // NavMenu: a nav item that opens a floating list
+  // ============================================
+
+  .navMenuTrigger {
+    gap: var(--fui-raw-space-4, #{measurements.raw-space(4)});
+  }
+
+  // The chevron turns in the same frame the list appears.
+  .navMenuChevron {
+    @include action.glyph("micro");
+
+    color: var(--fui-text-tertiary, #{$fui-text-tertiary});
+
+    [data-popup-open] > & {
+      rotate: 180deg;
+    }
+  }
+
+  .navMenuPositioner {
+    z-index: var(--fui-overlay-layer-anchored, #{$fui-overlay-layer-anchored});
+  }
+
+  .navMenuPopup {
+    @include popup.container;
+    @include popup.motion;
+
+    min-inline-size: layout.measure("menu-min");
+  }
+
+  .navMenuItem {
+    @include button-reset;
+    @include popup.row;
+
+    inline-size: 100%;
+    color: var(--fui-text-secondary, #{$fui-text-secondary});
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+
+    &[data-highlighted] {
+      // Above the include, so its forced-colours pair still wins.
+      color: var(--fui-text-primary, #{$fui-text-primary});
+
+      @include popup.highlight-state;
+    }
+
+    &[data-disabled] {
+      @include popup.disabled-state;
+    }
+  }
+
+  .navMenuItemActive {
+    @include selection.current;
+
+    // The highlight tints over the current fill.
+    &[data-highlighted] {
+      @include selection.hover-tint;
+    }
+  }
+
+  // ============================================
+  // Search: the slot for an Input, which owns its own fill
+  // ============================================
+
+  .search {
+    display: none;
+    min-inline-size: 0;
+
+    @include container-min($fui-breakpoint-md, fui-header) {
+      display: flex;
+      align-items: center;
+    }
+  }
+
+  .searchExpandable {
+    display: flex;
+    align-items: center;
+  }
+
+  // ============================================
+  // Actions: the trailing cluster, right-aligned
+  // ============================================
+
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: var(--fui-raw-space-8, #{measurements.raw-space(8)});
+    margin-inline-start: auto;
+  }
+
+  // ============================================
+  // Trigger: the navigation button
+  // ============================================
+
+  .trigger {
+    @include button-reset;
+    @include action.base;
+    @include action.icon-only("md");
+    @include action.motion;
+
+    @include target.hit-area("compact");
+
+    flex-shrink: 0;
+    border-radius: var(--fui-radius-control, #{$fui-radius-control});
+    color: var(--fui-text-secondary, #{$fui-text-secondary});
+    cursor: pointer;
+
+    @include focus.visible;
+
+    @include action.hover {
+      background-color: var(--fui-bg-hover, #{$fui-bg-hover});
+      color: var(--fui-text-primary, #{$fui-text-primary});
+    }
+
+    @include action.press(false) {
+      background-color: var(--fui-bg-active, #{$fui-bg-active});
+      color: var(--fui-text-primary, #{$fui-text-primary});
+    }
+
+    svg {
+      @include action.glyph("md");
+    }
+  }
+
+  // Without a sidebar to read, the trigger shows only while the bar is narrow.
+  .triggerStandalone {
+    @include container-min($fui-breakpoint-md, fui-header) {
+      display: none;
+    }
+  }
+
+  // Beside a sidebar the trigger is in the markup from the first paint (server
+  // render included) and hides from md up, where the rail is in view. A rail
+  // collapsed off the canvas drops this class, so the trigger brings it back.
+  .triggerBelowMd {
+    @include breakpoint-md {
+      display: none;
+    }
+  }
+}

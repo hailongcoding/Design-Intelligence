@@ -1,0 +1,1667 @@
+﻿{
+    "meta":  {
+                 "source":  "https://lenis.dev/showcase",
+                 "title":  "Lenis – Smooth Scroll Showcase",
+                 "reportedCount":  276,
+                 "extractedAtUtc":  "2026-12-25T09:23:41Z",
+                 "note":  "Public showcase directory of sites using Lenis smooth scroll. Study these for scroll rhythm, pinned storytelling, horizontal sections and WebGL sync."
+             },
+    "sites":  [
+                  {
+                      "rank":  1,
+                      "name":  "Sums Lab",
+                      "url":  "https://sumslab.com/",
+                      "host":  "sumslab.com"
+                  },
+                  {
+                      "rank":  2,
+                      "name":  "Kocoro Studio",
+                      "url":  "https://kocoro.co/",
+                      "host":  "kocoro.co"
+                  },
+                  {
+                      "rank":  3,
+                      "name":  "Carnilove",
+                      "url":  "https://carnilove.ashfall.studio/",
+                      "host":  "carnilove.ashfall.studio"
+                  },
+                  {
+                      "rank":  4,
+                      "name":  "CDG Express",
+                      "url":  "https://www.bruno.co/hello-paris",
+                      "host":  "bruno.co"
+                  },
+                  {
+                      "rank":  5,
+                      "name":  "Voyc",
+                      "url":  "https://voyc.ai/",
+                      "host":  "voyc.ai"
+                  },
+                  {
+                      "rank":  6,
+                      "name":  "Organimo",
+                      "url":  "https://organimo.com/",
+                      "host":  "organimo.com"
+                  },
+                  {
+                      "rank":  7,
+                      "name":  "Monika Adeishvili",
+                      "url":  "https://www.monothedesigner.com/",
+                      "host":  "monothedesigner.com"
+                  },
+                  {
+                      "rank":  8,
+                      "name":  "The Fold",
+                      "url":  "https://thefold.news/",
+                      "host":  "thefold.news"
+                  },
+                  {
+                      "rank":  9,
+                      "name":  "Pheratech",
+                      "url":  "https://www.pheratech.com/",
+                      "host":  "pheratech.com"
+                  },
+                  {
+                      "rank":  10,
+                      "name":  "PortalGL",
+                      "url":  "https://www.portalgl.com/",
+                      "host":  "portalgl.com"
+                  },
+                  {
+                      "rank":  11,
+                      "name":  "Neutomni",
+                      "url":  "https://neutomni.com/",
+                      "host":  "neutomni.com"
+                  },
+                  {
+                      "rank":  12,
+                      "name":  "Clay GTM Engineering",
+                      "url":  "https://www.clay.com/gtm-engineering",
+                      "host":  "clay.com"
+                  },
+                  {
+                      "rank":  13,
+                      "name":  "Made Good",
+                      "url":  "https://madegood.space/",
+                      "host":  "madegood.space"
+                  },
+                  {
+                      "rank":  14,
+                      "name":  "WLT Design",
+                      "url":  "https://wlt.design/",
+                      "host":  "wlt.design"
+                  },
+                  {
+                      "rank":  15,
+                      "name":  "Optikka",
+                      "url":  "https://optikka.com/",
+                      "host":  "optikka.com"
+                  },
+                  {
+                      "rank":  16,
+                      "name":  "Plastic Human",
+                      "url":  "https://plastichuman.org/",
+                      "host":  "plastichuman.org"
+                  },
+                  {
+                      "rank":  17,
+                      "name":  "Slate",
+                      "url":  "https://slateteams.com/",
+                      "host":  "slateteams.com"
+                  },
+                  {
+                      "rank":  18,
+                      "name":  "BusyBox",
+                      "url":  "https://busybox.io/",
+                      "host":  "busybox.io"
+                  },
+                  {
+                      "rank":  19,
+                      "name":  "La boite à slides",
+                      "url":  "https://laboiteaslides.fr/",
+                      "host":  "laboiteaslides.fr"
+                  },
+                  {
+                      "rank":  20,
+                      "name":  "Stay22",
+                      "url":  "https://www.stay22.com/",
+                      "host":  "stay22.com"
+                  },
+                  {
+                      "rank":  21,
+                      "name":  "OTTO",
+                      "url":  "https://ottoobjects.com/",
+                      "host":  "ottoobjects.com"
+                  },
+                  {
+                      "rank":  22,
+                      "name":  "capricorn",
+                      "url":  "https://car.capricorngroup.net/",
+                      "host":  "car.capricorngroup.net"
+                  },
+                  {
+                      "rank":  23,
+                      "name":  "Theca",
+                      "url":  "https://theca.media/",
+                      "host":  "theca.media"
+                  },
+                  {
+                      "rank":  24,
+                      "name":  "Loopsii",
+                      "url":  "https://loopsii.com/",
+                      "host":  "loopsii.com"
+                  },
+                  {
+                      "rank":  25,
+                      "name":  "Dust",
+                      "url":  "https://slush.dust.tt/",
+                      "host":  "slush.dust.tt"
+                  },
+                  {
+                      "rank":  26,
+                      "name":  "Longbow",
+                      "url":  "https://db-longbow.webflow.io/",
+                      "host":  "db-longbow.webflow.io"
+                  },
+                  {
+                      "rank":  27,
+                      "name":  "Seas Geosciences",
+                      "url":  "https://seasgeosciences.com/",
+                      "host":  "seasgeosciences.com"
+                  },
+                  {
+                      "rank":  28,
+                      "name":  "monolayer",
+                      "url":  "https://www.monolayer.dev/",
+                      "host":  "monolayer.dev"
+                  },
+                  {
+                      "rank":  29,
+                      "name":  "RI.Studio",
+                      "url":  "https://www.rikoutaku.work/",
+                      "host":  "rikoutaku.work"
+                  },
+                  {
+                      "rank":  30,
+                      "name":  "Atmos Gallery",
+                      "url":  "https://atmos.gallery/about",
+                      "host":  "atmos.gallery"
+                  },
+                  {
+                      "rank":  31,
+                      "name":  "Imogen",
+                      "url":  "https://vsproject-imogen.vendredi-society.com/",
+                      "host":  "vsproject-imogen.vendredi-society.com"
+                  },
+                  {
+                      "rank":  32,
+                      "name":  "Grids — DES Season 03",
+                      "url":  "https://grids03.obys.agency/",
+                      "host":  "grids03.obys.agency"
+                  },
+                  {
+                      "rank":  33,
+                      "name":  "Harbor",
+                      "url":  "https://harbor.ai/",
+                      "host":  "harbor.ai"
+                  },
+                  {
+                      "rank":  34,
+                      "name":  "Eladio Dieste",
+                      "url":  "https://www.eladiodieste.com/",
+                      "host":  "eladiodieste.com"
+                  },
+                  {
+                      "rank":  35,
+                      "name":  "Inkwell",
+                      "url":  "https://inkwell.tech/",
+                      "host":  "inkwell.tech"
+                  },
+                  {
+                      "rank":  36,
+                      "name":  "Daiki Fujita",
+                      "url":  "https://daikifujita.com/",
+                      "host":  "daikifujita.com"
+                  },
+                  {
+                      "rank":  37,
+                      "name":  "Nex Playground",
+                      "url":  "https://www.nexplayground.com/",
+                      "host":  "nexplayground.com"
+                  },
+                  {
+                      "rank":  38,
+                      "name":  "SweetTape",
+                      "url":  "https://sweet-tape.com/",
+                      "host":  "sweet-tape.com"
+                  },
+                  {
+                      "rank":  39,
+                      "name":  "Daddy Yankee",
+                      "url":  "https://daddyyankee.com/",
+                      "host":  "daddyyankee.com"
+                  },
+                  {
+                      "rank":  40,
+                      "name":  "C2MTL 2023",
+                      "url":  "https://c2mtl.koki-kiko.com/fr",
+                      "host":  "c2mtl.koki-kiko.com"
+                  },
+                  {
+                      "rank":  41,
+                      "name":  "Prägen Hätlen",
+                      "url":  "https://www.pragenhatlen.com/",
+                      "host":  "pragenhatlen.com"
+                  },
+                  {
+                      "rank":  42,
+                      "name":  "Square Kiosk",
+                      "url":  "https://squareup.com/us/en/hardware/kiosk",
+                      "host":  "squareup.com"
+                  },
+                  {
+                      "rank":  43,
+                      "name":  "Michelangelus",
+                      "url":  "https://michelangelus.studiogusto.com/",
+                      "host":  "michelangelus.studiogusto.com"
+                  },
+                  {
+                      "rank":  44,
+                      "name":  "HF-11",
+                      "url":  "https://www.oilstainlab.com/",
+                      "host":  "oilstainlab.com"
+                  },
+                  {
+                      "rank":  45,
+                      "name":  "Bocage Traiteur",
+                      "url":  "https://www.bocagetraiteur.ca/",
+                      "host":  "bocagetraiteur.ca"
+                  },
+                  {
+                      "rank":  46,
+                      "name":  "Boll BCH 26",
+                      "url":  "https://bch26.boll.ch/",
+                      "host":  "bch26.boll.ch"
+                  },
+                  {
+                      "rank":  47,
+                      "name":  "45R Indigo Story",
+                      "url":  "https://45r.jp/ja/indigo-hakusho",
+                      "host":  "45r.jp"
+                  },
+                  {
+                      "rank":  48,
+                      "name":  "Supercolor",
+                      "url":  "https://www.supercolor.cool/",
+                      "host":  "supercolor.cool"
+                  },
+                  {
+                      "rank":  49,
+                      "name":  "New York Philarmonic: Gustavo Dudamel",
+                      "url":  "https://www.nyphil.org/discover/gustavo",
+                      "host":  "nyphil.org"
+                  },
+                  {
+                      "rank":  50,
+                      "name":  "Aventura Dental Arts",
+                      "url":  "https://aventuradentalarts.com/",
+                      "host":  "aventuradentalarts.com"
+                  },
+                  {
+                      "rank":  51,
+                      "name":  "Tenbin",
+                      "url":  "https://tenbinlabs.xyz/",
+                      "host":  "tenbinlabs.xyz"
+                  },
+                  {
+                      "rank":  52,
+                      "name":  "The Cartier Roadster",
+                      "url":  "https://www.cartier.com/en-us/roadster-universe.html",
+                      "host":  "cartier.com"
+                  },
+                  {
+                      "rank":  53,
+                      "name":  "Eduard Bodak",
+                      "url":  "https://www.eduardbodak.com/",
+                      "host":  "eduardbodak.com"
+                  },
+                  {
+                      "rank":  54,
+                      "name":  "Of/Horse",
+                      "url":  "https://exhibition.ofhorse.se/",
+                      "host":  "exhibition.ofhorse.se"
+                  },
+                  {
+                      "rank":  55,
+                      "name":  "SPIN A TALE",
+                      "url":  "https://brand.ivress.co.jp/",
+                      "host":  "brand.ivress.co.jp"
+                  },
+                  {
+                      "rank":  56,
+                      "name":  "The Design Society",
+                      "url":  "https://www.thedesignsociety.fr/",
+                      "host":  "thedesignsociety.fr"
+                  },
+                  {
+                      "rank":  57,
+                      "name":  "Studio Cloudfairy",
+                      "url":  "https://thecloudfairy.com/",
+                      "host":  "thecloudfairy.com"
+                  },
+                  {
+                      "rank":  58,
+                      "name":  "Santalarch",
+                      "url":  "https://santalarch.com/",
+                      "host":  "santalarch.com"
+                  },
+                  {
+                      "rank":  59,
+                      "name":  "OP–XY",
+                      "url":  "https://opxy.mengto.here.now/",
+                      "host":  "opxy.mengto.here.now"
+                  },
+                  {
+                      "rank":  60,
+                      "name":  "Alt Shift",
+                      "url":  "https://altshift.agency/",
+                      "host":  "altshift.agency"
+                  },
+                  {
+                      "rank":  61,
+                      "name":  "Shift",
+                      "url":  "https://shift.vml.dev/",
+                      "host":  "shift.vml.dev"
+                  },
+                  {
+                      "rank":  62,
+                      "name":  "DeepBook",
+                      "url":  "https://www.deepbook.tech/",
+                      "host":  "deepbook.tech"
+                  },
+                  {
+                      "rank":  63,
+                      "name":  "DeSo",
+                      "url":  "https://www.deso.com/",
+                      "host":  "deso.com"
+                  },
+                  {
+                      "rank":  64,
+                      "name":  "ICOMAT",
+                      "url":  "https://www.icomat.co.uk/",
+                      "host":  "icomat.co.uk"
+                  },
+                  {
+                      "rank":  65,
+                      "name":  "Vazzi",
+                      "url":  "https://vazzi.fun/",
+                      "host":  "vazzi.fun"
+                  },
+                  {
+                      "rank":  66,
+                      "name":  "AIR business center",
+                      "url":  "https://aircenter.space/",
+                      "host":  "aircenter.space"
+                  },
+                  {
+                      "rank":  67,
+                      "name":  "Flashfom",
+                      "url":  "https://www.flshfrm.com/",
+                      "host":  "flshfrm.com"
+                  },
+                  {
+                      "rank":  68,
+                      "name":  "LxL Creative",
+                      "url":  "https://www.lxlcreative.co.uk/",
+                      "host":  "lxlcreative.co.uk"
+                  },
+                  {
+                      "rank":  69,
+                      "name":  "Sharplink",
+                      "url":  "https://www.sharplink.com/",
+                      "host":  "sharplink.com"
+                  },
+                  {
+                      "rank":  70,
+                      "name":  "D2C Life Science",
+                      "url":  "https://d2c-lifescience.com/",
+                      "host":  "d2c-lifescience.com"
+                  },
+                  {
+                      "rank":  71,
+                      "name":  "12.studio",
+                      "url":  "https://www.12.studio/",
+                      "host":  "12.studio"
+                  },
+                  {
+                      "rank":  72,
+                      "name":  "Forge Automotive",
+                      "url":  "https://forgeautomotive.co.uk/",
+                      "host":  "forgeautomotive.co.uk"
+                  },
+                  {
+                      "rank":  73,
+                      "name":  "Zoah",
+                      "url":  "https://zoah.com/",
+                      "host":  "zoah.com"
+                  },
+                  {
+                      "rank":  74,
+                      "name":  "Heron AI",
+                      "url":  "https://heronaiapp.com/",
+                      "host":  "heronaiapp.com"
+                  },
+                  {
+                      "rank":  75,
+                      "name":  "Huge",
+                      "url":  "https://www.hugeinc.com/",
+                      "host":  "hugeinc.com"
+                  },
+                  {
+                      "rank":  76,
+                      "name":  "Nick Ho",
+                      "url":  "https://nickho-motorsports.nl/",
+                      "host":  "nickho-motorsports.nl"
+                  },
+                  {
+                      "rank":  77,
+                      "name":  "FORMAT",
+                      "url":  "https://format.obys.agency/",
+                      "host":  "format.obys.agency"
+                  },
+                  {
+                      "rank":  78,
+                      "name":  "Windows",
+                      "url":  "https://www.microsoft.com/en-us/windows",
+                      "host":  "microsoft.com"
+                  },
+                  {
+                      "rank":  79,
+                      "name":  "Aevion",
+                      "url":  "https://drone.riotters.com/",
+                      "host":  "drone.riotters.com"
+                  },
+                  {
+                      "rank":  80,
+                      "name":  "Klyro",
+                      "url":  "https://www.klyro.security/",
+                      "host":  "klyro.security"
+                  },
+                  {
+                      "rank":  81,
+                      "name":  "i-D Spotlight: Margaret Qualley",
+                      "url":  "https://spotlight.i-d.co/margaretqualley",
+                      "host":  "spotlight.i-d.co"
+                  },
+                  {
+                      "rank":  82,
+                      "name":  "Moto Card",
+                      "url":  "https://www.moto-card.com/",
+                      "host":  "moto-card.com"
+                  },
+                  {
+                      "rank":  83,
+                      "name":  "Repeat",
+                      "url":  "https://vault-repeat-website.vercel.app/",
+                      "host":  "vault-repeat-website.vercel.app"
+                  },
+                  {
+                      "rank":  84,
+                      "name":  "/zeroz",
+                      "url":  "https://otsuka-air.jp/",
+                      "host":  "otsuka-air.jp"
+                  },
+                  {
+                      "rank":  85,
+                      "name":  "Kononenko Architectural Bureau",
+                      "url":  "https://kononenkogroup.com/",
+                      "host":  "kononenkogroup.com"
+                  },
+                  {
+                      "rank":  86,
+                      "name":  "Nothin\u0027",
+                      "url":  "https://www.noth.in/",
+                      "host":  "noth.in"
+                  },
+                  {
+                      "rank":  87,
+                      "name":  "Dogelon Mars",
+                      "url":  "https://dogelonmars.com/",
+                      "host":  "dogelonmars.com"
+                  },
+                  {
+                      "rank":  88,
+                      "name":  "Porsche Motorsport",
+                      "url":  "https://racing.porsche.com/",
+                      "host":  "racing.porsche.com"
+                  },
+                  {
+                      "rank":  89,
+                      "name":  "Mare",
+                      "url":  "https://mare.run/",
+                      "host":  "mare.run"
+                  },
+                  {
+                      "rank":  90,
+                      "name":  "ZapConnect",
+                      "url":  "https://zapier.com/zapconnect",
+                      "host":  "zapier.com"
+                  },
+                  {
+                      "rank":  91,
+                      "name":  "Serotoninn",
+                      "url":  "https://serotoninn.com/",
+                      "host":  "serotoninn.com"
+                  },
+                  {
+                      "rank":  92,
+                      "name":  "Sentient Foundation",
+                      "url":  "https://sentient.foundation/",
+                      "host":  "sentient.foundation"
+                  },
+                  {
+                      "rank":  93,
+                      "name":  "Contra Labs",
+                      "url":  "https://contralabs.com/",
+                      "host":  "contralabs.com"
+                  },
+                  {
+                      "rank":  94,
+                      "name":  "Linearity",
+                      "url":  "https://www.linearity.io/",
+                      "host":  "linearity.io"
+                  },
+                  {
+                      "rank":  95,
+                      "name":  "NEIRU",
+                      "url":  "https://neiru.webflow.io/",
+                      "host":  "neiru.webflow.io"
+                  },
+                  {
+                      "rank":  96,
+                      "name":  "NŌTA",
+                      "url":  "https://nota.uprock.pro/",
+                      "host":  "nota.uprock.pro"
+                  },
+                  {
+                      "rank":  97,
+                      "name":  "Daoism Systems",
+                      "url":  "https://www.daoism.systems/",
+                      "host":  "daoism.systems"
+                  },
+                  {
+                      "rank":  98,
+                      "name":  "Aardvark Book Club",
+                      "url":  "https://www.aardvarkbookclub.com/",
+                      "host":  "aardvarkbookclub.com"
+                  },
+                  {
+                      "rank":  99,
+                      "name":  "FAN Energy",
+                      "url":  "https://fan-energy.jp/",
+                      "host":  "fan-energy.jp"
+                  },
+                  {
+                      "rank":  100,
+                      "name":  "Agence Foudre",
+                      "url":  "https://www.agencefoudre.com/",
+                      "host":  "agencefoudre.com"
+                  },
+                  {
+                      "rank":  101,
+                      "name":  "Neoconda",
+                      "url":  "https://neoconda.com/",
+                      "host":  "neoconda.com"
+                  },
+                  {
+                      "rank":  102,
+                      "name":  "House Of Yellow",
+                      "url":  "https://houseofyellow.nl/",
+                      "host":  "houseofyellow.nl"
+                  },
+                  {
+                      "rank":  103,
+                      "name":  "Humble",
+                      "url":  "https://humblefactory.ai/",
+                      "host":  "humblefactory.ai"
+                  },
+                  {
+                      "rank":  104,
+                      "name":  "OMEGA® Clearspace",
+                      "url":  "https://www.omegawatches.com/clearspace",
+                      "host":  "omegawatches.com"
+                  },
+                  {
+                      "rank":  105,
+                      "name":  "Fame Estate",
+                      "url":  "https://fame-estate.com/",
+                      "host":  "fame-estate.com"
+                  },
+                  {
+                      "rank":  106,
+                      "name":  "i-D Spotlight: School\u0027s Out Forever",
+                      "url":  "https://spotlight.i-d.co/schoolsoutforever",
+                      "host":  "spotlight.i-d.co"
+                  },
+                  {
+                      "rank":  107,
+                      "name":  "Trevor Noah",
+                      "url":  "https://www.trevornoah.com/",
+                      "host":  "trevornoah.com"
+                  },
+                  {
+                      "rank":  108,
+                      "name":  "Ciao Energy",
+                      "url":  "https://www.ciaoenergy.com/",
+                      "host":  "ciaoenergy.com"
+                  },
+                  {
+                      "rank":  109,
+                      "name":  "illoca",
+                      "url":  "https://illoca.unseen.co/",
+                      "host":  "illoca.unseen.co"
+                  },
+                  {
+                      "rank":  110,
+                      "name":  "SAKAZUKI",
+                      "url":  "https://sakazuki.io/",
+                      "host":  "sakazuki.io"
+                  },
+                  {
+                      "rank":  111,
+                      "name":  "HAOQI",
+                      "url":  "https://haoqi.design/",
+                      "host":  "haoqi.design"
+                  },
+                  {
+                      "rank":  112,
+                      "name":  "PX PUSH",
+                      "url":  "https://pxpush.com/",
+                      "host":  "pxpush.com"
+                  },
+                  {
+                      "rank":  113,
+                      "name":  "Cora",
+                      "url":  "https://cora.computer/",
+                      "host":  "cora.computer"
+                  },
+                  {
+                      "rank":  114,
+                      "name":  "Parker",
+                      "url":  "https://heyparker.ai/",
+                      "host":  "heyparker.ai"
+                  },
+                  {
+                      "rank":  115,
+                      "name":  "Stefanos Tsitsipas",
+                      "url":  "https://tsitsipas.com/",
+                      "host":  "tsitsipas.com"
+                  },
+                  {
+                      "rank":  116,
+                      "name":  "Leonardo AI",
+                      "url":  "https://leonardo.ai/",
+                      "host":  "leonardo.ai"
+                  },
+                  {
+                      "rank":  117,
+                      "name":  "Github Immersive Experience",
+                      "url":  "https://www.liquidink.design/github_web",
+                      "host":  "liquidink.design"
+                  },
+                  {
+                      "rank":  118,
+                      "name":  "DIE ANTWOORD",
+                      "url":  "https://www.dieantwoord.com/",
+                      "host":  "dieantwoord.com"
+                  },
+                  {
+                      "rank":  119,
+                      "name":  "Twitch Rivals",
+                      "url":  "https://twitchrivals.com/",
+                      "host":  "twitchrivals.com"
+                  },
+                  {
+                      "rank":  120,
+                      "name":  "Cantor8",
+                      "url":  "https://www.cantor8.io/",
+                      "host":  "cantor8.io"
+                  },
+                  {
+                      "rank":  121,
+                      "name":  "Rectangles",
+                      "url":  "https://rectangles.fm/",
+                      "host":  "rectangles.fm"
+                  },
+                  {
+                      "rank":  122,
+                      "name":  "Solais",
+                      "url":  "https://solais.ai/",
+                      "host":  "solais.ai"
+                  },
+                  {
+                      "rank":  123,
+                      "name":  "Structured",
+                      "url":  "https://www.structured.money/",
+                      "host":  "structured.money"
+                  },
+                  {
+                      "rank":  124,
+                      "name":  "Nudot Studio",
+                      "url":  "https://nudot.com.tw/",
+                      "host":  "nudot.com.tw"
+                  },
+                  {
+                      "rank":  125,
+                      "name":  "Telescope",
+                      "url":  "https://telescope.fyi/",
+                      "host":  "telescope.fyi"
+                  },
+                  {
+                      "rank":  126,
+                      "name":  "Vectr",
+                      "url":  "https://www.vectrfl.com/",
+                      "host":  "vectrfl.com"
+                  },
+                  {
+                      "rank":  127,
+                      "name":  "Meridian",
+                      "url":  "https://meridian.darkroom.engineering/",
+                      "host":  "meridian.darkroom.engineering"
+                  },
+                  {
+                      "rank":  128,
+                      "name":  "CRAV",
+                      "url":  "https://www.cravburgers.shop/",
+                      "host":  "cravburgers.shop"
+                  },
+                  {
+                      "rank":  129,
+                      "name":  "Capstonebox",
+                      "url":  "https://www.capstonebox.com/",
+                      "host":  "capstonebox.com"
+                  },
+                  {
+                      "rank":  130,
+                      "name":  "Hashgraph Ventures",
+                      "url":  "https://hashgraphvc.com/",
+                      "host":  "hashgraphvc.com"
+                  },
+                  {
+                      "rank":  131,
+                      "name":  "Shopify Editions Spring ’26",
+                      "url":  "https://www.shopify.com/editions/spring2026",
+                      "host":  "shopify.com"
+                  },
+                  {
+                      "rank":  132,
+                      "name":  "Decathlon Yestalgia",
+                      "url":  "https://decathlonyestalgia.com/fr",
+                      "host":  "decathlonyestalgia.com"
+                  },
+                  {
+                      "rank":  133,
+                      "name":  "PP Neue Montreal",
+                      "url":  "https://neuemontreal.com/",
+                      "host":  "neuemontreal.com"
+                  },
+                  {
+                      "rank":  134,
+                      "name":  "Volt",
+                      "url":  "https://voltlites.com/",
+                      "host":  "voltlites.com"
+                  },
+                  {
+                      "rank":  135,
+                      "name":  "History of graphic design",
+                      "url":  "https://historyofgraphicdesign.com/",
+                      "host":  "historyofgraphicdesign.com"
+                  },
+                  {
+                      "rank":  136,
+                      "name":  "Cash App Wand Tag",
+                      "url":  "https://cash.app/tags/wand",
+                      "host":  "cash.app"
+                  },
+                  {
+                      "rank":  137,
+                      "name":  "TRIONN",
+                      "url":  "https://trionn.com/",
+                      "host":  "trionn.com"
+                  },
+                  {
+                      "rank":  138,
+                      "name":  "Mira",
+                      "url":  "https://mira-dev.webflow.io/",
+                      "host":  "mira-dev.webflow.io"
+                  },
+                  {
+                      "rank":  139,
+                      "name":  "Bucks Sauce",
+                      "url":  "https://buckssauce.com/",
+                      "host":  "buckssauce.com"
+                  },
+                  {
+                      "rank":  140,
+                      "name":  "Indigo Laboratory",
+                      "url":  "https://indigo-laboratory.it/",
+                      "host":  "indigo-laboratory.it"
+                  },
+                  {
+                      "rank":  141,
+                      "name":  "Smooothy",
+                      "url":  "https://smooothy.federic.ooo/",
+                      "host":  "smooothy.federic.ooo"
+                  },
+                  {
+                      "rank":  142,
+                      "name":  "T-REX LEATHER",
+                      "url":  "https://lab-grown-leather.com/t-rex-leather",
+                      "host":  "lab-grown-leather.com"
+                  },
+                  {
+                      "rank":  143,
+                      "name":  "FS 60P",
+                      "url":  "https://thewatch.60fps.fr/",
+                      "host":  "thewatch.60fps.fr"
+                  },
+                  {
+                      "rank":  144,
+                      "name":  "Wembi",
+                      "url":  "https://www.wembi.ai/",
+                      "host":  "wembi.ai"
+                  },
+                  {
+                      "rank":  145,
+                      "name":  "Tresmares Capital",
+                      "url":  "https://www.tresmarescapital.com/",
+                      "host":  "tresmarescapital.com"
+                  },
+                  {
+                      "rank":  146,
+                      "name":  "SPARKK",
+                      "url":  "https://sparkk.fr/",
+                      "host":  "sparkk.fr"
+                  },
+                  {
+                      "rank":  147,
+                      "name":  "Podium",
+                      "url":  "https://podium.global/",
+                      "host":  "podium.global"
+                  },
+                  {
+                      "rank":  148,
+                      "name":  "Shopify Supply Performance Pack",
+                      "url":  "https://shopify.supply/collections/performance-pack",
+                      "host":  "shopify.supply"
+                  },
+                  {
+                      "rank":  149,
+                      "name":  "EnduroSat Space Services",
+                      "url":  "https://www.endurosat.com/space-service",
+                      "host":  "endurosat.com"
+                  },
+                  {
+                      "rank":  150,
+                      "name":  "Paradiso Institute",
+                      "url":  "https://paradisoinstitute.org/",
+                      "host":  "paradisoinstitute.org"
+                  },
+                  {
+                      "rank":  151,
+                      "name":  "ON.energy",
+                      "url":  "https://www.on.energy/",
+                      "host":  "on.energy"
+                  },
+                  {
+                      "rank":  152,
+                      "name":  "Don Molinico",
+                      "url":  "https://www.donmolinico.es/",
+                      "host":  "donmolinico.es"
+                  },
+                  {
+                      "rank":  153,
+                      "name":  "Vogue Gen Z Broke The Funnel",
+                      "url":  "https://www.vogue.com/article/gen-z-broke-the-marketing-funnel-part-ii-what-now",
+                      "host":  "vogue.com"
+                  },
+                  {
+                      "rank":  154,
+                      "name":  "Son Daven",
+                      "url":  "https://sondaven.com/ua",
+                      "host":  "sondaven.com"
+                  },
+                  {
+                      "rank":  155,
+                      "name":  "Glyphic",
+                      "url":  "https://www.glyphic.bio/",
+                      "host":  "glyphic.bio"
+                  },
+                  {
+                      "rank":  156,
+                      "name":  "Storytelling",
+                      "url":  "https://storytelling.noomoagency.com/",
+                      "host":  "storytelling.noomoagency.com"
+                  },
+                  {
+                      "rank":  157,
+                      "name":  "Composites.archi",
+                      "url":  "https://www.composites.archi/",
+                      "host":  "composites.archi"
+                  },
+                  {
+                      "rank":  158,
+                      "name":  "Aramco CBA",
+                      "url":  "https://sponsorships.aramco.com/cba/shoot-for-the-future",
+                      "host":  "sponsorships.aramco.com"
+                  },
+                  {
+                      "rank":  159,
+                      "name":  "EnduroSat",
+                      "url":  "https://www.endurosat.com/",
+                      "host":  "endurosat.com"
+                  },
+                  {
+                      "rank":  160,
+                      "name":  "GATZARA Studio",
+                      "url":  "https://gatzara.studio/",
+                      "host":  "gatzara.studio"
+                  },
+                  {
+                      "rank":  161,
+                      "name":  "Relats",
+                      "url":  "https://toptier.relats.com/",
+                      "host":  "toptier.relats.com"
+                  },
+                  {
+                      "rank":  162,
+                      "name":  "Planetoño",
+                      "url":  "https://www.planetono.space/",
+                      "host":  "planetono.space"
+                  },
+                  {
+                      "rank":  163,
+                      "name":  "Daylight",
+                      "url":  "https://godaylight.com/",
+                      "host":  "godaylight.com"
+                  },
+                  {
+                      "rank":  164,
+                      "name":  "Sowieso Wero",
+                      "url":  "https://sowieso.wero-wallet.eu/nl-en/merchant",
+                      "host":  "sowieso.wero-wallet.eu"
+                  },
+                  {
+                      "rank":  165,
+                      "name":  "WLKR 76",
+                      "url":  "https://decathlon-wlkr76.index.studio/",
+                      "host":  "decathlon-wlkr76.index.studio"
+                  },
+                  {
+                      "rank":  166,
+                      "name":  "Alethia",
+                      "url":  "https://www.alethia.earth/",
+                      "host":  "alethia.earth"
+                  },
+                  {
+                      "rank":  167,
+                      "name":  "HubTown",
+                      "url":  "https://hubtown.co.in/",
+                      "host":  "hubtown.co.in"
+                  },
+                  {
+                      "rank":  168,
+                      "name":  "Google Language Inclusion",
+                      "url":  "https://sites.research.google/languages/",
+                      "host":  "sites.research.google"
+                  },
+                  {
+                      "rank":  169,
+                      "name":  "Locomotive Scroll",
+                      "url":  "https://scroll.locomotive.ca/",
+                      "host":  "scroll.locomotive.ca"
+                  },
+                  {
+                      "rank":  170,
+                      "name":  "RoiHeads",
+                      "url":  "https://roiheads.com/",
+                      "host":  "roiheads.com"
+                  },
+                  {
+                      "rank":  171,
+                      "name":  "Frama",
+                      "url":  "https://pp-frama.com/",
+                      "host":  "pp-frama.com"
+                  },
+                  {
+                      "rank":  172,
+                      "name":  "YOYOYO",
+                      "url":  "https://www.yoyoyo.ai/",
+                      "host":  "yoyoyo.ai"
+                  },
+                  {
+                      "rank":  173,
+                      "name":  "Lando Norris",
+                      "url":  "https://landonorris.com/",
+                      "host":  "landonorris.com"
+                  },
+                  {
+                      "rank":  174,
+                      "name":  "Capitolium",
+                      "url":  "https://www.collabcapitolium.fr/",
+                      "host":  "collabcapitolium.fr"
+                  },
+                  {
+                      "rank":  175,
+                      "name":  "ActiveHop",
+                      "url":  "https://www.active-hop.com/",
+                      "host":  "active-hop.com"
+                  },
+                  {
+                      "rank":  176,
+                      "name":  "TAM",
+                      "url":  "https://tam.darkroom.engineering/",
+                      "host":  "tam.darkroom.engineering"
+                  },
+                  {
+                      "rank":  177,
+                      "name":  "All things WTF",
+                      "url":  "https://www.allthingswtf.com/",
+                      "host":  "allthingswtf.com"
+                  },
+                  {
+                      "rank":  178,
+                      "name":  "Metamask",
+                      "url":  "https://metamask.io/",
+                      "host":  "metamask.io"
+                  },
+                  {
+                      "rank":  179,
+                      "name":  "Micro",
+                      "url":  "https://micro.reformcollective.com/",
+                      "host":  "micro.reformcollective.com"
+                  },
+                  {
+                      "rank":  180,
+                      "name":  "The Creative Website Manual™",
+                      "url":  "https://www.creativewebmanual.com/",
+                      "host":  "creativewebmanual.com"
+                  },
+                  {
+                      "rank":  181,
+                      "name":  "PELATA pieces",
+                      "url":  "https://www.pelatapieces.com/",
+                      "host":  "pelatapieces.com"
+                  },
+                  {
+                      "rank":  182,
+                      "name":  "Getty Tracing Art",
+                      "url":  "https://www.getty.edu/tracingart/",
+                      "host":  "getty.edu"
+                  },
+                  {
+                      "rank":  183,
+                      "name":  "Assistantly",
+                      "url":  "https://www.assistantly.com/",
+                      "host":  "assistantly.com"
+                  },
+                  {
+                      "rank":  184,
+                      "name":  "Maritime Fusion",
+                      "url":  "https://www.maritimefusion.com/",
+                      "host":  "maritimefusion.com"
+                  },
+                  {
+                      "rank":  185,
+                      "name":  "SOM",
+                      "url":  "https://drinksom.eu/",
+                      "host":  "drinksom.eu"
+                  },
+                  {
+                      "rank":  186,
+                      "name":  "ABCS",
+                      "url":  "https://ashleybrookecs.com/",
+                      "host":  "ashleybrookecs.com"
+                  },
+                  {
+                      "rank":  187,
+                      "name":  "Measured Analytics",
+                      "url":  "https://www.measured.site/",
+                      "host":  "measured.site"
+                  },
+                  {
+                      "rank":  188,
+                      "name":  "MindMarket",
+                      "url":  "https://mindmarket.com/",
+                      "host":  "mindmarket.com"
+                  },
+                  {
+                      "rank":  189,
+                      "name":  "Mastercard Business Outcomes",
+                      "url":  "https://www.mastercard.com/businessoutcomes",
+                      "host":  "mastercard.com"
+                  },
+                  {
+                      "rank":  190,
+                      "name":  "YanXin Zhang",
+                      "url":  "https://yanxinzhang.com/",
+                      "host":  "yanxinzhang.com"
+                  },
+                  {
+                      "rank":  191,
+                      "name":  "ArtPill",
+                      "url":  "https://artpill.studio/",
+                      "host":  "artpill.studio"
+                  },
+                  {
+                      "rank":  192,
+                      "name":  "Unifiers of Japan",
+                      "url":  "https://unifiersofjapan.framer.website/",
+                      "host":  "unifiersofjapan.framer.website"
+                  },
+                  {
+                      "rank":  193,
+                      "name":  "Shader Development Studio",
+                      "url":  "https://www.shader.se/",
+                      "host":  "shader.se"
+                  },
+                  {
+                      "rank":  194,
+                      "name":  "Hungry Tiger",
+                      "url":  "https://www.eathungrytiger.com/",
+                      "host":  "eathungrytiger.com"
+                  },
+                  {
+                      "rank":  195,
+                      "name":  "SAMI",
+                      "url":  "https://sami.marketing/",
+                      "host":  "sami.marketing"
+                  },
+                  {
+                      "rank":  196,
+                      "name":  "Motion Graphic Design \u0026 Animation Principles",
+                      "url":  "https://motion.zajno.com/",
+                      "host":  "motion.zajno.com"
+                  },
+                  {
+                      "rank":  197,
+                      "name":  "Vitra Panton Chair",
+                      "url":  "https://panton.vitra.com/",
+                      "host":  "panton.vitra.com"
+                  },
+                  {
+                      "rank":  198,
+                      "name":  "Careers at Netflix",
+                      "url":  "https://jobs.netflix.com/",
+                      "host":  "jobs.netflix.com"
+                  },
+                  {
+                      "rank":  199,
+                      "name":  "Nod Coding Bootcamp",
+                      "url":  "https://nodcoding.com/",
+                      "host":  "nodcoding.com"
+                  },
+                  {
+                      "rank":  200,
+                      "name":  "Girard-Perregaux Casquette",
+                      "url":  "https://girard-perregaux.com/casquette-collection",
+                      "host":  "girard-perregaux.com"
+                  },
+                  {
+                      "rank":  201,
+                      "name":  "Bogdan Skripka",
+                      "url":  "https://bohdan.design/",
+                      "host":  "bohdan.design"
+                  },
+                  {
+                      "rank":  202,
+                      "name":  "Poly",
+                      "url":  "https://poly.app/",
+                      "host":  "poly.app"
+                  },
+                  {
+                      "rank":  203,
+                      "name":  "Breakthrough Energy",
+                      "url":  "https://breakthroughenergy.org/",
+                      "host":  "breakthroughenergy.org"
+                  },
+                  {
+                      "rank":  204,
+                      "name":  "Maxima Therapy",
+                      "url":  "https://maximatherapy.com/",
+                      "host":  "maximatherapy.com"
+                  },
+                  {
+                      "rank":  205,
+                      "name":  "NEWPEACE Inc.",
+                      "url":  "https://newpeace.jp/",
+                      "host":  "newpeace.jp"
+                  },
+                  {
+                      "rank":  206,
+                      "name":  "AIM",
+                      "url":  "https://aim.obys.agency/",
+                      "host":  "aim.obys.agency"
+                  },
+                  {
+                      "rank":  207,
+                      "name":  "MOB LINKS",
+                      "url":  "https://moblinks.fr/",
+                      "host":  "moblinks.fr"
+                  },
+                  {
+                      "rank":  208,
+                      "name":  "The One",
+                      "url":  "https://the1.amsterdam/",
+                      "host":  "the1.amsterdam"
+                  },
+                  {
+                      "rank":  209,
+                      "name":  "Grand Theft Auto VI",
+                      "url":  "https://rockstargames.com/VI",
+                      "host":  "rockstargames.com"
+                  },
+                  {
+                      "rank":  210,
+                      "name":  "Shelby",
+                      "url":  "https://shelby.ashfall.studio/",
+                      "host":  "shelby.ashfall.studio"
+                  },
+                  {
+                      "rank":  211,
+                      "name":  "MindJoin",
+                      "url":  "https://mindjoin.netlify.app/",
+                      "host":  "mindjoin.netlify.app"
+                  },
+                  {
+                      "rank":  212,
+                      "name":  "Topology",
+                      "url":  "https://topology.vc/",
+                      "host":  "topology.vc"
+                  },
+                  {
+                      "rank":  213,
+                      "name":  "Eat Real Food",
+                      "url":  "https://realfood.gov/",
+                      "host":  "realfood.gov"
+                  },
+                  {
+                      "rank":  214,
+                      "name":  "Huehaus Agency",
+                      "url":  "https://huehaus.design/",
+                      "host":  "huehaus.design"
+                  },
+                  {
+                      "rank":  215,
+                      "name":  "MoMoney",
+                      "url":  "https://museumofmoney.com/",
+                      "host":  "museumofmoney.com"
+                  },
+                  {
+                      "rank":  216,
+                      "name":  "Mat Voyce",
+                      "url":  "https://matvoyce.tv/",
+                      "host":  "matvoyce.tv"
+                  },
+                  {
+                      "rank":  217,
+                      "name":  "Der Baukasten",
+                      "url":  "https://der-baukasten.com/",
+                      "host":  "der-baukasten.com"
+                  },
+                  {
+                      "rank":  218,
+                      "name":  "Google Cloud x Team USA",
+                      "url":  "https://sports.withgoogle.com/teamusa",
+                      "host":  "sports.withgoogle.com"
+                  },
+                  {
+                      "rank":  219,
+                      "name":  "Ctrl Wallet",
+                      "url":  "https://ctrl.xyz/",
+                      "host":  "ctrl.xyz"
+                  },
+                  {
+                      "rank":  220,
+                      "name":  "Jesko Jets",
+                      "url":  "https://jeskojets.com/",
+                      "host":  "jeskojets.com"
+                  },
+                  {
+                      "rank":  221,
+                      "name":  "A Love Story",
+                      "url":  "https://alovehatestory.com/",
+                      "host":  "alovehatestory.com"
+                  },
+                  {
+                      "rank":  222,
+                      "name":  "Aether 1",
+                      "url":  "https://aether1.ai/",
+                      "host":  "aether1.ai"
+                  },
+                  {
+                      "rank":  223,
+                      "name":  "Antoine Wodniack",
+                      "url":  "https://wodniack.dev/",
+                      "host":  "wodniack.dev"
+                  },
+                  {
+                      "rank":  224,
+                      "name":  "Year In Review 2025",
+                      "url":  "https://2025.unseen.co/",
+                      "host":  "2025.unseen.co"
+                  },
+                  {
+                      "rank":  225,
+                      "name":  "ComPsych Design Guidelines",
+                      "url":  "https://compsych.konpo.co/",
+                      "host":  "compsych.konpo.co"
+                  },
+                  {
+                      "rank":  226,
+                      "name":  "Neu Inc.",
+                      "url":  "https://neu-ad.jp/",
+                      "host":  "neu-ad.jp"
+                  },
+                  {
+                      "rank":  227,
+                      "name":  "Navigate",
+                      "url":  "https://nvg8.io/",
+                      "host":  "nvg8.io"
+                  },
+                  {
+                      "rank":  228,
+                      "name":  "Revelo — Animate Texts in Framer",
+                      "url":  "https://revelo.darkroom.engineering/",
+                      "host":  "revelo.darkroom.engineering"
+                  },
+                  {
+                      "rank":  229,
+                      "name":  "Daylight Computer",
+                      "url":  "https://daylightcomputer.com/",
+                      "host":  "daylightcomputer.com"
+                  },
+                  {
+                      "rank":  230,
+                      "name":  "Joby Aviation",
+                      "url":  "https://www.jobyaviation.com/",
+                      "host":  "jobyaviation.com"
+                  },
+                  {
+                      "rank":  231,
+                      "name":  "Matcha Cartel",
+                      "url":  "https://matcha-cartel.com/index",
+                      "host":  "matcha-cartel.com"
+                  },
+                  {
+                      "rank":  232,
+                      "name":  "Champions for Good Club",
+                      "url":  "https://www.champions4good.club/",
+                      "host":  "champions4good.club"
+                  },
+                  {
+                      "rank":  233,
+                      "name":  "i-D Spotlight: Elle Fanning",
+                      "url":  "https://spotlight.i-d.co/ellefanning",
+                      "host":  "spotlight.i-d.co"
+                  },
+                  {
+                      "rank":  234,
+                      "name":  "Romain Avalle",
+                      "url":  "https://romainavalle.dev/",
+                      "host":  "romainavalle.dev"
+                  },
+                  {
+                      "rank":  235,
+                      "name":  "Lore",
+                      "url":  "https://loreobsessed.com/",
+                      "host":  "loreobsessed.com"
+                  },
+                  {
+                      "rank":  236,
+                      "name":  "The Monolith Project",
+                      "url":  "https://themonolithproject.net/",
+                      "host":  "themonolithproject.net"
+                  },
+                  {
+                      "rank":  237,
+                      "name":  "Superlocal",
+                      "url":  "https://superlocaldesign.com/",
+                      "host":  "superlocaldesign.com"
+                  },
+                  {
+                      "rank":  238,
+                      "name":  "Paolo Vendramini",
+                      "url":  "https://www.paolovendramini.com/",
+                      "host":  "paolovendramini.com"
+                  },
+                  {
+                      "rank":  239,
+                      "name":  "Shopify Editions Winter \u002726",
+                      "url":  "https://www.shopify.com/editions/winter2026",
+                      "host":  "shopify.com"
+                  },
+                  {
+                      "rank":  240,
+                      "name":  "Telha Clarke",
+                      "url":  "https://telhaclarke.com.au/",
+                      "host":  "telhaclarke.com.au"
+                  },
+                  {
+                      "rank":  241,
+                      "name":  "Ibicash",
+                      "url":  "https://ibi.cash",
+                      "host":  "ibi.cash"
+                  },
+                  {
+                      "rank":  242,
+                      "name":  "Cosmos",
+                      "url":  "https://www.cosmos.so/",
+                      "host":  "cosmos.so"
+                  },
+                  {
+                      "rank":  243,
+                      "name":  "Ponpon Mania",
+                      "url":  "https://ponpon-mania.com/about",
+                      "host":  "ponpon-mania.com"
+                  },
+                  {
+                      "rank":  244,
+                      "name":  "Getty Scultping Harmony",
+                      "url":  "https://gehry.getty.edu/",
+                      "host":  "gehry.getty.edu"
+                  },
+                  {
+                      "rank":  245,
+                      "name":  "Lenis Framer Starter Kit",
+                      "url":  "https://framer.link/VSD8S6l",
+                      "host":  "framer.link"
+                  },
+                  {
+                      "rank":  246,
+                      "name":  "Annnimate — Motion components",
+                      "url":  "https://www.annnimate.com?utm_medium=referral\u0026utm_campaign=partnership\u0026atp=lenis",
+                      "host":  "annnimate.com"
+                  },
+                  {
+                      "rank":  247,
+                      "name":  "Velox Themes — Templates",
+                      "url":  "https://veloxthemes.com?atp=lenis",
+                      "host":  "veloxthemes.com"
+                  },
+                  {
+                      "rank":  248,
+                      "name":  "Granola",
+                      "url":  "https://go.granola.ai/clement-roche",
+                      "host":  "go.granola.ai"
+                  },
+                  {
+                      "rank":  249,
+                      "name":  "Patreon",
+                      "url":  "https://www.patreon.com/",
+                      "host":  "patreon.com"
+                  },
+                  {
+                      "rank":  250,
+                      "name":  "Microsoft Design",
+                      "url":  "https://microsoft.design/",
+                      "host":  "microsoft.design"
+                  },
+                  {
+                      "rank":  251,
+                      "name":  "Google Project Euphonia",
+                      "url":  "https://sites.research.google/euphonia/about/",
+                      "host":  "sites.research.google"
+                  },
+                  {
+                      "rank":  252,
+                      "name":  "SAINT LAURENT - FALL 25",
+                      "url":  "https://fall25.ysl.com/women",
+                      "host":  "fall25.ysl.com"
+                  },
+                  {
+                      "rank":  253,
+                      "name":  "Viture Luma",
+                      "url":  "http://luma.viture.com/",
+                      "host":  "luma.viture.com"
+                  },
+                  {
+                      "rank":  254,
+                      "name":  "Arpeggio",
+                      "url":  "https://arpeggio.framer.website/",
+                      "host":  "arpeggio.framer.website"
+                  },
+                  {
+                      "rank":  255,
+                      "name":  "Mattis",
+                      "url":  "https://mattis.framer.website/",
+                      "host":  "mattis.framer.website"
+                  },
+                  {
+                      "rank":  256,
+                      "name":  "MaestroClass",
+                      "url":  "https://maestroclassv1.framer.website/",
+                      "host":  "maestroclassv1.framer.website"
+                  },
+                  {
+                      "rank":  257,
+                      "name":  "Fuel",
+                      "url":  "https://fuel.framer.website/",
+                      "host":  "fuel.framer.website"
+                  },
+                  {
+                      "rank":  258,
+                      "name":  "NEON",
+                      "url":  "https://www.neonrated.com/",
+                      "host":  "neonrated.com"
+                  },
+                  {
+                      "rank":  259,
+                      "name":  "Viture Beast",
+                      "url":  "https://beast.viture.com",
+                      "host":  "beast.viture.com"
+                  },
+                  {
+                      "rank":  260,
+                      "name":  "Rep Republic",
+                      "url":  "https://rep-republic-gym.framer.website/",
+                      "host":  "rep-republic-gym.framer.website"
+                  },
+                  {
+                      "rank":  261,
+                      "name":  "Ariane Space",
+                      "url":  "https://www.arianespace.com/",
+                      "host":  "arianespace.com"
+                  },
+                  {
+                      "rank":  262,
+                      "name":  "Aramco Generation 3",
+                      "url":  "https://sponsorships.aramco.com/",
+                      "host":  "sponsorships.aramco.com"
+                  },
+                  {
+                      "rank":  263,
+                      "name":  "Ledger Brand Book",
+                      "url":  "https://brand.ledger.com/",
+                      "host":  "brand.ledger.com"
+                  },
+                  {
+                      "rank":  264,
+                      "name":  "Dropbox",
+                      "url":  "https://www.dropbox.com/",
+                      "host":  "dropbox.com"
+                  },
+                  {
+                      "rank":  265,
+                      "name":  "Lofty Lab",
+                      "url":  "https://loftylab.framer.website/",
+                      "host":  "loftylab.framer.website"
+                  },
+                  {
+                      "rank":  266,
+                      "name":  "Microsoft AI",
+                      "url":  "https://microsoft.ai/",
+                      "host":  "microsoft.ai"
+                  },
+                  {
+                      "rank":  267,
+                      "name":  "ClearPath",
+                      "url":  "https://clearpath-template.framer.website/",
+                      "host":  "clearpath-template.framer.website"
+                  },
+                  {
+                      "rank":  268,
+                      "name":  "Perplexity x CR7",
+                      "url":  "https://www.perplexity.ai/ronaldo",
+                      "host":  "perplexity.ai"
+                  },
+                  {
+                      "rank":  269,
+                      "name":  "Le Défilé Renault",
+                      "url":  "https://ledefile.renault.com/",
+                      "host":  "ledefile.renault.com"
+                  },
+                  {
+                      "rank":  270,
+                      "name":  "Nakula",
+                      "url":  "https://nakula.framer.website/?atp=lenis",
+                      "host":  "nakula.framer.website"
+                  },
+                  {
+                      "rank":  271,
+                      "name":  "Kora",
+                      "url":  "https://kora.framer.media/",
+                      "host":  "kora.framer.media"
+                  },
+                  {
+                      "rank":  272,
+                      "name":  "Bleu de CHANEL",
+                      "url":  "https://www.chanel.com/fr/parfums/bleu-de-chanel/",
+                      "host":  "chanel.com"
+                  },
+                  {
+                      "rank":  273,
+                      "name":  "The Content Architecture — Sanity + Next.js Kit",
+                      "url":  "https://www.contentarchitecture.dev/",
+                      "host":  "contentarchitecture.dev"
+                  },
+                  {
+                      "rank":  274,
+                      "name":  "Gaspar",
+                      "url":  "https://gaspar.framer.website/",
+                      "host":  "gaspar.framer.website"
+                  },
+                  {
+                      "rank":  275,
+                      "name":  "Sadewa",
+                      "url":  "https://sadewa.framer.website/?atp=lenis",
+                      "host":  "sadewa.framer.website"
+                  },
+                  {
+                      "rank":  276,
+                      "name":  "National Geographic Into the Amazon",
+                      "url":  "https://www.nationalgeographic.com/into-the-amazon/",
+                      "host":  "nationalgeographic.com"
+                  }
+              ]
+}

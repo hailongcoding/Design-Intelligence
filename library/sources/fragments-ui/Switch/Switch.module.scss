@@ -1,0 +1,219 @@
+@use "../../tokens/variables" as *;
+@use "../../tokens/mixins" as *;
+@use "../../tokens/measurements.generated" as measurements;
+@use "../../recipes/boolean-range" as boolean;
+@use "../../recipes/field" as field;
+@use "../../recipes/focus" as focus;
+@use "../../recipes/radius" as radius;
+@use "../../recipes/target" as target;
+@use "../../recipes/typography" as typography;
+
+@layer fui.tokens, fui.base, fui.components;
+
+// The switch: one 36×18 pill, drawn from the xs control height (× 1.5 by
+// × 0.75). Off fills the strong field line, on fills the selection colour; no
+// border, no sheen. The thumb is a round of the accent's ink (white on the
+// default brand, in both modes) with the small shadow (one of the two thumbs
+// that take a shadow), inset 2. Track colour changes in the micro
+// role; the thumb moves instantly.
+
+$_base: var(--fui-control-height-xs, #{measurements.target-value("controlTrack", "micro")});
+$_inline: calc(#{$_base} * 1.5);
+$_block: calc(#{$_base} * 0.75);
+$_radius: radius.pill($_block);
+$_inset: var(--fui-raw-space-2, #{measurements.raw-space(2)});
+$_thumb: calc(#{$_block} - 2 * #{$_inset});
+$_travel: calc(#{$_inline} - #{$_block});
+$_label-role: "body-compact";
+$_off: var(--fui-field-border, #{$fui-field-border});
+$_off-hover: color-mix(
+  in oklab,
+  var(--fui-field-border, #{$fui-field-border}) 86%,
+  var(--fui-text-primary, #{$fui-text-primary})
+);
+$_on: var(--fui-control-checked-bg, #{$fui-control-checked-bg});
+$_on-hover: var(--fui-control-checked-bg-hover, #{$fui-control-checked-bg-hover});
+$_inert: "[data-disabled], [data-readonly]";
+
+@layer fui.components {
+  // Track + label row.
+  .row {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: boolean.label-gap("md");
+    align-items: start;
+    cursor: pointer;
+    @include typography.role($_label-role);
+
+    &[data-disabled] {
+      @include disabled-state;
+    }
+
+    &[data-readonly] {
+      cursor: default;
+    }
+
+    // Hovering the label hovers the track, where the pointer can hover.
+    @media (hover: hover) {
+      &:hover > .track:not(#{$_inert}) {
+        background-color: $_off-hover;
+
+        &[data-checked] {
+          background-color: $_on-hover;
+        }
+      }
+    }
+  }
+
+  // The track (the switch element itself).
+  .track {
+    @include target.hit-area("micro");
+
+    display: inline-block;
+    flex-shrink: 0;
+    box-sizing: border-box;
+    inline-size: $_inline;
+    block-size: $_block;
+    // Centre the track on the label's first line.
+    margin-block-start: calc((#{typography.line-height($_label-role)} - #{$_block}) / 2);
+    border-radius: $_radius;
+    background-color: $_off;
+    cursor: pointer;
+    transition: background-color var(--fui-duration-micro, $fui-duration-micro)
+      var(--fui-ease-standard, $fui-ease-standard);
+
+    @include focus.visible;
+
+    @media (hover: hover) {
+      &:hover:not(#{$_inert}) {
+        background-color: $_off-hover;
+      }
+
+      &[data-checked]:hover:not(#{$_inert}) {
+        background-color: $_on-hover;
+      }
+    }
+
+    &[data-checked] {
+      background-color: $_on;
+    }
+
+    // Read-only: an unchecked track takes the field fill (a sheet in light,
+    // the band in dark) with a dashed field edge, drawn as an outline so the
+    // thumb does not move. Focus replaces it.
+    &[data-readonly] {
+      cursor: default;
+    }
+
+    &[data-readonly]:not([data-checked]) {
+      background-color: var(--fui-field-bg, $fui-field-bg);
+      outline: var(--fui-stroke-hairline, #{$fui-stroke-hairline}) dashed $_off;
+      outline-offset: calc(-1 * var(--fui-stroke-hairline, #{$fui-stroke-hairline}));
+    }
+
+    &[data-readonly]:not([data-checked]):focus-visible {
+      @include focus.ring;
+    }
+
+    &[data-disabled] {
+      @include disabled-state;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+
+    @media (forced-colors: active) {
+      forced-color-adjust: none;
+      background-color: Canvas;
+      outline: var(--fui-stroke-hairline, #{$fui-stroke-hairline}) solid CanvasText;
+      outline-offset: calc(-1 * var(--fui-stroke-hairline, #{$fui-stroke-hairline}));
+
+      &[data-checked] {
+        background-color: Highlight;
+        outline-color: Highlight;
+      }
+
+      &[data-disabled] {
+        outline-color: GrayText;
+      }
+    }
+  }
+
+  // The thumb: the accent's ink with the small shadow, no border, no sheen.
+  // It reads on the off line and the on fill in both modes, and moves the
+  // full travel instantly (m.instant).
+  .thumb {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: $_inset;
+    inline-size: $_thumb;
+    block-size: $_thumb;
+    border-radius: radius.pill($_thumb);
+    // The thumb is ink on the track, so it paints in the text colour.
+    color: var(--fui-color-on-accent, $fui-color-on-accent);
+    background-color: currentcolor;
+    box-shadow: var(--fui-shadow-sm, $fui-shadow-sm);
+    transform: translateY(-50%);
+    pointer-events: none;
+
+    .track[data-checked] > & {
+      transform: translate(#{$_travel}, -50%);
+    }
+
+    .track:dir(rtl)[data-checked] > & {
+      transform: translate(calc(-1 * #{$_travel}), -50%);
+    }
+
+    @media (forced-colors: active) {
+      forced-color-adjust: none;
+      background-color: CanvasText;
+      box-shadow: none;
+
+      .track[data-checked] > & {
+        background-color: HighlightText;
+      }
+
+      .track[data-disabled] > & {
+        background-color: GrayText;
+      }
+    }
+  }
+
+  // Label, helper and message.
+  .content {
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+  }
+
+  .label {
+    color: var(--fui-text-primary, $fui-text-primary);
+    user-select: none;
+  }
+
+  .helper {
+    @include field.helper;
+  }
+
+  .error {
+    @include field.error;
+
+    display: flex;
+    align-items: flex-start;
+    gap: var(--fui-raw-space-4, #{measurements.raw-space(4)});
+  }
+
+  .errorIcon {
+    flex: 0 0 auto;
+    inline-size: var(--fui-icon-sm, $fui-icon-sm);
+    block-size: var(--fui-icon-sm, $fui-icon-sm);
+    margin-block: calc(
+      (#{typography.line-height("caption")} - var(--fui-icon-sm, #{$fui-icon-sm})) / 2
+    );
+  }
+
+  .errorWords {
+    min-inline-size: 0;
+  }
+}
