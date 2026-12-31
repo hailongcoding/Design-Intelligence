@@ -2506,8 +2506,9 @@ html.no-scroll { overflow: hidden; }
 
 /* --------------------------------------------------------------------------
    15. Raw → rendered intro
-   The <head> gate arms html.intro-on before first paint on a first desktop
-   visit (motion allowed, no hash). The page then renders as the browser's own
+   The <head> gate arms html.intro-on before first paint on every desktop page
+   load (motion allowed, no hash; there is no stored flag). The page then
+   renders as the browser's own
    unstyled canvas (system colours, Times New Roman, blue links) — never the
    design tokens, because the raw state is a specimen of plain HTML. Three
    beats each lift one layer of overrides:

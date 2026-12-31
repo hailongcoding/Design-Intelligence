@@ -24,17 +24,15 @@
       var t = localStorage.getItem("di-theme");
       if (t === "dark" || t === "light") d.setAttribute("data-theme", t);
     } catch (e) { /* file:// or private mode */ }
-    /* Raw-to-rendered intro gate, decided before first paint: first visit in
-       this session, desktop-sized window, motion allowed, no deep link. The
-       class makes the hero render as unstyled HTML; landing.js runs the beats
-       and removes it. Failsafe: if landing.js never boots, the class is
-       dropped after 1.6s and the finished page shows. */
+    /* Raw-to-rendered intro gate, decided before first paint. It runs on every
+       page load where motion is allowed, the window is desktop-sized and there
+       is no deep link (hash). The class makes the hero render as unstyled HTML;
+       landing.js runs the beats and removes it. Failsafe: if landing.js never
+       boots, the class is dropped after 1.6s and the finished page shows. */
     try {
-      var seen = sessionStorage.getItem("di-intro-played") === "1";
       var calm = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
       var roomy = window.innerWidth >= 1180 && window.innerHeight >= 680;
-      if (!seen && !calm && roomy && !location.hash) {
-        sessionStorage.setItem("di-intro-played", "1");
+      if (!calm && roomy && !location.hash) {
         d.classList.add("intro-on");
         window.__diIntroArmed = true;
         window.__diIntroTimer = window.setTimeout(function () {

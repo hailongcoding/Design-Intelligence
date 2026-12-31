@@ -559,18 +559,19 @@
 
   /* ---------------------------------------------------------------------
      9. Raw → rendered intro
-     The <head> gate adds html.intro-on before first paint on a first desktop
-     visit. landing.js then runs a short scene: two decorative actor cursors
-     (they never replace the real pointer) redesign the unstyled hero in three
-     beats — type, layout, details — while a HUD (selection box, prompt bubble,
-     status chip) narrates. Nothing here is reachable without JS, and the
-     finished page is the static document: after finishIntro() strips the
-     intro classes, every rule in the intro layer stops matching.
+     The <head> gate adds html.intro-on before first paint on every desktop
+     page load (no stored flag: each visit gets the scene). landing.js then
+     runs a short scene: two decorative actor cursors (they never replace the
+     real pointer) redesign the unstyled hero in three beats — type, layout,
+     details — while a HUD (selection box, prompt bubble, status chip)
+     narrates. Nothing here is reachable without JS, and the finished page is
+     the static document: after finishIntro() strips the intro classes, every
+     rule in the intro layer stops matching.
 
-     Guard rails: skipped for reduced motion, small windows, deep links and
-     any repeat visit in the session; Skip button, Esc and a click on the
-     scene finish instantly; resizing below the threshold aborts; a master
-     failsafe ends the scene even if a step throws.
+     Guard rails: skipped for reduced motion, small windows and deep links
+     (any hash); Skip button, Esc and a click on the scene finish instantly;
+     resizing below the threshold aborts; a master failsafe ends the scene
+     even if a step throws.
      --------------------------------------------------------------------- */
   var INTRO_MIN_W = 1180;
   var INTRO_MIN_H = 680;

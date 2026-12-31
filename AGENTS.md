@@ -72,9 +72,10 @@ collections). No framework, no package manager, no build step.
   filter changes.
 - The landing surface is print-studio (paper grain, tighter radii, ink-tinted
   shadows, crop marks on the proof sheet, footer colophon, read-progress
-  hairline, staggered ledger/audit rows) and opens, on the first desktop visit
-  of a session, with a ~5 s "raw to rendered" intro driven by decorative actor
-  cursors — see the Landing page gotchas for the exact contract.
+  hairline, staggered ledger/audit rows) and opens every desktop visit (each
+  page load, guard rails permitting) with a ~5 s "raw to rendered" intro
+  driven by decorative actor cursors — see the Landing page gotchas for the
+  exact contract.
 
 ## Commands
 
@@ -220,11 +221,14 @@ scripts/                  audit + data import/build scripts
   `.ledger__row` and `.audit .checks li` so they tick in one by one.
 - Raw → rendered intro (landing.css section 15, landing.js section 9):
   - Gate: the inline `<head>` script in `index.html` adds `html.intro-on`
-    before paint only when `sessionStorage["di-intro-played"]` is unset, motion
-    is allowed, `innerWidth >= 1180`, `innerHeight >= 680` and there is no
-    hash; it sets the flag at once and arms a 1600 ms failsafe that strips the
-    class if `landing.js` never boots (`window.__diIntroBooted`). `landing.js`
-    clears that timer in `initIntro` and owns a 9 s master failsafe.
+    before paint on **every page load** where motion is allowed,
+    `innerWidth >= 1180`, `innerHeight >= 680` and there is no hash (deep
+    links skip it; in-page anchor clicks never reload). There is no
+    sessionStorage flag — each visit (each load) gets the scene. It arms a
+    1600 ms failsafe that strips the class if `landing.js` never boots
+    (`window.__diIntroBooted`); `landing.js` clears that timer in `initIntro`
+    and owns a 9 s master failsafe. For final-state QA use a `#top` URL or
+    wait out the scene.
   - Raw layers are `all: revert` rules that stop matching as
     `html.intro-type` (typography), `.intro-layout` (two-column hero, bar,
     sheet, proof stages) and `.intro-detail` (buttons, strip, crop marks,
@@ -247,10 +251,11 @@ scripts/                  audit + data import/build scripts
   - Replay: `[data-intro-replay]` in `.hero__risk` (hidden attribute, unhidden
     by `initIntro` only when roomy, motion allowed and not playing; CSS hides
     it again under `html.intro-on`). It calls `runIntro` again.
-  - The intro never runs for reduced motion, windows under 1180 x 680 or
-    no-JS; resizing below 1100 x 620 mid-scene aborts instantly. Verify with
-    the temp intro QA harness (first visit, beats, skip, Esc, scene click,
-    replay, second visit, reduced motion, blocked `landing.js`, resize).
+  - The intro never runs for reduced motion, windows under 1180 x 680, deep
+    links (any hash) or no-JS; resizing below 1100 x 620 mid-scene aborts
+    instantly. Verify with the temp intro QA harness (load, beats, skip, Esc,
+    scene click, replay, reload plays again, hash skips, reduced motion,
+    blocked `landing.js`, resize).
 - Print surface tokens live on `.land` in `landing/landing.css`
   (`--land-grain` per theme, `--land-r-ctl/card/panel`, `--land-shadow-*`);
   the grain is a small SVG data URI whose quotes are single quotes inside a
