@@ -70,6 +70,11 @@ collections). No framework, no package manager, no build step.
   point at `components.html#pattern-<id>` and `components.html#explore`; the
   pattern shelf cards are static markup that `landing/landing.js` replaces on
   filter changes.
+- The landing surface is print-studio (paper grain, tighter radii, ink-tinted
+  shadows, crop marks on the proof sheet, footer colophon, read-progress
+  hairline, staggered ledger/audit rows) and opens, on the first desktop visit
+  of a session, with a ~5 s "raw to rendered" intro driven by decorative actor
+  cursors — see the Landing page gotchas for the exact contract.
 
 ## Commands
 
@@ -157,8 +162,8 @@ AGENTS.md                 persistent instructions (auto-loaded)
 README.md                 overview, quick start, stage table
 index.html                landing page (field manual - seven folios + drawer)
 landing/
-  landing.css             landing layout: top bar, hero + proof sheet, ledger + audit, atlas, pattern shelf, frame replica, method, CTA, footer, drawer
-  landing.js              theme, header/scrollspy, opt-in reveal, atlas tablist, pattern filter + zoom-fit, copy feedback, mobile drawer
+  landing.css             landing layout: top bar, hero + proof sheet, ledger + audit, atlas, pattern shelf, frame replica, method, CTA, footer, drawer, raw-to-rendered intro layers + HUD
+  landing.js              theme, header/scrollspy, opt-in reveal + stagger, atlas tablist, pattern filter + zoom-fit, copy feedback, mobile drawer, read-progress hairline, intro timeline (actors, skip, replay, failsafes)
   catalog-index.js        GENERATED 1,201-row catalogue index
   atlas-recipes.js        GENERATED 44 style directions
 components.html           unified Library page (Explore | Collection | Detail for 52 patterns + 1,193 sources)
@@ -209,7 +214,49 @@ scripts/                  audit + data import/build scripts
   "Copied", `.is-copied`, `[data-copy-status]` message, legacy fallback),
   `initDrawer` (`#menu-toggle` → `#drawer`/`#drawer-panel`, `hidden`,
   `is-open`, `aria-expanded`, `no-scroll`, `inert` on outside content, focus
-  trap, Escape, scrim, restore focus, auto-close ≥1061px).
+  trap, Escape, scrim, restore focus, auto-close ≥1061px), `initIntro` (see
+  below), `initProgress` (creates `.readbar`, sets `--read` 0–1 on scroll,
+  skipped for reduced motion). `initReveal` also sets `--row` on every
+  `.ledger__row` and `.audit .checks li` so they tick in one by one.
+- Raw → rendered intro (landing.css section 15, landing.js section 9):
+  - Gate: the inline `<head>` script in `index.html` adds `html.intro-on`
+    before paint only when `sessionStorage["di-intro-played"]` is unset, motion
+    is allowed, `innerWidth >= 1180`, `innerHeight >= 680` and there is no
+    hash; it sets the flag at once and arms a 1600 ms failsafe that strips the
+    class if `landing.js` never boots (`window.__diIntroBooted`). `landing.js`
+    clears that timer in `initIntro` and owns a 9 s master failsafe.
+  - Raw layers are `all: revert` rules that stop matching as
+    `html.intro-type` (typography), `.intro-layout` (two-column hero, bar,
+    sheet, proof stages) and `.intro-detail` (buttons, strip, crop marks,
+    stamp, palette, theme toggle, paper colour) are added. `#main > :not(.hero)`
+    and `.foot` are `display: none` while `intro-on`; the HUD is appended to
+    `<body>`, `inert` is set on `#site-top`, `#main`, `.foot`, `.skip-link`.
+  - `runIntro` timeline (ms): actors enter 70/150, agent selects the headline
+    1310, `.intro-type` 1560, `.intro-layout` + WAAPI FLIP on `.sheet` and
+    `.hero__copy` + designer drag 2900, `.intro-detail` 4180, wrap-up 4600,
+    finish 4980. Positions are always read live from `getBoundingClientRect`.
+  - HUD: `.intro-hud` (fixed, click anywhere = finish), `.intro-select`
+    (box + size label, `.is-left` puts the label bottom-left), `.intro-bubble`
+    (types via string slicing), `.intro-chip` (status bottom-left),
+    `.intro-cursor--designer/--agent` (decorative pointers that never replace
+    the real cursor, CSS transform transitions). Skip is the only control:
+    grey `.intro-skip` pill bottom centre; Tab is trapped on it, Esc finishes.
+  - `finishIntro` clears timers, removes `inert`, strips all `intro-*`
+    classes, fades/removes the HUD, dispatches `scroll` so the scroll spy and
+    readbar recompute, and re-syncs the replay button.
+  - Replay: `[data-intro-replay]` in `.hero__risk` (hidden attribute, unhidden
+    by `initIntro` only when roomy, motion allowed and not playing; CSS hides
+    it again under `html.intro-on`). It calls `runIntro` again.
+  - The intro never runs for reduced motion, windows under 1180 x 680 or
+    no-JS; resizing below 1100 x 620 mid-scene aborts instantly. Verify with
+    the temp intro QA harness (first visit, beats, skip, Esc, scene click,
+    replay, second visit, reduced motion, blocked `landing.js`, resize).
+- Print surface tokens live on `.land` in `landing/landing.css`
+  (`--land-grain` per theme, `--land-r-ctl/card/panel`, `--land-shadow-*`);
+  the grain is a small SVG data URI whose quotes are single quotes inside a
+  double-quoted `url("...")` — keep it that way for audit check 11. Crop marks
+  use `.sheet::after` (`.sheet::before` stays the colour strip) and are hidden
+  below 1064px.
 - `fitStage(stage, fitSelector, minZoom)` iteratively computes a CSS `zoom`
   (and freezes width when the natural width exceeds the stage) so pattern
   cards and the Library frame previews never clip at any breakpoint; it is
@@ -224,10 +271,12 @@ scripts/                  audit + data import/build scripts
   colour-control strip) and CSS alpha-mask gradients (`#000`). Inverse
   surfaces are only the audit panel (`.audit`) and the kick-off brief
   (`.brief`); `.cta` stays on the subtle theme bg.
-- The head inline script adds `.js` to `<html>` and applies
-  `localStorage["di-theme"]` before paint to avoid theme/reveal flash; the
-  landing toggle, Library toggle and `design-system/specimen.html` share that
-  key. Keep it. With JS disabled, `.reveal` content stays visible (`.reveal`
+- The head inline script adds `.js` to `<html>`, applies
+  `localStorage["di-theme"]` and arms the intro gate before paint to avoid
+  theme/reveal flash; the landing toggle, Library toggle and
+  `design-system/specimen.html` share the theme key. Keep it and keep the gate
+  inside the same inline `<script>` (audit check 13). With JS disabled,
+  `.reveal` content stays visible (`.reveal`
   is only hidden under `html.js` + `reveal-ready`), the static Highlights grid
   renders and the drawer stays `hidden`; the atlas index is built by JS, so
   without JS only the default recipe in `#atlas-detail` shows.

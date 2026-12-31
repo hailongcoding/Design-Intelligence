@@ -24,6 +24,26 @@
       var t = localStorage.getItem("di-theme");
       if (t === "dark" || t === "light") d.setAttribute("data-theme", t);
     } catch (e) { /* file:// or private mode */ }
+    /* Raw-to-rendered intro gate, decided before first paint: first visit in
+       this session, desktop-sized window, motion allowed, no deep link. The
+       class makes the hero render as unstyled HTML; landing.js runs the beats
+       and removes it. Failsafe: if landing.js never boots, the class is
+       dropped after 1.6s and the finished page shows. */
+    try {
+      var seen = sessionStorage.getItem("di-intro-played") === "1";
+      var calm = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+      var roomy = window.innerWidth >= 1180 && window.innerHeight >= 680;
+      if (!seen && !calm && roomy && !location.hash) {
+        sessionStorage.setItem("di-intro-played", "1");
+        d.classList.add("intro-on");
+        window.__diIntroArmed = true;
+        window.__diIntroTimer = window.setTimeout(function () {
+          if (window.__diIntroBooted) return;
+          d.classList.remove("intro-on", "intro-type", "intro-layout", "intro-detail");
+          window.__diIntroArmed = false;
+        }, 1600);
+      }
+    } catch (e2) { d.classList.remove("intro-on"); }
   })();
 </script>
 </head>
@@ -78,7 +98,7 @@
           <a class="btn btn--primary btn--lg" href="components.html#explore">Open the pattern library <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           <a class="hero__quiet" href="#evidence">See the evidence <span aria-hidden="true">↓</span></a>
         </div>
-        <p class="hero__risk mono"><span class="hero__dot" aria-hidden="true"></span>No install <span aria-hidden="true">·</span> no build step <span aria-hidden="true">·</span> runs from file://</p>
+        <p class="hero__risk mono"><span class="hero__dot" aria-hidden="true"></span>No install <span aria-hidden="true">·</span> no build step <span aria-hidden="true">·</span> runs from file://<button class="hero__replay" type="button" data-intro-replay hidden>Replay the design <span aria-hidden="true">↻</span></button></p>
       </div>
 
       <aside class="sheet" aria-label="Proof sheet: live specimens rendered from the design system">
@@ -970,6 +990,7 @@ and run scripts/audit.ps1 before you finish.</pre>
     </div>
     <div class="foot__base mono">
       <span>Design Intelligence · Field manual Vol. 01 · 28 Dec 2026</span>
+      <span>Set in Inter Tight, Instrument Serif &amp; JetBrains Mono</span>
       <span>17 / 17 checks passing · built from files in this repository</span>
     </div>
   </div>

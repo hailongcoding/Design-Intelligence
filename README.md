@@ -68,6 +68,22 @@ drawer carries the same navigation below 1060px. Every number links to its
 data file, all content is in the HTML (no JS required), and every CTA points
 at `components.html#explore`.
 
+The surface is print-studio: a subtle paper tooth (SVG grain tuned per theme),
+tighter radii on sheets and cards, ink-tinted shadows, crop marks around the
+proof sheet, a typeset colophon in the footer and a thin read-progress hairline.
+On the first desktop visit of a session (motion allowed, window at least
+1180 x 680, no deep link) a short "raw to rendered" scene plays before the
+page settles: the hero first appears as the browser's own unstyled document,
+then two decorative actor cursors — an Agent and a Designer, never the real
+pointer — restyle it in three beats (set the type and sweep the highlighter,
+drag the proof sheet into the second column, stamp the audit and ink the
+details) in about five seconds. A grey Skip intro pill sits bottom centre; Esc,
+a click anywhere on the scene or a resize below 1100 x 620 finishes instantly.
+Reduced motion, small screens, repeated visits and no-JS never see it, a head
+failsafe removes the raw state if `landing/landing.js` does not boot, and the
+hero carries a quiet "Replay the design" control for desktop visitors. After
+the scene ends, the finished page is the plain static document.
+
 The Library is "paper docs / catalogue": quiet hairline chrome, a tree sidebar
 (collections → families → items, with removable facet chips for active
 filters), and a 3/2/1 preview grid in the main column. Clicking a collection
@@ -165,7 +181,7 @@ library/
   vendor/                      pinned React 18 UMD, Babel, Tailwind Play CDN, Motion, Lucide, D3, GSAP, utils, Sonner + licenses
 landing/
   landing.css                  landing layout: top bar, hero + proof sheet, ledger + audit, atlas, pattern shelf, frame replica, method, CTA, footer, drawer
-  landing.js                   theme, header/scroll spy, opt-in reveal, atlas tablist, pattern filter + zoom-fit, copy feedback, mobile drawer
+  landing.js                   theme, header/scroll spy, opt-in reveal + stagger, atlas tablist, pattern filter + zoom-fit, copy feedback, mobile drawer, read-progress hairline, raw-to-rendered intro (actors, skip, replay, failsafes)
   catalog-index.js             generated 1,201-row catalogue index (127 KB, not the 3.9 MB original)
   atlas-recipes.js             generated 44 style directions for the recipe exhibit
 .opencode/skills/              six auto-discovered skills
@@ -267,9 +283,12 @@ anything fails. Both pages were also exercised end to end in headless Chrome:
 landing atlas tablist (click + Arrow/Home/End keys, wrap-around), pattern
 filter chips (Highlights 8, All 52, each family) with zoom-fit checks, copy
 feedback, theme toggle + persistence, mobile drawer (open, Tab trap, Escape,
-link close, focus restore), reduced-motion and JavaScript-off runs, and
-360/768/1440 layouts in light and dark with zero horizontal overflow, zero
-console errors and `data-landing-error` empty; Library Explore,
+link close, focus restore), reduced-motion and JavaScript-off runs, the
+raw-to-rendered intro (raw and beat screenshots, Skip / Esc / scene click,
+replay, second visit, reduced motion, small windows, blocked-script head
+failsafe and mid-scene resize abort), and 360/768/1280/1440 layouts in light
+and dark with zero horizontal overflow, zero console errors and
+`data-landing-error` empty; Library Explore,
 collection switching, family sub-tabs, card → in-main detail, live + local
 previews, Code tab file switching, copy, Previous/Next, search/facet return
 from detail, empty state, Load more, deep links (`#pattern-*`, `#source/...`,

@@ -132,6 +132,14 @@
       });
     }, { rootMargin: "0px 0px -7% 0px", threshold: 0.06 });
 
+    /* Ledger rows and audit checks tick in one after another (see --row). */
+    qa(".ledger").forEach(function (list) {
+      qa(".ledger__row", list).forEach(function (row, i) { row.style.setProperty("--row", String(i)); });
+    });
+    qa(".audit .checks").forEach(function (list) {
+      qa("li", list).forEach(function (row, i) { row.style.setProperty("--row", String(i)); });
+    });
+
     root.classList.add("reveal-ready");
     items.forEach(function (item) { observer.observe(item); });
 
@@ -523,6 +531,412 @@
   }
 
   /* ---------------------------------------------------------------------
+     8. Read-progress hairline (created here so it is never JS-only content)
+     --------------------------------------------------------------------- */
+  function initProgress() {
+    if (prefersReduced()) return;
+    var bar = el("div", "readbar");
+    bar.setAttribute("aria-hidden", "true");
+    doc.body.appendChild(bar);
+    var ticking = false;
+    function update() {
+      ticking = false;
+      var y = window.pageYOffset || root.scrollTop || 0;
+      var max = Math.max(1, (root.scrollHeight || doc.body.scrollHeight) - window.innerHeight);
+      var p = Math.max(0, Math.min(1, y / max));
+      bar.style.setProperty("--read", p.toFixed(4));
+      bar.classList.toggle("is-on", y > 12 && p < 0.995);
+    }
+    function onScroll() {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(update);
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    update();
+  }
+
+  /* ---------------------------------------------------------------------
+     9. Raw → rendered intro
+     The <head> gate adds html.intro-on before first paint on a first desktop
+     visit. landing.js then runs a short scene: two decorative actor cursors
+     (they never replace the real pointer) redesign the unstyled hero in three
+     beats — type, layout, details — while a HUD (selection box, prompt bubble,
+     status chip) narrates. Nothing here is reachable without JS, and the
+     finished page is the static document: after finishIntro() strips the
+     intro classes, every rule in the intro layer stops matching.
+
+     Guard rails: skipped for reduced motion, small windows, deep links and
+     any repeat visit in the session; Skip button, Esc and a click on the
+     scene finish instantly; resizing below the threshold aborts; a master
+     failsafe ends the scene even if a step throws.
+     --------------------------------------------------------------------- */
+  var INTRO_MIN_W = 1180;
+  var INTRO_MIN_H = 680;
+  var INTRO_ABORT_W = 1100;
+  var INTRO_ABORT_H = 620;
+  var INTRO_FAILSAFE = 9000;
+  var INTRO_CLASSES = ["intro-on", "intro-type", "intro-layout", "intro-detail"];
+  var introState = null;
+
+  function introRoomEnough() {
+    return window.innerWidth >= INTRO_MIN_W && window.innerHeight >= INTRO_MIN_H;
+  }
+
+  function rectOf(node) {
+    if (!node) return null;
+    var r = node.getBoundingClientRect();
+    return { x: r.left, y: r.top, w: r.width, h: r.height, right: r.right, bottom: r.bottom };
+  }
+
+  function stripIntro() {
+    root.classList.remove(INTRO_CLASSES[0], INTRO_CLASSES[1], INTRO_CLASSES[2], INTRO_CLASSES[3]);
+    window.__diIntroArmed = false;
+  }
+
+  function finishIntro(state, fade) {
+    if (!state || state.done) return;
+    state.done = true;
+    state.timers.forEach(function (id) { window.clearTimeout(id); });
+    state.timers.length = 0;
+    if (state.safety) window.clearTimeout(state.safety);
+    if (state.typer) window.clearInterval(state.typer);
+    state.typer = 0;
+    if (state.onKey) doc.removeEventListener("keydown", state.onKey, true);
+    if (state.onResize) window.removeEventListener("resize", state.onResize);
+    state.outside.forEach(function (node) { node.removeAttribute("inert"); });
+    stripIntro();
+    /* Sections and footer were out of flow during the scene: re-run the
+       scroll-driven features (scroll spy, progress hairline) on the final page. */
+    try { window.dispatchEvent(new Event("scroll")); } catch (e3) { /* ignore */ }
+    var hud = state.hud;
+    if (hud) {
+      hud.style.pointerEvents = "none";
+      if (hud.parentNode) {
+        if (fade) {
+          hud.classList.add("is-out");
+          window.setTimeout(function () { if (hud.parentNode) hud.parentNode.removeChild(hud); }, 360);
+        } else {
+          hud.parentNode.removeChild(hud);
+        }
+      }
+    }
+    if (introState === state) introState = null;
+    if (state.onDone) state.onDone();
+  }
+
+  function runIntro(onDone) {
+    if (introState || prefersReduced() || !introRoomEnough()) return;
+    var state = { done: false, timers: [], safety: 0, typer: 0, hud: null, outside: [], onDone: onDone || null, onKey: null, onResize: null };
+    introState = state;
+
+    var outside = qa("#site-top, #main, .foot, .skip-link");
+    state.outside = outside;
+    try { window.scrollTo(0, 0); } catch (e) { /* ignore */ }
+    outside.forEach(function (node) { node.setAttribute("inert", ""); });
+    stripIntro();
+    root.classList.add("intro-on");
+
+    var vw = window.innerWidth;
+    var vh = window.innerHeight;
+
+    /* ---- HUD ---- */
+    var hud = el("div", "intro-hud");
+    hud.setAttribute("data-intro-hud", "");
+
+    var selectEl = el("div", "intro-select");
+    selectEl.setAttribute("aria-hidden", "true");
+    for (var si = 0; si < 4; si += 1) selectEl.appendChild(el("i"));
+    var selectLabel = el("b");
+    selectEl.appendChild(selectLabel);
+    hud.appendChild(selectEl);
+
+    var bubble = el("div", "intro-bubble");
+    bubble.setAttribute("aria-hidden", "true");
+    var bubbleWho = el("span", "intro-bubble__who");
+    var bubbleLine = el("span", "intro-bubble__line");
+    var bubbleText = el("span", "intro-bubble__text");
+    var bubbleCaret = el("span", "intro-bubble__caret");
+    bubbleLine.appendChild(bubbleText);
+    bubbleLine.appendChild(bubbleCaret);
+    bubble.appendChild(bubbleWho);
+    bubble.appendChild(bubbleLine);
+    hud.appendChild(bubble);
+
+    var chipEl = el("div", "intro-chip");
+    chipEl.setAttribute("aria-hidden", "true");
+    chipEl.appendChild(el("span", "intro-chip__dot"));
+    var chipText = el("span", "intro-chip__text", "Raw HTML \u00b7 0 / 3");
+    chipEl.appendChild(chipText);
+    hud.appendChild(chipEl);
+
+    var skipBtn = el("button", "intro-skip");
+    skipBtn.type = "button";
+    skipBtn.appendChild(doc.createTextNode("Skip intro"));
+    skipBtn.appendChild(el("span", "intro-skip__key", "Esc"));
+    hud.appendChild(skipBtn);
+
+    var GLYPH = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.4 3.2 19 11.9l-6.4 1.3-2.9 6z"/></svg>';
+    function actor(kind, label, x, y) {
+      var node = el("div", "intro-cursor intro-cursor--" + kind);
+      node.setAttribute("aria-hidden", "true");
+      var glyph = el("span", "intro-cursor__glyph");
+      glyph.innerHTML = GLYPH;
+      node.appendChild(glyph);
+      node.appendChild(el("span", "intro-cursor__tag", label));
+      node.style.transform = "translate3d(" + Math.round(x) + "px," + Math.round(y) + "px,0)";
+      hud.appendChild(node);
+      return { node: node, x: x, y: y };
+    }
+    var dirActor = actor("designer", "Designer", vw * 0.3, vh + 46);
+    var agentActor = actor("agent", "Agent", vw * 0.62, vh + 64);
+
+    doc.body.appendChild(hud);
+    state.hud = hud;
+    void hud.offsetWidth;
+
+    /* ---- Small helpers that only touch the HUD ---- */
+    function at(ms, fn) {
+      var id = window.setTimeout(function () {
+        if (state.done) return;
+        try { fn(); }
+        catch (err) {
+          if (window.console && typeof window.console.warn === "function") window.console.warn("intro step failed", err);
+          finishIntro(state, true);
+        }
+      }, ms);
+      state.timers.push(id);
+    }
+
+    function cursorTo(a, x, y, ms, ease) {
+      var cx = Math.max(-40, Math.min(window.innerWidth + 40, x));
+      var cy = Math.max(-40, Math.min(window.innerHeight + 40, y));
+      a.x = cx;
+      a.y = cy;
+      a.node.style.transition = "transform " + ms + "ms " + (ease || "cubic-bezier(0.22, 0.9, 0.24, 1)") + ", opacity 240ms cubic-bezier(0.2, 0.8, 0.2, 1)";
+      a.node.style.transform = "translate3d(" + Math.round(cx) + "px," + Math.round(cy) + "px,0)";
+    }
+
+    function press(a, on) { a.node.classList.toggle("is-press", !!on); }
+
+    function selectOn(node, label, side) {
+      var r = rectOf(node);
+      if (!r) return;
+      selectEl.style.left = Math.round(r.x - 6) + "px";
+      selectEl.style.top = Math.round(r.y - 6) + "px";
+      selectEl.style.width = Math.round(r.w + 12) + "px";
+      selectEl.style.height = Math.round(r.h + 12) + "px";
+      selectLabel.textContent = label + " \u00b7 " + Math.round(r.w) + " \u00d7 " + Math.round(r.h);
+      selectEl.classList.toggle("is-left", side === "left");
+      selectEl.classList.add("is-on");
+    }
+    function selectOff() { selectEl.classList.remove("is-on"); }
+
+    function placeBubble(x, y, onLeft) {
+      var w = bubble.offsetWidth || 280;
+      var h = bubble.offsetHeight || 62;
+      var left = onLeft ? x - w - 20 : x + 24;
+      var top = y - h - 2;
+      if (left < 12) left = 12;
+      if (left + w > window.innerWidth - 12) left = window.innerWidth - w - 12;
+      if (top < 12) top = y + 28;
+      if (top + h > window.innerHeight - 72) top = window.innerHeight - h - 72;
+      bubble.classList.toggle("is-left", !!onLeft);
+      bubble.style.left = Math.round(left) + "px";
+      bubble.style.top = Math.round(top) + "px";
+    }
+
+    function say(who, text, step) {
+      if (state.typer) window.clearInterval(state.typer);
+      bubbleWho.textContent = who;
+      bubbleText.textContent = "";
+      bubble.classList.add("is-on");
+      var i = 0;
+      state.typer = window.setInterval(function () {
+        if (state.done) return;
+        i += 1;
+        bubbleText.textContent = text.slice(0, i);
+        if (i >= text.length) {
+          window.clearInterval(state.typer);
+          state.typer = 0;
+        }
+      }, step || 20);
+    }
+    function hush() {
+      if (state.typer) { window.clearInterval(state.typer); state.typer = 0; }
+      bubble.classList.remove("is-on");
+    }
+
+    /* ---- Controls: skip, click anywhere on the scene, Esc, resize ---- */
+    state.onKey = function (event) {
+      if (state.done) return;
+      if (event.key === "Escape" || event.key === "Esc") {
+        event.preventDefault();
+        finishIntro(state, true);
+      } else if (event.key === "Tab") {
+        event.preventDefault();
+        try { skipBtn.focus({ preventScroll: true }); } catch (e2) { skipBtn.focus(); }
+      }
+    };
+    state.onResize = function () {
+      if (state.done) return;
+      if (window.innerWidth < INTRO_ABORT_W || window.innerHeight < INTRO_ABORT_H) finishIntro(state, false);
+    };
+    doc.addEventListener("keydown", state.onKey, true);
+    window.addEventListener("resize", state.onResize);
+    hud.addEventListener("click", function () { finishIntro(state, true); });
+    skipBtn.focus({ preventScroll: true });
+    state.safety = window.setTimeout(function () { finishIntro(state, true); }, INTRO_FAILSAFE);
+
+    /* ---- Timeline (ms from the raw frame) ---- */
+    var EASE_SOFT = "cubic-bezier(0.22, 0.9, 0.24, 1)";
+    var EASE_DRAG = "cubic-bezier(0.16, 1, 0.3, 1)";
+
+    at(70, function () {
+      dirActor.node.classList.add("is-on");
+      cursorTo(dirActor, vw * 0.3, vh * 0.44, 720, EASE_SOFT);
+    });
+    at(150, function () {
+      agentActor.node.classList.add("is-on");
+      cursorTo(agentActor, vw * 0.56, vh * 0.36, 780, EASE_SOFT);
+    });
+
+    /* Beat 1 — the agent selects the headline and sets the type. */
+    at(830, function () {
+      var m = rectOf(q(".hero__serif")) || rectOf(q("#hero-title"));
+      if (m) cursorTo(agentActor, m.right - 30, m.y + m.h * 0.62, 480, EASE_SOFT);
+    });
+    at(1310, function () {
+      press(agentActor, true);
+      selectOn(q(".hero__serif"), "Headline", "left");
+      placeBubble(agentActor.x, agentActor.y, false);
+      say("Agent", "Set the type \u2014 bold sans, serif accent.", 20);
+      at(170, function () { press(agentActor, false); });
+    });
+    at(1560, function () {
+      root.classList.add("intro-type");
+      chipText.textContent = "Pass 1 / 3 \u00b7 Type set";
+      selectOn(q(".hero__serif"), "Headline", "left");
+      at(80, function () {
+        var serif = q(".hero__serif");
+        var h = rectOf(serif);
+        if (!h) return;
+        selectOn(serif, "Headline", "left");
+        cursorTo(agentActor, h.right - 44, h.y + h.h * 0.5, 460, EASE_SOFT);
+        placeBubble(h.right + 6, h.y + h.h * 0.3, false);
+      });
+    });
+    at(2080, function () { hush(); });
+    at(2260, function () { selectOff(); });
+
+    /* Beat 2 — the designer drags the proof sheet into the second column. */
+    at(2240, function () {
+      var s = rectOf(q(".sheet"));
+      if (s) cursorTo(dirActor, s.x + 78, s.y + 36, 560, EASE_SOFT);
+      chipText.textContent = "Pass 2 / 3 \u00b7 Layout set";
+      at(150, function () {
+        placeBubble(dirActor.x, dirActor.y, false);
+        say("Designer", "Two columns \u2014 proof beside the pitch.", 20);
+      });
+    });
+    at(2900, function () {
+      var sheet = q(".sheet");
+      var copy = q(".hero__copy");
+      var beforeS = rectOf(sheet);
+      var beforeC = rectOf(copy);
+      press(dirActor, true);
+      root.classList.add("intro-layout");
+      var afterS = rectOf(sheet);
+      var afterC = rectOf(copy);
+      var canAnimate = typeof HTMLElement.prototype.animate === "function";
+      if (canAnimate && sheet && beforeS && afterS) {
+        sheet.animate(
+          [{ transform: "translate(" + (beforeS.x - afterS.x) + "px," + (beforeS.y - afterS.y) + "px)" }, { transform: "none" }],
+          { duration: 640, easing: EASE_DRAG }
+        );
+        cursorTo(dirActor, afterS.x + 78, afterS.y + 36, 640, EASE_DRAG);
+        if (copy && beforeC && afterC) {
+          var cdx = beforeC.x - afterC.x;
+          var cdy = beforeC.y - afterC.y;
+          if (Math.abs(cdx) + Math.abs(cdy) > 2) {
+            copy.animate([{ transform: "translate(" + cdx + "px," + cdy + "px)" }, { transform: "none" }], { duration: 640, easing: EASE_DRAG });
+          }
+        }
+      } else if (afterS) {
+        cursorTo(dirActor, afterS.x + 78, afterS.y + 36, 640, EASE_DRAG);
+      }
+      at(680, function () { press(dirActor, false); });
+    });
+    at(2920, function () {
+      cursorTo(agentActor, vw * 0.7, vh * 0.72, 760, EASE_SOFT);
+    });
+    at(3440, function () { hush(); });
+
+    /* Beat 3 — the agent stamps the proof and inks the details. */
+    at(3540, function () {
+      var st = rectOf(q(".sheet__stamp"));
+      if (st) cursorTo(agentActor, st.x + st.w * 0.46, st.y + st.h * 0.6, 460, EASE_SOFT);
+      chipText.textContent = "Pass 3 / 3 \u00b7 Details set";
+      at(130, function () {
+        placeBubble(agentActor.x, agentActor.y, true);
+        say("Agent", "Stamp it and ink the strip.", 19);
+      });
+    });
+    at(4180, function () {
+      press(agentActor, true);
+      root.classList.add("intro-detail");
+      selectOn(q(".sheet__foot .pal"), "Palette");
+      at(160, function () { press(agentActor, false); });
+      at(330, function () { selectOn(q(".sheet__stamp"), "Stamp"); });
+      at(900, function () { selectOff(); });
+    });
+    at(4420, function () { hush(); });
+    at(4600, function () {
+      chipText.textContent = "Ready \u00b7 3 / 3";
+      cursorTo(dirActor, dirActor.x + 64, dirActor.y + 84, 320, EASE_SOFT);
+      cursorTo(agentActor, agentActor.x + 44, agentActor.y - 40, 320, EASE_SOFT);
+    });
+    at(4880, function () {
+      dirActor.node.classList.remove("is-on");
+      agentActor.node.classList.remove("is-on");
+    });
+    at(4980, function () { finishIntro(state, true); });
+  }
+
+  function initIntro() {
+    window.__diIntroBooted = true;
+    if (window.__diIntroTimer) {
+      window.clearTimeout(window.__diIntroTimer);
+      window.__diIntroTimer = 0;
+    }
+    var replayBtn = q("[data-intro-replay]");
+
+    function syncReplay() {
+      if (!replayBtn) return;
+      var ok = introRoomEnough() && !prefersReduced() && !root.classList.contains("intro-on") && !introState;
+      replayBtn.hidden = !ok;
+    }
+
+    if (replayBtn) {
+      replayBtn.addEventListener("click", function () {
+        if (introState || prefersReduced() || !introRoomEnough()) return;
+        runIntro(syncReplay);
+      });
+    }
+    window.addEventListener("resize", syncReplay);
+    syncReplay();
+
+    if (!root.classList.contains("intro-on")) return;
+    if (prefersReduced() || !introRoomEnough()) {
+      stripIntro();
+      syncReplay();
+      return;
+    }
+    runIntro(syncReplay);
+  }
+
+  /* ---------------------------------------------------------------------
      Boot
      --------------------------------------------------------------------- */
   function init() {
@@ -533,6 +947,8 @@
     safe("patterns", initPatterns);
     safe("copy", initCopy);
     safe("drawer", initDrawer);
+    safe("intro", initIntro);
+    safe("progress", initProgress);
     safe("fit", function () { fitAll(doc); });
 
     var fitTimer = 0;
