@@ -222,8 +222,10 @@ scripts/                  audit + data import/build scripts
 - Raw → rendered intro (landing.css section 15, landing.js section 9):
   - Gate: the inline `<head>` script in `index.html` adds `html.intro-on`
     before paint on **every page load** where motion is allowed,
-    `innerWidth >= 1180`, `innerHeight >= 680` and there is no hash (deep
-    links skip it; in-page anchor clicks never reload). There is no
+    `innerWidth >= 1100`, `innerHeight >= 540` and there is no hash (deep
+    links skip it; in-page anchor clicks never reload). The low height bound
+    keeps ordinary laptops in play: a 1366 x 768 screen with browser chrome
+    leaves roughly 1366 x 600 CSS px of viewport. There is no
     sessionStorage flag — each visit (each load) gets the scene. It arms a
     1600 ms failsafe that strips the class if `landing.js` never boots
     (`window.__diIntroBooted`); `landing.js` clears that timer in `initIntro`
@@ -239,23 +241,39 @@ scripts/                  audit + data import/build scripts
     1310, `.intro-type` 1560, `.intro-layout` + WAAPI FLIP on `.sheet` and
     `.hero__copy` + designer drag 2900, `.intro-detail` 4180, wrap-up 4600,
     finish 4980. Positions are always read live from `getBoundingClientRect`.
+  - Short-window fit: `fitIntroStage()` (called at the start of `runIntro`)
+    measures the hero with the final layout at `--intro-z: 1` inside a hidden
+    `intro-measuring` pass (transitions/animations off), and when the grid
+    would not fit above a 66px bottom reserve for the Skip pill, sets
+    `html.intro-fit` + `--intro-z` (clamped at 0.5) on `<html>`. CSS then
+    top-aligns the hero and scales `.hero__grid` from its top centre, so a
+    ~600px-tall laptop viewport shows the whole sheet, stamp and palette. Tall
+    windows (1440 x 900 and up) never get `intro-fit`. Layout-beat FLIP
+    translations divide by `--intro-z` because the scaled ancestor would
+    otherwise multiply them. `stripIntro()` removes `intro-fit`/`--intro-z`.
+    On finish (when `fade` is true) `finishIntro` FLIPs `.hero__grid` from the
+    fitted rect back to the real one (520ms ease) instead of snapping.
   - HUD: `.intro-hud` (fixed, click anywhere = finish), `.intro-select`
-    (box + size label, `.is-left` puts the label bottom-left), `.intro-bubble`
+    (box + size label, `.is-left` puts the label bottom-left, `.is-above`
+    flips it above when the selection is within 88px of the bottom edge so it
+    clears the Skip pill), `.intro-bubble`
     (types via string slicing), `.intro-chip` (status bottom-left),
     `.intro-cursor--designer/--agent` (decorative pointers that never replace
     the real cursor, CSS transform transitions). Skip is the only control:
     grey `.intro-skip` pill bottom centre; Tab is trapped on it, Esc finishes.
   - `finishIntro` clears timers, removes `inert`, strips all `intro-*`
-    classes, fades/removes the HUD, dispatches `scroll` so the scroll spy and
+    classes (and `intro-fit`), runs the zoom-up FLIP if the hero was fitted,
+    fades/removes the HUD, dispatches `scroll` so the scroll spy and
     readbar recompute, and re-syncs the replay button.
   - Replay: `[data-intro-replay]` in `.hero__risk` (hidden attribute, unhidden
     by `initIntro` only when roomy, motion allowed and not playing; CSS hides
     it again under `html.intro-on`). It calls `runIntro` again.
-  - The intro never runs for reduced motion, windows under 1180 x 680, deep
-    links (any hash) or no-JS; resizing below 1100 x 620 mid-scene aborts
-    instantly. Verify with the temp intro QA harness (load, beats, skip, Esc,
-    scene click, replay, reload plays again, hash skips, reduced motion,
-    blocked `landing.js`, resize).
+  - The intro never runs for reduced motion, windows under 1100 x 540, deep
+    links (any hash) or no-JS; resizing below 1040 x 500 mid-scene aborts
+    instantly. Verify with the temp intro QA harness at 1440 x 900 and a short
+    laptop viewport such as 1366 x 602 (load, beats, Skip / Esc / scene click,
+    replay, reload plays again, hash skips, reduced motion, blocked
+    `landing.js`, resize).
 - Print surface tokens live on `.land` in `landing/landing.css`
   (`--land-grain` per theme, `--land-r-ctl/card/panel`, `--land-shadow-*`);
   the grain is a small SVG data URI whose quotes are single quotes inside a

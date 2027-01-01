@@ -573,10 +573,10 @@
      resizing below the threshold aborts; a master failsafe ends the scene
      even if a step throws.
      --------------------------------------------------------------------- */
-  var INTRO_MIN_W = 1180;
-  var INTRO_MIN_H = 680;
-  var INTRO_ABORT_W = 1100;
-  var INTRO_ABORT_H = 620;
+  var INTRO_MIN_W = 1100;
+  var INTRO_MIN_H = 540;
+  var INTRO_ABORT_W = 1040;
+  var INTRO_ABORT_H = 500;
   var INTRO_FAILSAFE = 9000;
   var INTRO_CLASSES = ["intro-on", "intro-type", "intro-layout", "intro-detail"];
   var introState = null;
@@ -592,8 +592,34 @@
   }
 
   function stripIntro() {
-    root.classList.remove(INTRO_CLASSES[0], INTRO_CLASSES[1], INTRO_CLASSES[2], INTRO_CLASSES[3]);
+    root.classList.remove(INTRO_CLASSES[0], INTRO_CLASSES[1], INTRO_CLASSES[2], INTRO_CLASSES[3], "intro-fit", "intro-measuring");
+    try { root.style.removeProperty("--intro-z"); } catch (e1) { /* ignore */ }
     window.__diIntroArmed = false;
+  }
+
+  /* Fit the whole hero on screen while the scene plays. Tall windows keep the
+     natural scale; short desktop windows (height under roughly 820px) get a
+     --intro-z scale measured from the final layout so every beat stays visible.
+     Runs synchronously before paint: the measuring classes never show. */
+  function fitIntroStage() {
+    var grid = q(".hero__grid");
+    if (!grid) return 1;
+    root.classList.add("intro-fit", "intro-measuring", "intro-type", "intro-layout", "intro-detail");
+    try { root.style.setProperty("--intro-z", "1"); } catch (e1) { /* ignore */ }
+    var g = grid.getBoundingClientRect();
+    /* Keep 66px clear at the bottom so the Skip pill and status chip sit in
+       clean space under the fitted hero instead of on top of it. */
+    var avail = window.innerHeight - g.top - 66;
+    var z = 1;
+    if (g.height > 0 && avail < g.height) z = Math.max(0.5, avail / g.height);
+    root.classList.remove("intro-measuring", "intro-type", "intro-layout", "intro-detail");
+    if (z >= 0.995) {
+      root.classList.remove("intro-fit");
+      try { root.style.removeProperty("--intro-z"); } catch (e2) { /* ignore */ }
+      return 1;
+    }
+    try { root.style.setProperty("--intro-z", z.toFixed(4)); } catch (e3) { /* ignore */ }
+    return z;
   }
 
   function finishIntro(state, fade) {
@@ -607,7 +633,29 @@
     if (state.onKey) doc.removeEventListener("keydown", state.onKey, true);
     if (state.onResize) window.removeEventListener("resize", state.onResize);
     state.outside.forEach(function (node) { node.removeAttribute("inert"); });
+    var fitActive = root.classList.contains("intro-fit");
+    var heroGrid = q(".hero__grid");
+    var beforeGrid = fitActive ? rectOf(heroGrid) : null;
     stripIntro();
+    /* A shortened scene zooms back up to the page's real scale instead of
+       snapping: FLIP the hero grid from its fitted rect to its final one. */
+    if (fitActive && fade && beforeGrid && heroGrid && beforeGrid.w > 0 && typeof HTMLElement.prototype.animate === "function") {
+      var afterGrid = rectOf(heroGrid);
+      if (afterGrid && afterGrid.w > 0) {
+        var gsx = beforeGrid.w / afterGrid.w;
+        var gtx = beforeGrid.x - afterGrid.x;
+        var gty = beforeGrid.y - afterGrid.y;
+        try {
+          heroGrid.animate(
+            [
+              { transformOrigin: "top left", transform: "translate(" + gtx.toFixed(1) + "px," + gty.toFixed(1) + "px) scale(" + gsx.toFixed(4) + ")" },
+              { transformOrigin: "top left", transform: "none" }
+            ],
+            { duration: 520, easing: "cubic-bezier(0.16, 1, 0.3, 1)" }
+          );
+        } catch (e4) { /* the finished layout is already in place */ }
+      }
+    }
     /* Sections and footer were out of flow during the scene: re-run the
        scroll-driven features (scroll spy, progress hairline) on the final page. */
     try { window.dispatchEvent(new Event("scroll")); } catch (e3) { /* ignore */ }
@@ -616,8 +664,14 @@
       hud.style.pointerEvents = "none";
       if (hud.parentNode) {
         if (fade) {
+          /* When the hero zooms back up from a fitted scene, the overlays would
+             sit at the old scale while the page moves: fade them out quickly. */
+          var hudOut = fitActive ? 150 : 360;
+          if (fitActive) {
+            try { hud.style.transition = "opacity 0.15s linear"; } catch (e4) { /* CSS rule still applies */ }
+          }
           hud.classList.add("is-out");
-          window.setTimeout(function () { if (hud.parentNode) hud.parentNode.removeChild(hud); }, 360);
+          window.setTimeout(function () { if (hud.parentNode) hud.parentNode.removeChild(hud); }, hudOut + 40);
         } else {
           hud.parentNode.removeChild(hud);
         }
@@ -638,6 +692,7 @@
     outside.forEach(function (node) { node.setAttribute("inert", ""); });
     stripIntro();
     root.classList.add("intro-on");
+    fitIntroStage();
 
     var vw = window.innerWidth;
     var vh = window.innerHeight;
@@ -730,6 +785,8 @@
       selectEl.style.height = Math.round(r.h + 12) + "px";
       selectLabel.textContent = label + " \u00b7 " + Math.round(r.w) + " \u00d7 " + Math.round(r.h);
       selectEl.classList.toggle("is-left", side === "left");
+      /* Near the bottom edge (or the Skip pill) the size label flips above. */
+      selectEl.classList.toggle("is-above", r.bottom > window.innerHeight - 88);
       selectEl.classList.add("is-on");
     }
     function selectOff() { selectEl.classList.remove("is-on"); }
@@ -851,9 +908,12 @@
       var afterS = rectOf(sheet);
       var afterC = rectOf(copy);
       var canAnimate = typeof HTMLElement.prototype.animate === "function";
+      /* The fitted hero is a scaled ancestor: viewport deltas become local
+         translate values by dividing by its scale. */
+      var fitZ = parseFloat(root.style.getPropertyValue("--intro-z")) || 1;
       if (canAnimate && sheet && beforeS && afterS) {
         sheet.animate(
-          [{ transform: "translate(" + (beforeS.x - afterS.x) + "px," + (beforeS.y - afterS.y) + "px)" }, { transform: "none" }],
+          [{ transform: "translate(" + ((beforeS.x - afterS.x) / fitZ) + "px," + ((beforeS.y - afterS.y) / fitZ) + "px)" }, { transform: "none" }],
           { duration: 640, easing: EASE_DRAG }
         );
         cursorTo(dirActor, afterS.x + 78, afterS.y + 36, 640, EASE_DRAG);
@@ -861,7 +921,7 @@
           var cdx = beforeC.x - afterC.x;
           var cdy = beforeC.y - afterC.y;
           if (Math.abs(cdx) + Math.abs(cdy) > 2) {
-            copy.animate([{ transform: "translate(" + cdx + "px," + cdy + "px)" }, { transform: "none" }], { duration: 640, easing: EASE_DRAG });
+            copy.animate([{ transform: "translate(" + (cdx / fitZ) + "px," + (cdy / fitZ) + "px)" }, { transform: "none" }], { duration: 640, easing: EASE_DRAG });
           }
         }
       } else if (afterS) {

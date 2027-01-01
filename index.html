@@ -31,7 +31,7 @@
        boots, the class is dropped after 1.6s and the finished page shows. */
     try {
       var calm = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-      var roomy = window.innerWidth >= 1180 && window.innerHeight >= 680;
+      var roomy = window.innerWidth >= 1100 && window.innerHeight >= 540;
       if (!calm && roomy && !location.hash) {
         d.classList.add("intro-on");
         window.__diIntroArmed = true;

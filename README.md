@@ -72,15 +72,18 @@ The surface is print-studio: a subtle paper tooth (SVG grain tuned per theme),
 tighter radii on sheets and cards, ink-tinted shadows, crop marks around the
 proof sheet, a typeset colophon in the footer and a thin read-progress hairline.
 On every desktop visit (each page load, motion allowed, window at least
-1180 x 680, no deep link) a short "raw to rendered" scene plays before the
+1100 x 540, no deep link) a short "raw to rendered" scene plays before the
 page settles: the hero first appears as the browser's own unstyled document,
 then two decorative actor cursors — an Agent and a Designer, never the real
 pointer — restyle it in three beats (set the type and sweep the highlighter,
 drag the proof sheet into the second column, stamp the audit and ink the
-details) in about five seconds. A grey Skip intro pill sits bottom centre; Esc,
-a click anywhere on the scene or a resize below 1100 x 620 finishes instantly.
-Reduced motion, small screens, deep links (any hash), in-page anchor clicks
-and no-JS never see it, a head failsafe removes the raw state if
+details) in about five seconds. On short laptop windows (roughly 600 CSS px
+of viewport height, e.g. 1366 x 768 with browser chrome) the scene scales the
+hero to fit so the whole sheet stays in view, then eases back to full size as
+it ends. A grey Skip intro pill sits bottom centre; Esc, a click anywhere on
+the scene or a resize below 1040 x 500 finishes instantly. Reduced motion,
+small screens, deep links (any hash), in-page anchor clicks and no-JS never
+see it, a head failsafe removes the raw state if
 `landing/landing.js` does not boot, and the hero carries a quiet "Replay the
 design" control for desktop visitors. After the scene ends, the finished page
 is the plain static document.

@@ -2631,6 +2631,27 @@ html.intro-on.intro-type .hero__serif::before { animation: intro-sweep 0.7s var(
 html.intro-on .topnav a.is-current { box-shadow: none; border-radius: var(--radius-md); }
 html.intro-on .top { position: static; }
 
+/* Short desktop windows (a 1366 x 768 laptop with browser chrome leaves about
+   600 CSS px): while the scene plays the hero is measured against the final
+   layout and scaled down to fit, so the sheet, stamp and palette stay on
+   screen through every beat. The fit is removed (with a short zoom-up FLIP)
+   when the scene ends, so the finished page keeps its normal scale. */
+html.intro-on.intro-fit .hero {
+  display: block;
+  min-height: 0;
+  padding-block: 0.75rem 0.5rem;
+}
+html.intro-on.intro-fit .hero__grid {
+  transform: scale(var(--intro-z, 1));
+  transform-origin: 50% 0;
+}
+html.intro-measuring *,
+html.intro-measuring *::before,
+html.intro-measuring *::after {
+  transition: none !important;
+  animation: none !important;
+}
+
 @keyframes intro-sweep {
   from { transform: rotate(-1.1deg) scaleX(0); }
   to { transform: rotate(-1.1deg) scaleX(1); }
@@ -2784,6 +2805,7 @@ html.intro-on.intro-detail .theme-btn { animation: intro-pop 0.4s var(--ease-spr
 
 .intro-select.is-on { opacity: 1; }
 .intro-select.is-left b { left: -1.5px; right: auto; }
+.intro-select.is-above b { top: -2rem; bottom: auto; }
 
 .intro-select i {
   position: absolute;
